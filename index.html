@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>INARI Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root { --bg:#0b1220; --panel:#111a2e; --panel2:#16213a; --line:#24324f; --text:#dbe4f5; --dim:#8494b4; --accent:#4f8cff; --gold:#ffd24d; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--text); font:13px/1.4 system-ui,Segoe UI,sans-serif; }
+  #app { display:flex; height:100%; }
+  #side { width:300px; min-width:300px; background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  #side header { padding:14px 16px 10px; border-bottom:1px solid var(--line); }
+  #side h1 { margin:0 0 4px; font-size:16px; letter-spacing:.5px; }
+  .dim { color:var(--dim); font-size:12px; }
+  .sec { padding:10px 16px; border-bottom:1px solid var(--line); }
+  .sec h2 { margin:0 0 8px; font-size:11px; letter-spacing:1.2px; color:var(--dim); text-transform:uppercase; }
+  .scroll { overflow:auto; flex:1; }
+  button, .btn { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; cursor:pointer; font:inherit; }
+  button:hover, .btn:hover { border-color:var(--accent); }
+  button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .row { display:flex; align-items:center; gap:8px; padding:3px 0; }
+  .row label { flex:1; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .n { color:var(--dim); font-size:11px; }
+  .sw { width:10px; height:10px; border-radius:50%; flex:none; }
+  input[type=search] { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  #map { flex:1; background:#05080f; }
+  #drop { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:1000; background:rgba(5,8,15,.92); }
+  #drop .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px 32px; max-width:460px; text-align:center; }
+  #drop .card p { color:var(--dim); }
+  #coords { position:absolute; right:12px; bottom:12px; z-index:500; background:rgba(17,26,46,.9); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-variant-numeric:tabular-nums; }
+  .leaflet-container { background:#05080f; }
+  .zoomedin .roomtile { image-rendering: pixelated; }
+  .sleeping { opacity: .75; }
+  .door { width:22px; height:22px; border-radius:6px; background:#0b1220; border:2px solid #4fd1c5; color:#4fd1c5; font:bold 14px/18px system-ui; text-align:center; box-shadow:0 0 6px #000; cursor:pointer; }
+  .arrive { width:14px; height:14px; border-radius:50%; border:2px solid #4fd1c5; background:rgba(79,209,197,.25); cursor:pointer; }
+  .pulse { width:60px; height:60px; border-radius:50%; border:3px solid #4fd1c5; animation: pulse 1.2s ease-out 2; pointer-events:none; }
+  @keyframes pulse { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }   /* keep pixel art crisp when zoomed past the capture's resolution */
+  .leaflet-tooltip.room { background:rgba(17,26,46,.85); color:var(--text); border:1px solid var(--line); box-shadow:none; }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background:var(--panel); color:var(--text); }
+  .pin { font-size:20px; line-height:20px; text-shadow:0 0 3px #000; }
+  .pin.done { opacity:.35; }
+  .thumb { width:26px; height:26px; object-fit:contain; flex:none; background:#05080f; border-radius:4px; }
+  .eicon { width:34px; height:34px; border-radius:50%; border:2px solid; background:rgba(5,8,15,.75) center/contain no-repeat; box-shadow:0 0 4px #000; }
+  input[type=range] { width:80px; }
+  .eicon.hidden { border-style:dashed; opacity:.6; }
+  .wbadge { position:absolute; right:-6px; top:-6px; background:#0b1220; color:#fff; border:1px solid #fff; border-radius:8px; font:bold 10px/14px system-ui; min-width:14px; text-align:center; padding:0 3px; }
+  .spawner { width:18px; height:18px; transform:rotate(45deg); background:#b388ff; border:2px solid #000; box-shadow:0 0 4px #000; }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; }
+  .chips button { padding:2px 8px; font-size:11px; }
+  body.readonly #side, body.readonly #drop { display:none !important; }
+  #roBar { display:none; }
+  #roBar button { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; font:inherit; }
+  #roBar button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  body.readonly #roBar { display:flex; position:absolute; left:12px; top:12px; z-index:1000; background:rgba(17,26,46,.92); border:1px solid var(--line); border-radius:10px; padding:8px 10px; gap:8px; align-items:center; flex-wrap:wrap; max-width:calc(100% - 40px); }
+  body.readonly .leaflet-control-zoom { margin-top:64px; }
+  kbd { background:var(--panel2); border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:11px; }
+</style>
+</head>
+<body><script>window.INARI_EMBED={"remote":true,"tileSize":1024,"files":[{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye%20-%20Copy%20-%20Copy.png"},{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye%20-%20Copy.png"},{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye.png"},{"path":"MapCaptures/enemies/Enemy_BoomBig.json","name":"Enemy_BoomBig.json","url":"data/files/MapCaptures/enemies/Enemy_BoomBig.json"},{"path":"MapCaptures/enemies/Enemy_BoomBig.png","name":"Enemy_BoomBig.png","url":"data/files/MapCaptures/enemies/Enemy_BoomBig.png"},{"path":"MapCaptures/enemies/Enemy_Bow.json","name":"Enemy_Bow.json","url":"data/files/MapCaptures/enemies/Enemy_Bow.json"},{"path":"MapCaptures/enemies/Enemy_Bow.png","name":"Enemy_Bow.png","url":"data/files/MapCaptures/enemies/Enemy_Bow.png"},{"path":"MapCaptures/enemies/Enemy_Fighter.json","name":"Enemy_Fighter.json","url":"data/files/MapCaptures/enemies/Enemy_Fighter.json"},{"path":"MapCaptures/enemies/Enemy_Fighter.png","name":"Enemy_Fighter.png","url":"data/files/MapCaptures/enemies/Enemy_Fighter.png"},{"path":"MapCaptures/enemies/Enemy_RifleMan.json","name":"Enemy_RifleMan.json","url":"data/files/MapCaptures/enemies/Enemy_RifleMan.json"},{"path":"MapCaptures/enemies/Enemy_RifleMan.png","name":"Enemy_RifleMan.png","url":"data/files/MapCaptures/enemies/Enemy_RifleMan.png"},{"path":"MapCaptures/enemies/Enemy_SmallBoom.json","name":"Enemy_SmallBoom.json","url":"data/files/MapCaptures/enemies/Enemy_SmallBoom.json"},{"path":"MapCaptures/enemies/Enemy_SmallBoom.png","name":"Enemy_SmallBoom.png","url":"data/files/MapCaptures/enemies/Enemy_SmallBoom.png"},{"path":"MapCaptures/enemies/Enemy_Turret.json","name":"Enemy_Turret.json","url":"data/files/MapCaptures/enemies/Enemy_Turret.json"},{"path":"MapCaptures/enemies/Enemy_Turret.png","name":"Enemy_Turret.png","url":"data/files/MapCaptures/enemies/Enemy_Turret.png"},{"path":"MapCaptures/enemies/Enemy_TutorialDummy.json","name":"Enemy_TutorialDummy.json","url":"data/files/MapCaptures/enemies/Enemy_TutorialDummy.json"},{"path":"MapCaptures/enemies/Enemy_TutorialDummy.png","name":"Enemy_TutorialDummy.png","url":"data/files/MapCaptures/enemies/Enemy_TutorialDummy.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.json","name":"Scr_Boss_Profile_KanaeDoorKeeper.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.png","name":"Scr_Boss_Profile_KanaeDoorKeeper.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.json","name":"Scr_Boss_Profile_Kanae_First.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.png","name":"Scr_Boss_Profile_Kanae_First.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.json","name":"Scr_Boss_Profile_Kanae_Second.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.png","name":"Scr_Boss_Profile_Kanae_Second.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.png"},{"path":"MapCaptures/MapViewer.html","name":"MapViewer.html","url":"data/files/MapCaptures/MapViewer.html"},{"path":"MapCaptures/rooms.json","name":"rooms.json","url":"data/files/MapCaptures/rooms.json"},{"path":"MapCaptures/spawns.csv","name":"spawns.csv","url":"data/files/MapCaptures/spawns.csv"}],"tiles":{"Scene_Kanae_Lv020_Dev.level.png":{"W":8192,"H":3113,"levels":4,"base":"data/tiles/Scene_Kanae_Lv020_Dev.level.png"},"Scene_Kanae_Lv020_Dev.png":{"W":8192,"H":3113,"levels":4,"base":"data/tiles/Scene_Kanae_Lv020_Dev.png"},"Scene_Kanae_Lv021_Dev.level.png":{"W":7236,"H":2774,"levels":4,"base":"data/tiles/Scene_Kanae_Lv021_Dev.level.png"},"Scene_Kanae_Lv021_Dev.png":{"W":7236,"H":2774,"levels":4,"base":"data/tiles/Scene_Kanae_Lv021_Dev.png"},"Scene_Kanae_Lv022_Dev.level.png":{"W":8192,"H":3758,"levels":4,"base":"data/tiles/Scene_Kanae_Lv022_Dev.level.png"},"Scene_Kanae_Lv022_Dev.png":{"W":8192,"H":3758,"levels":4,"base":"data/tiles/Scene_Kanae_Lv022_Dev.png"},"Scene_Kanae_Lv023_Dev.level.png":{"W":8192,"H":4533,"levels":4,"base":"data/tiles/Scene_Kanae_Lv023_Dev.level.png"},"Scene_Kanae_Lv023_Dev.png":{"W":8192,"H":4533,"levels":4,"base":"data/tiles/Scene_Kanae_Lv023_Dev.png"},"Scene_HighRealm_Opening.level.png":{"W":8192,"H":1226,"levels":4,"base":"data/tiles/Scene_HighRealm_Opening.level.png"},"Scene_HighRealm_Opening.png":{"W":8192,"H":1226,"levels":4,"base":"data/tiles/Scene_HighRealm_Opening.png"},"Scene_Kanae_Lv004_Dev.level.png":{"W":8192,"H":3085,"levels":4,"base":"data/tiles/Scene_Kanae_Lv004_Dev.level.png"},"Scene_Kanae_Lv004_Dev.png":{"W":8192,"H":3085,"levels":4,"base":"data/tiles/Scene_Kanae_Lv004_Dev.png"},"Scene_Kanae_LvMidBoss_Dev.level.png":{"W":8192,"H":3420,"levels":4,"base":"data/tiles/Scene_Kanae_LvMidBoss_Dev.level.png"},"Scene_Kanae_LvMidBoss_Dev.png":{"W":8192,"H":3420,"levels":4,"base":"data/tiles/Scene_Kanae_LvMidBoss_Dev.png"},"Scene_KanaeRoom.level.png":{"W":7456,"H":3488,"levels":4,"base":"data/tiles/Scene_KanaeRoom.level.png"},"Scene_KanaeRoom.png":{"W":7456,"H":3488,"levels":4,"base":"data/tiles/Scene_KanaeRoom.png"},"Scene_Kanae_Lv006_Dev.level.png":{"W":8192,"H":2385,"levels":4,"base":"data/tiles/Scene_Kanae_Lv006_Dev.level.png"},"Scene_Kanae_Lv006_Dev.png":{"W":8192,"H":2385,"levels":4,"base":"data/tiles/Scene_Kanae_Lv006_Dev.png"},"Scene_Kanae_Lv007_Dev.level.png":{"W":8192,"H":4006,"levels":4,"base":"data/tiles/Scene_Kanae_Lv007_Dev.level.png"},"Scene_Kanae_Lv007_Dev.png":{"W":8192,"H":4006,"levels":4,"base":"data/tiles/Scene_Kanae_Lv007_Dev.png"},"Scene_Kanae_Lv008_1_Dev.level.png":{"W":7748,"H":2646,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_1_Dev.level.png"},"Scene_Kanae_Lv008_1_Dev.png":{"W":7748,"H":2646,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_1_Dev.png"},"Scene_Kanae_Lv010_Dev.level.png":{"W":8192,"H":5166,"levels":4,"base":"data/tiles/Scene_Kanae_Lv010_Dev.level.png"},"Scene_Kanae_Lv010_Dev.png":{"W":8192,"H":5166,"levels":4,"base":"data/tiles/Scene_Kanae_Lv010_Dev.png"},"Scene_Kanae_Lv011_Dev.level.png":{"W":8192,"H":3361,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_Dev.level.png"},"Scene_Kanae_Lv011_Dev.png":{"W":8192,"H":3361,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_Dev.png"},"Scene_Kanae_Lv012_Dev.level.png":{"W":5039,"H":8192,"levels":4,"base":"data/tiles/Scene_Kanae_Lv012_Dev.level.png"},"Scene_Kanae_Lv012_Dev.png":{"W":5039,"H":8192,"levels":4,"base":"data/tiles/Scene_Kanae_Lv012_Dev.png"},"Scene_Kanae_Lv013_Dev.level.png":{"W":7822,"H":6710,"levels":4,"base":"data/tiles/Scene_Kanae_Lv013_Dev.level.png"},"Scene_Kanae_Lv013_Dev.png":{"W":7822,"H":6710,"levels":4,"base":"data/tiles/Scene_Kanae_Lv013_Dev.png"},"Scene_Kanae_Lv014_Dev.level.png":{"W":8192,"H":2674,"levels":4,"base":"data/tiles/Scene_Kanae_Lv014_Dev.level.png"},"Scene_Kanae_Lv014_Dev.png":{"W":8192,"H":2674,"levels":4,"base":"data/tiles/Scene_Kanae_Lv014_Dev.png"},"Scene_Kanae_Lv015_Dev.level.png":{"W":8192,"H":3114,"levels":4,"base":"data/tiles/Scene_Kanae_Lv015_Dev.level.png"},"Scene_Kanae_Lv015_Dev.png":{"W":8192,"H":3114,"levels":4,"base":"data/tiles/Scene_Kanae_Lv015_Dev.png"},"Scene_Kanae_Lv016_Dev.level.png":{"W":7412,"H":4342,"levels":4,"base":"data/tiles/Scene_Kanae_Lv016_Dev.level.png"},"Scene_Kanae_Lv016_Dev.png":{"W":7412,"H":4342,"levels":4,"base":"data/tiles/Scene_Kanae_Lv016_Dev.png"},"Scene_Kanae_Lv017_Dev.level.png":{"W":8192,"H":6175,"levels":4,"base":"data/tiles/Scene_Kanae_Lv017_Dev.level.png"},"Scene_Kanae_Lv017_Dev.png":{"W":8192,"H":6175,"levels":4,"base":"data/tiles/Scene_Kanae_Lv017_Dev.png"},"Scene_Kanae_Lv018_Dev.level.png":{"W":8192,"H":6210,"levels":4,"base":"data/tiles/Scene_Kanae_Lv018_Dev.level.png"},"Scene_Kanae_Lv018_Dev.png":{"W":8192,"H":6210,"levels":4,"base":"data/tiles/Scene_Kanae_Lv018_Dev.png"},"Scene_Kanae_Lv024_Dev.level.png":{"W":8192,"H":3248,"levels":4,"base":"data/tiles/Scene_Kanae_Lv024_Dev.level.png"},"Scene_Kanae_Lv024_Dev.png":{"W":8192,"H":3248,"levels":4,"base":"data/tiles/Scene_Kanae_Lv024_Dev.png"},"Scene_Kanae_Lv025_Dev.level.png":{"W":8192,"H":2190,"levels":4,"base":"data/tiles/Scene_Kanae_Lv025_Dev.level.png"},"Scene_Kanae_Lv025_Dev.png":{"W":8192,"H":2190,"levels":4,"base":"data/tiles/Scene_Kanae_Lv025_Dev.png"},"Scene_Kanae_Lv001_Dev.level.png":{"W":8192,"H":3609,"levels":4,"base":"data/tiles/Scene_Kanae_Lv001_Dev.level.png"},"Scene_Kanae_Lv001_Dev.png":{"W":8192,"H":3609,"levels":4,"base":"data/tiles/Scene_Kanae_Lv001_Dev.png"},"Scene_Kanae_Lv003_Dev.level.png":{"W":7108,"H":3394,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_Dev.level.png"},"Scene_Kanae_Lv003_Dev.png":{"W":7108,"H":3394,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_Dev.png"},"Scene_Kanae_Lv002_Dev.level.png":{"W":8192,"H":3339,"levels":4,"base":"data/tiles/Scene_Kanae_Lv002_Dev.level.png"},"Scene_Kanae_Lv002_Dev.png":{"W":8192,"H":3339,"levels":4,"base":"data/tiles/Scene_Kanae_Lv002_Dev.png"},"Scene_Kanae_Lv003_1_Dev.level.png":{"W":6084,"H":2208,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_1_Dev.level.png"},"Scene_Kanae_Lv003_1_Dev.png":{"W":6084,"H":2208,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_1_Dev.png"},"Scene_Kanae_Lv008_Dev.level.png":{"W":8192,"H":4734,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_Dev.level.png"},"Scene_Kanae_Lv008_Dev.png":{"W":8192,"H":4734,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_Dev.png"},"Scene_Kanae_Lv009_Dev.level.png":{"W":5252,"H":6550,"levels":4,"base":"data/tiles/Scene_Kanae_Lv009_Dev.level.png"},"Scene_Kanae_Lv009_Dev.png":{"W":5252,"H":6550,"levels":4,"base":"data/tiles/Scene_Kanae_Lv009_Dev.png"},"Scene_Kanae_Lv011_1_Dev.level.png":{"W":8192,"H":2355,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_1_Dev.level.png"},"Scene_Kanae_Lv011_1_Dev.png":{"W":8192,"H":2355,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_1_Dev.png"},"Scene_Kanae_LvBoss_Dev.level.png":{"W":8192,"H":2678,"levels":4,"base":"data/tiles/Scene_Kanae_LvBoss_Dev.level.png"},"Scene_Kanae_LvBoss_Dev.png":{"W":8192,"H":2678,"levels":4,"base":"data/tiles/Scene_Kanae_LvBoss_Dev.png"}},"store":{"offsets":{},"links":[{"a":[137.0661156863555,-786.1330362103164],"b":[-609.5447890070363,40.88858819171187],"label":"Stage 1 > Stage 2"},{"a":[-402.05359854318226,1321.258492467399],"b":[-296.245179292586,1590.2927893226342],"label":"Stage 2 > Aki"},{"a":[-262.625,1938],"b":[-168.68916148681572,2198.019332231471],"label":"Aki > Stage 3"},{"a":[199.375,3805.6875],"b":[490.1875,4616.8125],"label":"Stage 3 > Stage 4"},{"a":[766.3719704518542,5607.097296911768],"b":[845.9417937452369,6112.1607063235315],"label":"Stage 4 > Stage 5"},{"a":[1290.5870215567031,7161.702548325137],"b":[1837.6966199026424,7236.622596570309],"label":"Stage 5 > Kanae 2"}],"startView":{"c":[-197.19020937699608,-2440.596733222],"z":3.25},"enemyOn":{"Enemy_SmallBoom":true,"Enemy_Turret":true,"Enemy_Bow":true,"Enemy_RifleMan":true,"Enemy_Fighter":true,"Enemy_TutorialDummy":true,"Scr_PlayerCombatProfile":true},"show2":{"placed":true,"spawned":true,"spawner":true,"wave":0,"art":true,"markers":true,"links":true,"lines":true},"artScale":{"Scr_Boss_Profile_KanaeDoorKeeper":1.05},"fix":{},"assets":{"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png":{"x":-2025.6483230357696,"y":-131.5966601595928,"w":28.399643879458875,"on":true,"op":1},"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png":{"x":-1394.0503062446905,"y":-35.70964113066063,"w":36.24594186491935,"on":true,"op":1},"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png":{"x":1851.337952172363,"y":-297.9030811278605,"w":51.001680117701895,"on":true,"op":1}},"clip":false,"front":["Scene_Kanae_Lv022_Dev","Scene_Kanae_Lv023_Dev","Scene_Kanae_Lv020_Dev","Scene_Kanae_Lv021_Dev","Scene_Kanae_Lv024_Dev","Scene_Kanae_Lv025_Dev","Scene_Kanae_Lv001_Dev","Scene_Kanae_Lv003_Dev","Scene_Kanae_Lv003_1_Dev","Scene_Kanae_Lv004_Dev"],"bgs":true}};</script>
+<div id="app">
+  <aside id="side">
+    <header>
+      <h1>INARI Map</h1>
+      <div class="dim" id="summary">No captures loaded</div>
+    </header>
+    <div class="sec">
+      <div class="row" style="gap:6px">
+        <label class="btn" style="flex:none">Load folder<input type="file" id="pickDir" webkitdirectory="" multiple="" hidden=""></label>
+        <label class="btn" style="flex:none">Add files<input type="file" id="pickFiles" multiple="" accept=".png,.json,.csv" hidden=""></label>
+        <button id="pinMode" title="Click the map to place a pin">+ Pin</button>
+        <button id="linkMode" title="Click two spots to link them; clicking one end jumps to the other">+ Link</button>
+      </div>
+      <div class="dim" style="margin-top:6px"><b>+ Link</b>: click two spots to connect them (drag an end to move it, right-click to rename / delete). <kbd>Alt</kbd> + drag a room or image to move it, <kbd>Alt</kbd> + wheel to resize an image or a drawn enemy (all of its type). Right-click a pin to tick it off. Double-click an enemy type to rename it.</div>
+    </div>
+    <div class="sec"><input type="search" id="search" placeholder="Search rooms, enemies, pins…"></div>
+    <div class="scroll">
+      <div class="sec"><h2>Rooms</h2>
+        <div class="row"><input type="checkbox" id="bgs"><label for="bgs" title="Rooms captured with background layers marked: their backgrounds are drawn underneath all levels">Backgrounds</label></div>
+        <div class="row"><input type="checkbox" id="clip"><label for="clip" title="Rooms keep only their camera areas, so a room's empty corners can't cover its neighbours">Show only each room's playable area</label></div>
+        <div id="rooms" class="dim">—</div></div>
+      <div class="sec"><h2>Show</h2>
+        <div class="row"><input type="checkbox" id="fArt" checked=""><label for="fArt">Draw enemies on the map (their sprite, real size)</label></div>
+        <div class="row"><input type="checkbox" id="fMarkers" checked=""><label for="fMarkers">Markers</label></div>
+        <div class="row"><input type="checkbox" id="fLinks" checked=""><label for="fLinks">Links &amp; transitions (click to jump)</label></div>
+        <div class="row"><input type="checkbox" id="fLines" checked=""><label for="fLines">Link lines</label></div>
+        <div class="row"><input type="checkbox" id="fPlaced" checked=""><label for="fPlaced">Placed in the room</label></div>
+        <div class="row"><input type="checkbox" id="fSpawned" checked=""><label for="fSpawned">Spawned during play ★</label></div>
+        <div class="row"><input type="checkbox" id="fSpawner" checked=""><label for="fSpawner">Spawners</label></div>
+        <div class="dim" style="margin:6px 0 4px">Wave (spawner phases / spawned groups)</div><div class="chips" id="waves"></div>
+        <div class="dim" style="margin-top:6px">Right-click an enemy to fix its wave or hide it (<kbd>Shift</kbd> = all of that enemy in the room).</div>
+        <button id="unfix" style="margin-top:6px;width:100%">Undo my marker fixes</button>
+      </div>
+      <div class="sec"><h2>Enemy spawns <button id="allEnemies" style="float:right;padding:1px 6px;font-size:11px">all / none</button></h2><div id="enemies" class="dim">Load InariExplorer.spawns.csv</div></div>
+      <div class="sec"><h2>Pins <button id="exportPins" style="float:right;padding:1px 6px;font-size:11px">export</button><label class="btn" style="float:right;padding:1px 6px;font-size:11px;margin-right:4px">import<input type="file" id="importPins" accept=".json" hidden=""></label></h2><div id="pins" class="dim">None yet</div></div>
+      <div class="sec"><h2>Your images</h2><div id="assets" class="dim">Put PNGs in MapCaptures\custom, then load the folder again</div></div>
+      <div class="sec"><h2>Start view</h2>
+        <div class="dim" style="margin-bottom:6px">Where the map opens, here and in shared copies.</div>
+        <div class="row"><input type="checkbox" id="useStart"><label for="useStart">Open at my start view</label></div>
+        <div class="row"><button id="setStart" style="flex:1">Set start view here</button><button id="clearStart">Clear</button></div>
+        <div class="dim" id="startInfo"></div>
+      </div>
+      <div class="sec" id="shareSec"><h2>Share</h2>
+        <div class="dim" style="margin-bottom:6px">Saves this exact view (rooms, your images, enemies, names, sizes, fixes, pins, display choices) as one HTML file. It opens view-only: just the map and the wave buttons.</div>
+        <div class="row"><label for="shareQ" style="flex:none">Image quality</label>
+          <select id="shareQ" style="flex:1;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px">
+            <option value="1">Full (largest file)</option><option value="0.5" selected="">Half (good balance)</option><option value="0.25">Quarter (smallest)</option>
+          </select></div>
+        <div class="row"><input type="checkbox" id="shareBg" checked=""><label for="shareBg">Include backgrounds</label></div>
+        <button id="shareBtn" style="width:100%;margin-top:6px" class="on">Export shareable map (one file)</button>
+        <button id="webBtn" style="width:100%;margin-top:6px">Export for GitHub Pages (fast, needs hosting)</button>
+        <div class="dim" id="shareInfo" style="margin-top:6px"></div>
+      </div>
+      <div class="sec"><button id="resetOffsets" style="width:100%">Reset moved rooms</button></div>
+    </div>
+  </aside>
+  <div id="map"></div>
+</div>
+<div id="drop"><div class="card">
+  <h2 style="margin-top:0">Load your map captures</h2>
+  <p>Pick the <b>BepInEx\MapCaptures</b> folder (room images + rooms.json).<br>Add <b>BepInEx\config\InariExplorer.spawns.csv</b> too for enemy spawns.</p>
+  <p>Nothing is uploaded: everything stays in this browser tab.</p>
+  <label class="btn">Choose MapCaptures folder<input type="file" id="pickDir2" webkitdirectory="" multiple="" hidden=""></label>
+</div></div>
+<div id="coords">x —, y —</div>
+<div id="roBar"><b>INARI Map</b></div>
+
+<script>
+// a shared copy carries its own files and settings (window.INARI_EMBED) and opens view-only
+const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const EMBED = window.INARI_EMBED || null;
+const READONLY = !!EMBED;
+const REMOTE = READONLY && !!EMBED.remote;   // web-folder copy: files and tiles are fetched from data/
+if (READONLY) document.body.classList.add('readonly');
+const PALETTE = ['#ffd24d','#ff6b6b','#4fd1c5','#b388ff','#7bd88f','#ff9f43','#5ab0ff','#f78fb3','#c8e06b','#ffa8a8','#8be9fd','#e0b0ff'];
+const store = {
+  get(k, d) {
+    if (READONLY) return EMBED.store && EMBED.store[k] !== undefined ? EMBED.store[k] : d;
+    try { const v = localStorage.getItem('inarimap.' + k); return v ? JSON.parse(v) : d; } catch { return d; }
+  },
+  set(k, v) { if (READONLY) return; try { localStorage.setItem('inarimap.' + k, JSON.stringify(v)); } catch {} }
+};
+const STORE_KEYS = ['offsets', 'pins', 'links', 'startView', 'useStartView', 'enemyOn', 'show2', 'artScale', 'fix', 'nicknames', 'assets', 'clip', 'front', 'bgs'];
+
+let showBackgrounds = store.get('bgs', true) !== false;
+const map = L.map('map', { crs: L.CRS.Simple, minZoom: -6, maxZoom: 8, zoomSnap: 0.25, attributionControl: false });
+map.setView([0, 0], -2);
+map.createPane('roomsBg').style.zIndex = 250;      // every room's backgrounds...
+map.createPane('roomsLevel').style.zIndex = 300;   // ...under every room's level
+map.createPane('enemyArt').style.zIndex = 350;     // enemies drawn on top of the level
+map.createPane('links').style.zIndex = 380;        // transition lines above everything drawn
+map.on('zoomend', () => map.getContainer().classList.toggle('zoomedin', map.getZoom() > 5));
+
+let rooms = [];             // {scene,file,minX,minY,maxX,maxY,url,overlay,visible}
+let spawns = [];            // {scene,name,x,y,count}
+let images = {};            // file name -> object URL
+let imageFiles = {};        // file name -> File (room images are cut into tiles)
+const TILE = 1024;
+let clipRooms = store.get('clip', false);
+let front = store.get('front', []);      // rooms you brought to the front, last = top
+let offsets = store.get('offsets', {});
+let pins = store.get('pins', []);
+let enemyOn = store.get('enemyOn', {});
+let show = Object.assign({ placed: true, spawned: true, spawner: true, wave: 0, art: true, markers: true, links: true, lines: true }, store.get('show2', {}));
+let doors = [], entries = [];   // from links.csv: exits (SceneMoveTrigger) and arrival points (SpawnPoint)
+let artScale = store.get('artScale', {});   // your size correction per enemy type (Alt + wheel on a drawn enemy)
+let portraitMeta = {};      // kind (safe name) -> { w, h, px, py, ox, oy, flip } from MapCaptures\enemies\*.json
+const flippedUrl = {};      // kind -> mirrored copy of its sprite
+const artLayer = L.layerGroup();
+const cat = s => s.source === 'spawner' ? 'spawner' : s.source === 'spawned' ? 'spawned' : 'placed';   // old logs: seen/hidden = placed
+let fix = store.get('fix', {});   // your corrections per marker: { wave: n } or { hide: true }
+const skey = s => [s.scene, s.name, Math.round(s.x), Math.round(s.y), s.source].join('|');
+const waveOfS = s => (fix[skey(s)] && fix[skey(s)].wave !== undefined) ? fix[skey(s)].wave : s.wave;
+let nicknames = store.get('nicknames', {});      // kind -> your name for it
+let assetPos = store.get('assets', {});          // custom image -> {x,y,w,on,op}
+let portraits = {};                              // kind (safe name) -> url, from MapCaptures\enemies
+let icons = {};                                  // name -> url, from MapCaptures\icons
+let assets = {};                                 // name -> {url, ratio, overlay}
+const assetLayer = L.layerGroup().addTo(map);
+const enemyLayer = L.layerGroup().addTo(map);
+const pinLayer = L.layerGroup().addTo(map);
+let pinMode = false;
+
+// ---------- loading ----------
+const loadedFiles = {};   // path -> File, for the shareable copy
+async function loadFiles(list) {
+  const files = Array.from(list);
+  for (const f of files) loadedFiles[(f.webkitRelativePath || f.name)] = f;
+  let roomsJson = null;
+  for (const f of files) {
+    const n = f.name.toLowerCase();
+    if (/\.(png|jpe?g|webp|gif)$/.test(n)) {
+      const folder = (f.webkitRelativePath || '').toLowerCase().split('/').slice(-2, -1)[0] || '';
+      const base = f.name.replace(/\.[^.]+$/, '');
+      const url = URL.createObjectURL(f);
+      if (folder === 'enemies') portraits[base] = url;
+      else if (folder === 'icons') icons[base.toLowerCase()] = url;
+      else if (folder === 'custom') assets[f.name] = { url };
+      else { images[f.name] = url; imageFiles[f.name] = f; }
+    }
+    else if (n.endsWith('.json') && ((f.webkitRelativePath || '').toLowerCase().split('/').slice(-2, -1)[0] === 'enemies')) { try { portraitMeta[f.name.replace(/\.json$/i, '')] = JSON.parse(await f.text()); } catch {} }
+    else if (n === 'rooms.json') roomsJson = JSON.parse(await f.text());
+    else if (n === 'links.csv') parseLinks(await f.text());
+    else if (n.endsWith('.csv')) parseSpawns(await f.text());
+    else if (n.endsWith('.json') && n.includes('pin')) importPins(await f.text());
+  }
+  if (roomsJson) {
+    rooms.forEach(r => r.overlay && map.removeLayer(r.overlay));
+    rooms = roomsJson.map(r => ({ ...r, visible: true }));
+  }
+  rooms.forEach(r => { r.url = images[r.file] || r.url; });
+  // big images get drawn partly at low resolution by browsers: cut each room into tiles once
+  document.getElementById('summary').textContent = 'Preparing room images…';
+  await prepareTiles();
+  // images that aren't room captures count as your own images too
+  if (roomsJson || rooms.length) Object.keys(images).forEach(k => { if (!rooms.some(r => r.file === k || r.level === k) && !/\.level\.png$/i.test(k)) assets[k] = assets[k] || { url: images[k] }; });
+  await Promise.all(Object.values(assets).filter(a => !a.ratio).map(a => new Promise(res => { const im = new Image(); im.onload = () => { a.ratio = im.height / im.width; a.px = im.width; res(); }; im.onerror = res; im.src = a.url; })));
+  document.getElementById('drop').style.display = rooms.length || spawns.length ? 'none' : 'flex';
+  drawRooms(); drawSpawns(); drawPins(); drawAssets(); drawLinks(); drawMyLinks();
+  fitAll();
+}
+['pickDir','pickDir2','pickFiles'].forEach(id => document.getElementById(id).addEventListener('change', e => loadFiles(e.target.files)));
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { e.preventDefault(); loadFiles(e.dataTransfer.files); });
+
+function parseSpawns(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  const agg = {};
+  for (const l of lines.slice(1)) {
+    const c = l.split(',');
+    if (c.length < 5) continue;
+    const [time, scene, objName] = c; const x = parseFloat(c[3]), y = parseFloat(c[4]);
+    if (isNaN(x) || isNaN(y)) continue;
+    const kind = (c[5] && c[5].trim()) || cleanName(objName);
+    const wave = parseInt(c[7]) || 0, source = (c[8] || 'seen').trim() || 'seen', note = (c[9] || '').trim();
+    const flip = c[10] !== undefined && c[10].trim() !== '' ? parseInt(c[10]) : -1;
+    const key = scene + '|' + kind + '|' + Math.round(x) + '|' + Math.round(y) + '|' + wave + '|' + source;
+    if (agg[key]) agg[key].count++; else agg[key] = { scene, name: kind, obj: cleanName(objName), type: (c[6] || '').trim(), x, y, count: 1, wave, source, note, flip };
+  }
+  spawns = Object.values(agg);
+}
+const cleanName = n => n.replace(/^Prefab_/, '').replace(/\(Clone\)/g, '').replace(/\s*\(\d+\)$/, '').trim();
+
+// ---------- rooms ----------
+async function prepareTiles(force) {
+  if (REMOTE) {
+    for (const r of rooms) { r.rt = EMBED.tiles[r.file] || null; r.rlt = r.level ? EMBED.tiles[r.level] || null : null; if (r.rt || r.rlt) r.url = r.url || 'remote'; }
+    return;
+  }
+  if (READONLY && EMBED.tiles) {
+    for (const r of rooms) {
+      const t = EMBED.tiles[r.file], lt = r.level && EMBED.tiles[r.level];
+      r.tiles = t ? { W: t.W, H: t.H, list: t.list.map(x => ({ url: x.u, x: x.x, y: x.y, w: x.w, h: x.h })) } : null;
+      r.ltiles = lt ? { W: lt.W, H: lt.H, list: lt.list.map(x => ({ url: x.u, x: x.x, y: x.y, w: x.w, h: x.h })) } : null;
+      if (r.tiles && !r.url) r.url = r.tiles.list[0].url;
+    }
+    return;
+  }
+  for (const r of rooms) {
+    const f = imageFiles[r.file];
+    const key = f && (f.name + f.size + f.lastModified + '|' + clipRooms);
+    if (f && (force || r.tilesKey !== key)) { r.tiles = await sliceImage(f, r); r.tilesKey = key; }
+    const lf = r.level && imageFiles[r.level];
+    const lkey = lf && (lf.name + lf.size + lf.lastModified + '|' + clipRooms);
+    if (lf && (force || r.ltilesKey !== lkey)) { r.ltiles = await sliceImage(lf, r); r.ltilesKey = lkey; }
+    if (!lf) r.ltiles = null;
+  }
+}
+async function sliceImage(file, room) {
+  const bmp = await createImageBitmap(file);
+  const W = bmp.width, H = bmp.height, tiles = [];
+  // playable areas of the room, in image pixels
+  const segs = (clipRooms && room && Array.isArray(room.segments) && room.segments.length) ? room.segments.map(g => {
+    const sx = W / (room.maxX - room.minX), sy = H / (room.maxY - room.minY);
+    return [(g[0] - room.minX) * sx, (room.maxY - g[3]) * sy, (g[2] - g[0]) * sx, (g[3] - g[1]) * sy];
+  }) : null;
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+  for (let y = 0; y < H; y += TILE)
+    for (let x = 0; x < W; x += TILE) {
+      const w = Math.min(TILE, W - x), h = Math.min(TILE, H - y);
+      cv.width = w; cv.height = h; cx.clearRect(0, 0, w, h);
+      cx.save();
+      if (segs) { cx.beginPath(); segs.forEach(g => cx.rect(g[0] - x, g[1] - y, g[2], g[3])); cx.clip(); }
+      cx.drawImage(bmp, x, y, w, h, 0, 0, w, h);
+      cx.restore();
+      const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+      tiles.push({ url: URL.createObjectURL(blob), x, y, w, h });
+    }
+  bmp.close && bmp.close();
+  return { W, H, list: tiles };
+}
+function tileBounds(r, t) {
+  const rb = roomBounds(r), W = r.tiles.W, H = r.tiles.H;
+  const sx = (rb.getEast() - rb.getWest()) / W, sy = (rb.getNorth() - rb.getSouth()) / H;
+  const e = 0.5;   // half a pixel of overlap hides seams between tiles
+  return L.latLngBounds([rb.getNorth() - (t.y + t.h + e) * sy, rb.getWest() + (t.x - e) * sx], [rb.getNorth() - (t.y - e) * sy, rb.getWest() + (t.x + t.w + e) * sx]);
+}
+function placeRoom(r) {
+  if (!r.overlay) return;
+  r.tileLayers.forEach((l, i) => l.setBounds(tileBounds(r, r.tiles.list[i])));
+  r.ltileLayers.forEach((l, i) => l.setBounds(tileBounds(r, r.ltiles.list[i])));
+  if (r.single) r.single.setBounds(roomBounds(r));
+}
+function roomBounds(r) {
+  const o = offsets[r.scene] || [0, 0];
+  return L.latLngBounds([r.minY + o[1], r.minX + o[0]], [r.maxY + o[1], r.maxX + o[0]]);
+}
+function drawRooms() {
+  const box = document.getElementById('rooms');
+  box.innerHTML = rooms.length ? '' : '—';
+  rooms.forEach(r => {
+    if (r.overlay) map.removeLayer(r.overlay);
+    r.overlay = null;
+    if (REMOTE && (r.rt || r.rlt)) {
+      r.overlay = L.featureGroup(); r.live = {};
+      r.overlay.bindTooltip(r.scene, { sticky: true, className: 'room' });
+      if (r.visible) r.overlay.addTo(map);
+    } else if (r.url || r.ltiles) {
+      r.overlay = L.featureGroup();
+      // with a level image: full image in the background pane (if shown), level image on top of every background
+      const hasLevel = !!r.ltiles;
+      const bgPane = hasLevel ? 'roomsBg' : 'roomsLevel';
+      r.tileLayers = []; r.ltileLayers = []; r.single = null;
+      if (r.tiles) {
+        if (!hasLevel || showBackgrounds) r.tileLayers = r.tiles.list.map(t => L.imageOverlay(t.url, tileBounds(r, t), { interactive: true, className: 'roomtile', pane: bgPane }).addTo(r.overlay));
+      } else if (r.url) {
+        r.single = L.imageOverlay(r.url, roomBounds(r), { interactive: true, className: 'roomtile', pane: 'roomsLevel' }).addTo(r.overlay);
+      }
+      if (hasLevel) r.ltileLayers = r.ltiles.list.map(t => L.imageOverlay(t.url, tileBounds(r, t), { interactive: true, className: 'roomtile', pane: 'roomsLevel' }).addTo(r.overlay));
+      r.overlay.bindTooltip(r.scene, { sticky: true, className: 'room' });
+      if (r.visible) r.overlay.addTo(map);
+      makeDraggable(r);
+    }
+    const row = document.createElement('div'); row.className = 'row'; row.dataset.search = r.scene.toLowerCase();
+    const clipped = !!r.ltiles || (clipRooms && Array.isArray(r.segments) && r.segments.length);
+    row.innerHTML = `<input type="checkbox" ${r.visible ? 'checked' : ''}><label title="${r.scene}">${r.scene}</label><span class="n" title="${r.ltiles ? 'level and background separated' : 'no level image: mark background layers in the game and recapture it, or use ▲ to put it in front'}">${r.url ? (clipped ? '' : '□') : 'no image'}</span><button title="Bring to front" style="padding:0 6px">▲</button>`;
+    row.querySelector('button').onclick = () => { front = front.filter(x => x !== r.scene); front.push(r.scene); store.set('front', front); applyOrder(); };
+    row.querySelector('input').onchange = e => { r.visible = e.target.checked; if (r.overlay) (r.visible ? r.overlay.addTo(map) : map.removeLayer(r.overlay)); applyOrder(); drawSpawns(); drawLinks(); };
+    row.querySelector('label').onclick = () => map.fitBounds(roomBounds(r), { padding: [30, 30] });
+    box.appendChild(row);
+  });
+  applyOrder();
+  if (REMOTE) updateRemoteTiles();
+  document.getElementById('summary').textContent = `${rooms.length} room(s) (${rooms.filter(r => r.ltiles).length} with a level image) · ${spawns.length} spawn point(s) · ${pins.length} pin(s)`;
+}
+function updateRemoteTiles() {
+  if (!REMOTE) return;
+  const view = map.getBounds().pad(0.35), z = map.getZoom(), screenPpu = Math.pow(2, z);
+  const T = EMBED.tileSize || 1024;
+  for (const r of rooms) {
+    if (!r.overlay || !r.visible) continue;
+    const rb = roomBounds(r), W0 = rb.getEast() - rb.getWest(), H0 = rb.getNorth() - rb.getSouth();
+    const used = new Set();
+    const layersToDraw = [];
+    if (r.rlt) layersToDraw.push([r.level, r.rlt, 'roomsLevel']);
+    if (r.rt && (!r.rlt || showBackgrounds)) layersToDraw.push([r.file, r.rt, r.rlt ? 'roomsBg' : 'roomsLevel']);
+    for (const [file, t, pane] of layersToDraw) {
+      const imgPpu = t.W / W0;
+      const L0 = Math.max(0, Math.min(t.levels - 1, Math.floor(Math.log2(Math.max(1, imgPpu / screenPpu)))));
+      const f = Math.pow(2, L0), WL = Math.ceil(t.W / f), HL = Math.ceil(t.H / f);
+      const sx = W0 * f / t.W, sy = H0 * f / t.H, e = 0.5;   // world units per pixel at this level
+      for (let j = 0; j * T < HL; j++) for (let i = 0; i * T < WL; i++) {
+        const w = Math.min(T, WL - i * T), h = Math.min(T, HL - j * T);
+        const west = rb.getWest() + i * T * sx, north = rb.getNorth() - j * T * sy;
+        const b = L.latLngBounds([north - (h + e) * sy, west - e * sx], [north + e * sy, west + (w + e) * sx]);
+        if (!view.intersects(b)) continue;
+        const key = file + '/' + L0 + '/' + i + '_' + j;
+        used.add(key);
+        if (!r.live[key]) r.live[key] = L.imageOverlay(t.base + '/' + L0 + '/' + i + '_' + j + '.webp', b, { interactive: true, className: 'roomtile', pane }).addTo(r.overlay);
+      }
+    }
+    for (const k of Object.keys(r.live)) if (!used.has(k)) { r.overlay.removeLayer(r.live[k]); delete r.live[k]; }
+  }
+  // same stacking as the viewer: rooms in file order, then the ones you brought to the front
+  rooms.forEach(r => { if (r.overlay && r.visible) r.overlay.eachLayer(l => l.bringToFront()); });
+  front.forEach(sc => { const r = rooms.find(x => x.scene === sc); if (r && r.overlay && r.visible) r.overlay.eachLayer(l => l.bringToFront()); });
+}
+if (REMOTE) map.on('moveend zoomend', updateRemoteTiles);
+function applyOrder() {
+  front.forEach(sc => { const r = rooms.find(x => x.scene === sc); if (r && r.overlay && r.visible) r.overlay.eachLayer(l => l.bringToFront()); });
+}
+// start view: where the map opens (yours, and shared copies)
+let startView = store.get('startView', null), useStartView = store.get('useStartView', true) !== false;
+let firstFit = true;
+function fitAll(whole) {
+  if (!whole && firstFit && useStartView && startView) { firstFit = false; map.setView(startView.c, startView.z); return; }
+  firstFit = false;
+  const vis = rooms.filter(r => r.visible);
+  if (vis.length) { let b = roomBounds(vis[0]); vis.forEach(r => b.extend(roomBounds(r))); map.fitBounds(b, { padding: [20, 20] }); }
+  else if (spawns.length) map.fitBounds(L.latLngBounds(spawns.map(s => [s.y, s.x])), { padding: [40, 40] });
+}
+
+// Alt + drag moves a room (for rooms whose coordinates overlap others)
+function makeDraggable(r) {
+  if (READONLY) return;
+  r.overlay.on('mousedown', e => {
+    if (!e.originalEvent.altKey) return;
+    L.DomEvent.stop(e); map.dragging.disable();
+    const start = e.latlng, o0 = (offsets[r.scene] || [0, 0]).slice();
+    const move = ev => { offsets[r.scene] = [o0[0] + ev.latlng.lng - start.lng, o0[1] + ev.latlng.lat - start.lat]; placeRoom(r); };
+    const up = () => { map.off('mousemove', move); map.off('mouseup', up); map.dragging.enable(); store.set('offsets', offsets); drawSpawns(); drawLinks(); };
+    map.on('mousemove', move); map.on('mouseup', up);
+  });
+}
+const bgBox = document.getElementById('bgs');
+bgBox.checked = showBackgrounds;
+bgBox.onchange = () => { showBackgrounds = bgBox.checked; store.set('bgs', showBackgrounds); drawRooms(); drawSpawns(); };
+const clipBox = document.getElementById('clip');
+clipBox.checked = clipRooms;
+clipBox.onchange = async () => { clipRooms = clipBox.checked; store.set('clip', clipRooms); document.getElementById('summary').textContent = 'Preparing room images…'; await prepareTiles(); drawRooms(); drawSpawns(); };
+document.getElementById('resetOffsets').onclick = () => { offsets = {}; store.set('offsets', offsets); drawRooms(); drawSpawns(); };
+
+// ---------- enemy spawns ----------
+const safe = n => n.replace(/[^\p{L}\p{N}_-]/gu, '_');
+const label = kind => nicknames[kind] || kind;
+const enemyPic = kind => icons[kind.toLowerCase()] || icons[label(kind).toLowerCase()] || portraits[safe(kind)] || null;
+function colorFor(name) { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; }
+async function mirrored(kind, url) {
+  if (flippedUrl[kind]) return flippedUrl[kind];
+  const im = new Image(); im.src = url; await im.decode();
+  const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height;
+  const cx = cv.getContext('2d'); cx.translate(im.width, 0); cx.scale(-1, 1); cx.drawImage(im, 0, 0);
+  flippedUrl[kind] = await new Promise(res => cv.toBlob(b => res(URL.createObjectURL(b))));
+  return flippedUrl[kind];
+}
+// the enemy's own sprite at its logged spot, true size, facing the way it faces in the game
+function drawArt(s, ll, tip) {
+  const k = safe(s.name), url = portraits[k];
+  let meta = portraitMeta[k];
+  if (!meta || !url || !meta.w || !meta.h) return false;
+  const flip = s.flip >= 0 ? s.flip === 1 : meta.flip === 1;
+  const k2 = artScale[s.name] || 1;
+  meta = Object.assign({}, meta, { w: meta.w * k2, h: meta.h * k2, ox: meta.ox * k2, oy: meta.oy * k2 });
+  const pxd = flip ? 1 - meta.px : meta.px;
+  const ox = (flip !== (meta.flip === 1)) ? -meta.ox : meta.ox;
+  const cx = ll[1] + ox, cy = ll[0] + meta.oy;
+  const b = L.latLngBounds([cy - meta.py * meta.h, cx - pxd * meta.w], [cy + (1 - meta.py) * meta.h, cx + (1 - pxd) * meta.w]);
+  const ov = L.imageOverlay(url, b, { pane: 'enemyArt', interactive: true, className: 'roomtile' + (s.source === 'hidden' || /^switched off/.test(s.note || '') ? ' sleeping' : '') }).bindTooltip(tip).addTo(artLayer);
+  if (flip) mirrored(k, url).then(u => ov.setUrl(u)).catch(() => {});
+  // the overlay is already on the map here, so hook its image right away (and again if it's re-added)
+  const hookArtWheel = () => {
+    if (READONLY) return;
+    const el = ov.getElement();
+    if (!el || el._wheel) return;
+    el._wheel = true;
+    el.addEventListener('wheel', ev => {
+      if (!ev.altKey) return;
+      ev.preventDefault(); ev.stopPropagation();
+      artScale[s.name] = Math.max(0.05, (artScale[s.name] || 1) * (ev.deltaY < 0 ? 1.05 : 1 / 1.05));
+      store.set('artScale', artScale);
+      clearTimeout(drawArt._t); drawArt._t = setTimeout(drawSpawns, 60);
+    }, { passive: false });
+  };
+  ov.on('add', hookArtWheel); hookArtWheel();
+  return true;
+}
+function drawSpawns() {
+  enemyLayer.clearLayers();
+  artLayer.clearLayers();
+  if (show.art) artLayer.addTo(map); else map.removeLayer(artLayer);
+  const box = document.getElementById('enemies');
+  if (!spawns.length) return;
+  const counts = {};
+  spawns.forEach(s => counts[s.name] = (counts[s.name] || 0) + 1);
+  const hiddenRooms = new Set(rooms.filter(r => !r.visible).map(r => r.scene));
+  // rooms with more than one wave get wave badges
+  const roomWaves = {};
+  spawns.forEach(s => { const w = waveOfS(s); if (w && cat(s) === 'spawned' && !(fix[skey(s)] || {}).hide) roomWaves[s.scene] = Math.max(roomWaves[s.scene] || 0, w); });
+  const maxWave = Math.max(0, ...Object.values(roomWaves));
+  const wbox = document.getElementById('waves'); wbox.innerHTML = '';
+  const chips = [['All', 0], ...Array.from({ length: maxWave }, (_, i) => [String(i + 1), i + 1]), ['None', -1]];
+  chips.forEach(([txt, val]) => {
+    const b = document.createElement('button'); b.textContent = READONLY && val > 0 ? 'Wave ' + txt : READONLY && val === 0 ? 'All enemies' : txt;
+    if ((show.wave || 0) === val) b.classList.add('on');
+    b.onclick = () => { show.wave = val; store.set('show2', show); drawSpawns(); }; wbox.appendChild(b);
+  });
+  if (show.wave === -1) { applySearch(); return; }   // None: no enemies at all
+  spawns.forEach(s => {
+    if (enemyOn[s.name] === false || hiddenRooms.has(s.scene)) return;
+    const c = cat(s);
+    if (!show[c]) return;
+    if ((fix[skey(s)] || {}).hide) return;
+    const sw = waveOfS(s);
+    if (show.wave && (c !== 'spawned' || sw !== show.wave)) return;
+    const multi = (roomWaves[s.scene] || 0) > 1;
+    const off = c === 'placed' && (s.source === 'hidden' || /^switched off/.test(s.note || ''));
+    const o = offsets[s.scene] || [0, 0];
+    const pic = s.source === 'spawner' ? null : enemyPic(s.name);
+    const fromSpawner = c === 'spawned' && /^spawner \d+/.test(s.note || '');
+    const extra = (fromSpawner ? '<i>★ ' + s.note + (fix[skey(s)] ? ' (fixed by you)' : '') + '</i><br>'
+      : c === 'spawned' ? '<i>★ spawned during play' + (multi && sw ? ', group ' + sw : '') + (fix[skey(s)] ? ' (fixed by you)' : '') + '</i><br>'
+      : off ? '<i>placed, switched off until something wakes it</i><br>' : '') + (s.note && c !== 'spawned' ? s.note + '<br>' : '');
+    const tip = extra + `${pic ? `<img src="${pic}" style="width:72px;height:72px;object-fit:contain;display:block;margin:auto">` : ''}<b>${label(s.name)}</b>${s.count > 1 ? ' ×' + s.count : ''}<br><span style="opacity:.7">${s.name !== label(s.name) ? s.name + '<br>' : ''}${s.obj && s.obj !== s.name ? s.obj + '<br>' : ''}${s.scene} · ${s.x.toFixed(0)}, ${s.y.toFixed(0)}</span>`;
+    const ll = [s.y + o[1], s.x + o[0]];
+    const badge = c === 'spawned' ? `<span class="wbadge">${(multi || fromSpawner) && sw ? sw : '★'}</span>` : '';
+    const cls = off ? 'eicon hidden' : 'eicon';
+    const m = s.source === 'spawner'
+      ? L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="spawner"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }) })
+      : pic || badge || off
+      ? L.marker(ll, { icon: L.divIcon({ className: '', html: `<div style="position:relative"><div class="${cls}" style="border-color:${colorFor(s.name)};${pic ? `background-image:url('${pic}')` : `background:${colorFor(s.name)}`}"></div>${badge}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] }) })
+      : L.circleMarker(ll, { radius: 6, color: '#000', weight: 1, fillColor: colorFor(s.name), fillOpacity: .95 });
+    const art = show.art && c !== 'spawner' && drawArt(s, ll, tip);
+    if (!show.markers && c !== 'spawner' && art) return;
+    if (!show.markers && c !== 'spawner' && !show.art) return;
+    m.bindTooltip(tip).addTo(enemyLayer);
+    if (!READONLY) m.on('contextmenu', ev => {
+      const all = ev.originalEvent.shiftKey;
+      const targets = all ? spawns.filter(o => o.scene === s.scene && o.name === s.name && o.source === s.source) : [s];
+      const v = prompt(`${all ? 'All ' + targets.length + ' × ' : ''}${label(s.name)} in ${s.scene}\nSpawn group number (e.g. 1, 2, 3), "h" = hide this marker, empty = undo my fix:`, sw || '');
+      if (v === null) return;
+      targets.forEach(o => {
+        const k = skey(o);
+        if (v.trim() === '') delete fix[k];
+        else if (v.trim().toLowerCase() === 'h') fix[k] = { hide: true };
+        else if (!isNaN(parseInt(v))) fix[k] = { wave: parseInt(v) };
+      });
+      store.set('fix', fix); drawSpawns();
+    });
+  });
+  box.innerHTML = '';
+  Object.keys(counts).sort().forEach(name => {
+    const row = document.createElement('div'); row.className = 'row'; row.dataset.search = name.toLowerCase();
+    row.dataset.search = (name + ' ' + label(name)).toLowerCase();
+    const pic = enemyPic(name);
+    row.innerHTML = `<input type="checkbox" ${enemyOn[name] === false ? '' : 'checked'}>${pic ? `<img class="thumb" src="${pic}" style="outline:2px solid ${colorFor(name)}">` : `<span class="sw" style="background:${colorFor(name)}"></span>`}<label title="${name} — double-click to rename">${label(name)}</label><span class="n">${counts[name]}</span>`;
+    row.querySelector('input').onchange = e => { enemyOn[name] = e.target.checked; store.set('enemyOn', enemyOn); drawSpawns(); };
+    row.querySelector('label').ondblclick = () => {
+      const v = prompt('Your name for "' + name + '" (empty = original):', nicknames[name] || '');
+      if (v === null) return;
+      if (v.trim()) nicknames[name] = v.trim(); else delete nicknames[name];
+      store.set('nicknames', nicknames); drawSpawns();
+    };
+    row.querySelector('label').onclick = () => {
+      const pts = spawns.filter(s => s.name === name).map(s => { const o = offsets[s.scene] || [0, 0]; return [s.y + o[1], s.x + o[0]]; });
+      if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 1 });
+    };
+    box.appendChild(row);
+  });
+  applySearch();
+}
+document.getElementById('allEnemies').onclick = () => {
+  const names = [...new Set(spawns.map(s => s.name))];
+  const anyOn = names.some(n => enemyOn[n] !== false);
+  names.forEach(n => enemyOn[n] = !anyOn); store.set('enemyOn', enemyOn); drawSpawns();
+};
+
+document.getElementById('unfix').onclick = () => { if (confirm('Undo all your wave fixes and show hidden markers again?')) { fix = {}; store.set('fix', fix); drawSpawns(); } };
+['links', 'lines'].forEach(k => {
+  const el = document.getElementById('f' + k[0].toUpperCase() + k.slice(1));
+  el.checked = show[k] !== false;
+  el.onchange = () => { show[k] = el.checked; store.set('show2', show); drawLinks(); drawMyLinks(); };
+});
+['art', 'markers'].forEach(k => {
+  const el = document.getElementById('f' + k[0].toUpperCase() + k.slice(1));
+  el.checked = show[k] !== false;
+  el.onchange = () => { show[k] = el.checked; store.set('show2', show); drawSpawns(); };
+});
+['placed', 'spawned', 'spawner'].forEach(k => {
+  const el = document.getElementById('f' + k[0].toUpperCase() + k.slice(1));
+  el.checked = show[k] !== false;
+  el.onchange = () => { show[k] = el.checked; store.set('show2', show); drawSpawns(); };
+});
+
+// ---------- pins (your own notes, saved in this browser) ----------
+// ---------- your own links: two ends, clicking one jumps to the other ----------
+let myLinks = store.get('links', []);   // [{ a:[lat,lng], b:[lat,lng], label }]
+let linkMode = false, linkStart = null, linkStartMarker = null;
+const myLinkLayer = L.layerGroup().addTo(map);
+const linkBtn = document.getElementById('linkMode');
+function setLinkMode(on) {
+  linkMode = on; linkStart = null;
+  if (linkStartMarker) { map.removeLayer(linkStartMarker); linkStartMarker = null; }
+  linkBtn.classList.toggle('on', on);
+  linkBtn.textContent = on ? 'Click first spot…' : '+ Link';
+  map.getContainer().style.cursor = on ? 'crosshair' : '';
+  if (on && pinMode) pinBtn.click();
+}
+linkBtn.onclick = () => setLinkMode(!linkMode);
+function saveLinks() { store.set('links', myLinks); drawMyLinks(); }
+function drawMyLinks() {
+  myLinkLayer.clearLayers();
+  if (!show.links && !show.lines) return;
+  myLinks.forEach((lk, i) => {
+    if (show.lines) L.polyline([lk.a, lk.b], { color: '#ffd24d', weight: 2, opacity: .8, dashArray: '6 6', pane: 'links', interactive: false }).addTo(myLinkLayer);
+    if (!show.links) return;
+    const name = lk.label || 'Link';
+    [['a', 'b'], ['b', 'a']].forEach(([me, other]) => {
+      const m = L.marker(lk[me], { pane: 'links', draggable: !READONLY, icon: L.divIcon({ className: '', html: '<div class="door" style="border-color:#ffd24d;color:#ffd24d">⇄</div>', iconSize: [22, 22], iconAnchor: [11, 11] }) })
+        .bindTooltip('<b>' + name + '</b><br><span style="opacity:.7">click to jump to the other end' + (READONLY ? '' : ' · right-click to rename / delete') + '</span>')
+        .on('click', () => jumpTo(lk[other]))
+        .addTo(myLinkLayer);
+      if (!READONLY) {
+        m.on('dragend', ev => { const ll = ev.target.getLatLng(); lk[me] = [ll.lat, ll.lng]; saveLinks(); });
+        m.on('contextmenu', () => {
+          const v = prompt('Name for this link (empty = no name).\nType "delete" to remove it.', lk.label || '');
+          if (v === null) return;
+          if (v.trim().toLowerCase() === 'delete') myLinks.splice(i, 1); else lk.label = v.trim();
+          saveLinks();
+        });
+      }
+    });
+  });
+}
+map.on('click', e => {
+  if (!linkMode || READONLY) return;
+  const ll = [e.latlng.lat, e.latlng.lng];
+  if (!linkStart) {
+    linkStart = ll;
+    linkStartMarker = L.marker(ll, { pane: 'links', interactive: false, icon: L.divIcon({ className: '', html: '<div class="door" style="border-color:#ffd24d;color:#ffd24d">⇄</div>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(map);
+    linkBtn.textContent = 'Click second spot…';
+    return;
+  }
+  const label = prompt('Name for this link (optional, e.g. "Elevator"):', '');
+  myLinks.push({ a: linkStart, b: ll, label: (label || '').trim() });
+  setLinkMode(false);
+  saveLinks();
+});
+
+const pinBtn = document.getElementById('pinMode');
+pinBtn.onclick = () => { if (!pinMode && linkMode) setLinkMode(false); pinMode = !pinMode; pinBtn.classList.toggle('on', pinMode); map.getContainer().style.cursor = pinMode ? 'crosshair' : ''; };
+map.on('click', e => {
+  if (!pinMode || READONLY) return;
+  const names = Object.keys(icons);
+  const text = prompt('Pin label, e.g. "Hidden item".' + (names.length ? '\nTo use one of your icons, start with its name and a colon, e.g. "' + names[0] + ': Shrine 2".\nIcons: ' + names.join(', ') : '\n(Put PNGs in MapCaptures\\icons to use your own pin icons.)'));
+  if (text) { pins.push({ x: e.latlng.lng, y: e.latlng.lat, label: text, icon: text.match(/^\p{Extended_Pictographic}/u) ? '' : '📍', done: false }); savePins(); }
+});
+function savePins() { store.set('pins', pins); drawPins(); drawRooms(); }
+function drawPins() {
+  pinLayer.clearLayers();
+  const box = document.getElementById('pins'); box.innerHTML = pins.length ? '' : 'None yet';
+  pins.forEach((p, i) => {
+    const mm = p.label.match(/^([^:]+):\s*(.*)$/);
+    const ic = mm && icons[mm[1].trim().toLowerCase()];
+    const html = ic ? `<img class="pin ${p.done ? 'done' : ''}" src="${ic}" style="width:28px;height:28px;object-fit:contain">` : `<div class="pin ${p.done ? 'done' : ''}">${p.icon || ''}</div>`;
+    const m = L.marker([p.y, p.x], { icon: L.divIcon({ className: '', html, iconSize: ic ? [28, 28] : [20, 20], iconAnchor: ic ? [14, 14] : [10, 18] }), draggable: !READONLY })
+      .bindTooltip(p.label + (p.done ? ' ✓' : ''))
+      .on('contextmenu', () => { p.done = !p.done; savePins(); })
+      .on('dragend', ev => { const ll = ev.target.getLatLng(); p.x = ll.lng; p.y = ll.lat; savePins(); })
+      .addTo(pinLayer);
+    const row = document.createElement('div'); row.className = 'row'; row.dataset.search = p.label.toLowerCase();
+    row.innerHTML = `<input type="checkbox" ${p.done ? 'checked' : ''} title="found"><label>${p.label}</label><button style="padding:0 6px">×</button>`;
+    row.querySelector('input').onchange = e => { p.done = e.target.checked; savePins(); };
+    row.querySelector('label').onclick = () => map.setView([p.y, p.x], Math.max(map.getZoom(), 0));
+    row.querySelector('button').onclick = () => { if (confirm('Delete pin "' + p.label + '"?')) { pins.splice(i, 1); savePins(); } };
+    box.appendChild(row);
+  });
+  applySearch();
+}
+function importPins(text) { try { const p = JSON.parse(text); if (Array.isArray(p)) { pins = pins.concat(p); store.set('pins', pins); } } catch { alert('Not a pins file.'); } }
+document.getElementById('importPins').onchange = async e => { if (e.target.files[0]) { importPins(await e.target.files[0].text()); drawPins(); drawRooms(); } };
+document.getElementById('exportPins').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(pins, null, 1)], { type: 'application/json' }));
+  a.download = 'inari-pins.json'; a.click();
+};
+
+// ---------- your own images (MapCaptures\custom): place, move, resize, fade ----------
+function assetBounds(name) {
+  const a = assets[name], p = assetPos[name];
+  return L.latLngBounds([p.y - p.w * (a.ratio || 1), p.x], [p.y, p.x + p.w]);
+}
+function drawAssets() {
+  assetLayer.clearLayers();
+  const box = document.getElementById('assets');
+  const names = Object.keys(assets).sort();
+  if (!names.length) return;
+  box.innerHTML = '';
+  names.forEach(name => {
+    const a = assets[name];
+    if (!assetPos[name]) { const c = map.getCenter(); assetPos[name] = { x: c.lng, y: c.lat, w: (a.px || 320) / 32, on: true, op: 1 }; store.set('assets', assetPos); }
+    const p = assetPos[name];
+    a.overlay = L.imageOverlay(a.url, assetBounds(name), { interactive: true, opacity: p.op ?? 1 }).bindTooltip(name, { sticky: true, className: 'room' });
+    if (p.on) a.overlay.addTo(assetLayer);
+    if (!READONLY) a.overlay.on('mousedown', e => {
+      if (!e.originalEvent.altKey) return;
+      L.DomEvent.stop(e); map.dragging.disable();
+      const start = e.latlng, x0 = p.x, y0 = p.y;
+      const move = ev => { p.x = x0 + ev.latlng.lng - start.lng; p.y = y0 + ev.latlng.lat - start.lat; a.overlay.setBounds(assetBounds(name)); };
+      const up = () => { map.off('mousemove', move); map.off('mouseup', up); map.dragging.enable(); store.set('assets', assetPos); };
+      map.on('mousemove', move); map.on('mouseup', up);
+    });
+    const hookWheel = () => {
+      if (READONLY) return;
+      const el = a.overlay.getElement();
+      if (!el || el._wheelHooked) return;
+      el._wheelHooked = true;
+      el.addEventListener('wheel', ev => {
+        if (!ev.altKey) return;
+        ev.preventDefault(); ev.stopPropagation();
+        p.w *= ev.deltaY < 0 ? 1.05 : 1 / 1.05; a.overlay.setBounds(assetBounds(name)); store.set('assets', assetPos);
+      }, { passive: false });
+    };
+    a.overlay.on('add', hookWheel); hookWheel();
+    const row = document.createElement('div'); row.className = 'row'; row.dataset.search = name.toLowerCase();
+    row.innerHTML = `<input type="checkbox" ${p.on ? 'checked' : ''}><img class="thumb" src="${a.url}"><label title="Click to go there">${name}</label><input type="range" min="0.1" max="1" step="0.05" value="${p.op ?? 1}" title="opacity">`;
+    const [chk, , , op] = row.children;
+    chk.onchange = e => { p.on = e.target.checked; store.set('assets', assetPos); p.on ? a.overlay.addTo(assetLayer) : assetLayer.removeLayer(a.overlay); };
+    op.oninput = e => { p.op = +e.target.value; a.overlay.setOpacity(p.op); store.set('assets', assetPos); };
+    row.querySelector('label').onclick = () => map.fitBounds(assetBounds(name), { padding: [40, 40] });
+    row.querySelector('label').ondblclick = () => { const c = map.getCenter(); p.x = c.lng; p.y = c.lat; a.overlay.setBounds(assetBounds(name)); store.set('assets', assetPos); };
+    box.appendChild(row);
+  });
+  applySearch();
+}
+
+// ---------- transitions: exits, where they lead, click to jump ----------
+const linkLayer = L.layerGroup().addTo(map);
+function parseLinks(text) {
+  const seen = new Set();
+  doors = []; entries = [];
+  for (const l of text.split(/\r?\n/).slice(1)) {
+    const c = l.split(',');
+    if (c.length < 7) continue;
+    const it = { kind: c[0], scene: c[1], name: c[2], x: parseFloat(c[3]), y: parseFloat(c[4]), w: parseFloat(c[5]), h: parseFloat(c[6]), target: (c[7] || '').trim() };
+    if (isNaN(it.x) || isNaN(it.y)) continue;
+    const k = it.kind + it.scene + Math.round(it.x) + ',' + Math.round(it.y);
+    if (seen.has(k)) continue; seen.add(k);
+    (it.kind === 'door' ? doors : entries).push(it);
+  }
+}
+const at = (scene, x, y) => { const o = offsets[scene] || [0, 0]; return [y + o[1], x + o[0]]; };
+function destinationOf(d) {
+  const p = at(d.scene, d.x, d.y);
+  const cands = entries.filter(e => e.scene === d.target);
+  if (cands.length) {
+    let best = null, bd = Infinity;
+    for (const e of cands) { const q = at(e.scene, e.x, e.y); const dd = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2; if (dd < bd) { bd = dd; best = q; } }
+    return best;
+  }
+  const r = rooms.find(r => r.scene === d.target);
+  return r ? roomBounds(r).getCenter() : null;
+}
+function jumpTo(ll) {
+  map.flyTo(ll, Math.max(map.getZoom(), 1), { duration: 0.8 });
+  const m = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="pulse"></div>', iconSize: [60, 60], iconAnchor: [30, 30] }), interactive: false, pane: 'links' }).addTo(map);
+  setTimeout(() => map.removeLayer(m), 2600);
+}
+function drawLinks() {
+  linkLayer.clearLayers();
+  if (!show.links && !show.lines) return;
+  const hidden = new Set(rooms.filter(r => !r.visible).map(r => r.scene));
+  for (const d of doors) {
+    if (hidden.has(d.scene)) continue;
+    const from = at(d.scene, d.x, d.y), to = destinationOf(d);
+    const sameRoom = d.target === d.scene;
+    if (show.lines && to && !sameRoom)
+      L.polyline([from, to], { color: '#4fd1c5', weight: 2, opacity: .75, dashArray: '6 6', pane: 'links', interactive: false }).addTo(linkLayer);
+    if (!show.links) continue;
+    const door = L.marker(from, { pane: 'links', icon: L.divIcon({ className: '', html: '<div class="door">⇄</div>', iconSize: [22, 22], iconAnchor: [11, 11] }) })
+      .bindTooltip('<b>To ' + (d.target || '?') + '</b>' + (to ? '<br><span style="opacity:.7">click to jump there</span>' : '<br><span style="opacity:.7">not mapped yet</span>'))
+      .addTo(linkLayer);
+    if (to) {
+      door.on('click', () => jumpTo(to));
+      L.marker(to, { pane: 'links', icon: L.divIcon({ className: '', html: '<div class="arrive"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }) })
+        .bindTooltip('Arrival from ' + d.scene + '<br><span style="opacity:.7">click to jump back</span>')
+        .on('click', () => jumpTo(from)).addTo(linkLayer);
+    }
+  }
+}
+
+// ---------- search + coordinates ----------
+function applySearch() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('#side .row[data-search]').forEach(r => r.style.display = !q || r.dataset.search.includes(q) ? '' : 'none');
+}
+document.getElementById('search').addEventListener('input', applySearch);
+map.on('mousemove', e => document.getElementById('coords').textContent = `x ${e.latlng.lng.toFixed(1)}, y ${e.latlng.lat.toFixed(1)}`);
+
+drawPins();
+drawMyLinks();
+
+const startInfo = () => document.getElementById('startInfo').textContent = startView ? 'Saved: x ' + startView.c[1].toFixed(0) + ', y ' + startView.c[0].toFixed(0) + ', zoom ' + startView.z.toFixed(1) : 'None saved: the map opens showing everything.';
+document.getElementById('useStart').checked = useStartView;
+document.getElementById('useStart').onchange = e => { useStartView = e.target.checked; store.set('useStartView', useStartView); };
+document.getElementById('setStart').onclick = () => { const c = map.getCenter(); startView = { c: [c.lat, c.lng], z: map.getZoom() }; store.set('startView', startView); startInfo(); };
+document.getElementById('clearStart').onclick = () => { startView = null; store.set('startView', null); startInfo(); };
+startInfo();
+if (READONLY) {
+  const b = document.createElement('button'); b.textContent = 'Whole map';
+  b.style.cssText = 'margin-left:6px';
+  b.onclick = () => fitAll(true);
+  document.getElementById('roBar').appendChild(b);
+}
+
+if (READONLY) {
+  document.getElementById('roBar').appendChild(document.getElementById('waves'));
+  (async () => {
+    const files = [];
+    for (const e of EMBED.files) {
+      let blob;
+      try { blob = await (await fetch(e.data || e.url)).blob(); }
+      catch (err) { document.getElementById('summary').textContent = 'Could not load ' + e.path + ' (open this page from a web server, e.g. GitHub Pages).'; continue; }
+      const f = new File([blob], e.name, { type: blob.type, lastModified: 1 });
+      Object.defineProperty(f, 'webkitRelativePath', { value: e.path });
+      files.push(f);
+    }
+    await loadFiles(files);
+  })();
+}
+
+// ================= shareable export =================
+const blobToDataURL = b => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); });
+async function encodeImage(file, scale) {
+  const bmp = await createImageBitmap(file);
+  const w = Math.max(1, Math.round(bmp.width * scale)), h = Math.max(1, Math.round(bmp.height * scale));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d'); cx.imageSmoothingEnabled = scale < 1; cx.drawImage(bmp, 0, 0, w, h);
+  bmp.close && bmp.close();
+  let blob = await new Promise(r => cv.toBlob(r, 'image/webp', 0.86));
+  if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  return blobToDataURL(blob);
+}
+function loadScript(src) { return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
+const canvasBlob = (cv) => new Promise(r => cv.toBlob(b => b && b.type === 'image/webp' ? r(b) : cv.toBlob(r, 'image/png'), 'image/webp', 0.86));
+
+document.getElementById('webBtn').onclick = async () => {
+  const info = document.getElementById('shareInfo');
+  const paths = Object.keys(loadedFiles);
+  if (!paths.length) { info.textContent = 'Load your MapCaptures folder first.'; return; }
+  info.textContent = 'Loading the zip library…';
+  if (!window.JSZip) { try { await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'); } catch { info.textContent = 'Could not load JSZip (needs internet).'; return; } }
+  const zip = new JSZip();
+  const scale = parseFloat(document.getElementById('shareQ').value), withBg = document.getElementById('shareBg').checked;
+  const T = 1024, tiles = {}, files = [];
+  const fileByName = {}; paths.forEach(p => fileByName[loadedFiles[p].name] = loadedFiles[p]);
+  // tile pyramid of one room image: level 0 = full detail, each next level half the size
+  const pyramid = async (name, room) => {
+    const src = fileByName[name]; if (!src) return;
+    const bmp = await createImageBitmap(src);
+    const W = Math.max(1, Math.round(bmp.width * scale)), H = Math.max(1, Math.round(bmp.height * scale));
+    const segs = (clipRooms && Array.isArray(room.segments) && room.segments.length) ? room.segments.map(g => {
+      const sx = W / (room.maxX - room.minX), sy = H / (room.maxY - room.minY);
+      return [(g[0] - room.minX) * sx, (room.maxY - g[3]) * sy, (g[2] - g[0]) * sx, (g[3] - g[1]) * sy];
+    }) : null;
+    const base = 'data/tiles/' + name.replace(/[^A-Za-z0-9_.-]/g, '_');
+    let levels = 0;
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+    for (let L0 = 0; ; L0++) {
+      const f = Math.pow(2, L0), WL = Math.ceil(W / f), HL = Math.ceil(H / f);
+      for (let j = 0; j * T < HL; j++) for (let i = 0; i * T < WL; i++) {
+        const w = Math.min(T, WL - i * T), h = Math.min(T, HL - j * T);
+        cv.width = w; cv.height = h; cx.clearRect(0, 0, w, h);
+        cx.save();
+        if (segs) { cx.beginPath(); segs.forEach(g => cx.rect(g[0] / f - i * T, g[1] / f - j * T, g[2] / f, g[3] / f)); cx.clip(); }
+        cx.imageSmoothingEnabled = f > 1 || scale < 1;
+        const k = bmp.width / W;   // source pixels per exported pixel at level 0
+        cx.drawImage(bmp, i * T * f * k, j * T * f * k, w * f * k, h * f * k, 0, 0, w, h);
+        cx.restore();
+        zip.file(base + '/' + L0 + '/' + i + '_' + j + '.webp', await canvasBlob(cv));
+      }
+      levels++;
+      if (WL <= T && HL <= T) break;
+    }
+    bmp.close && bmp.close();
+    tiles[name] = { W, H, levels, base };
+  };
+  let n = 0;
+  for (const r of rooms) {
+    info.textContent = 'Cutting tiles for room ' + (++n) + ' / ' + rooms.length + '…';
+    if (r.level) await pyramid(r.level, r);
+    if (withBg || !r.level) await pyramid(r.file, r);
+  }
+  const roomFiles = new Set(rooms.map(r => r.file)), levelFiles = new Set(rooms.map(r => r.level).filter(Boolean));
+  for (const path of paths) {
+    const f = loadedFiles[path];
+    if (roomFiles.has(f.name) || levelFiles.has(f.name)) continue;
+    const zpath = 'data/files/' + path.split('/').map(x => x.replace(/[^A-Za-z0-9_. -]/g, '_')).join('/');
+    zip.file(zpath, f);
+    files.push({ path, name: f.name, url: encodeURI(zpath) });
+  }
+  const st = {};
+  STORE_KEYS.forEach(k => { st[k] = store.get(k, undefined); });
+  st.show2 = Object.assign({}, show, { wave: 0 });
+  st.bgs = withBg && showBackgrounds;
+  const embed = '<script>window.INARI_EMBED=' + JSON.stringify({ remote: true, tileSize: T, files, tiles, store: st }).replace(/<\//g, '<\\/') + ';<\/script>';
+  zip.file('index.html', ORIGINAL_HTML.replace('<body>', '<body>' + embed));
+  zip.file('.nojekyll', '');
+  info.textContent = 'Zipping…';
+  const blob = await zip.generateAsync({ type: 'blob' }, m => { info.textContent = 'Zipping… ' + m.percent.toFixed(0) + '%'; });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'INARI-map-site.zip'; a.click();
+  const count = Object.keys(zip.files).length;
+  info.textContent = 'Saved INARI-map-site.zip (' + (blob.size / 1048576).toFixed(1) + ' MB, ' + count + ' files). Unzip it and put index.html + the data folder in a GitHub Pages repository.';
+};
+
+document.getElementById('shareBtn').onclick = async () => {
+  const info = document.getElementById('shareInfo');
+  const paths = Object.keys(loadedFiles);
+  if (!paths.length) { info.textContent = 'Load your MapCaptures folder first.'; return; }
+  const scale = parseFloat(document.getElementById('shareQ').value), withBg = document.getElementById('shareBg').checked;
+  const roomFiles = new Set(rooms.map(r => r.file)), levelFiles = new Set(rooms.map(r => r.level).filter(Boolean));
+  const out = [], tiles = {};
+  let n = 0;
+  // room images: shipped as ready-cut WebP tiles, so the shared copy has nothing to decode or cut on opening
+  const packTiles = async (t) => {
+    const list = [];
+    for (const x of t.list) {
+      const bmp = await createImageBitmap(await (await fetch(x.url)).blob());
+      const w = Math.max(1, Math.round(x.w * scale)), h = Math.max(1, Math.round(x.h * scale));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d'); cx.imageSmoothingEnabled = scale < 1; cx.drawImage(bmp, 0, 0, w, h);
+      bmp.close && bmp.close();
+      let blob = await new Promise(r => cv.toBlob(r, 'image/webp', 0.86));
+      if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+      list.push({ u: await blobToDataURL(blob), x: Math.round(x.x * scale), y: Math.round(x.y * scale), w, h });
+    }
+    return { W: Math.round(t.W * scale), H: Math.round(t.H * scale), list };
+  };
+  for (const r of rooms) {
+    info.textContent = 'Packing room ' + (++n) + ' / ' + rooms.length + '…';
+    if (r.ltiles) tiles[r.level] = await packTiles(r.ltiles);
+    if (r.tiles && (withBg || !r.ltiles)) tiles[r.file] = await packTiles(r.tiles);
+  }
+  n = 0;
+  for (const path of paths) {
+    const f = loadedFiles[path], nm = f.name;
+    if (roomFiles.has(nm) || levelFiles.has(nm)) continue;   // already shipped as tiles
+    info.textContent = 'Packing file ' + (++n) + '…';
+    out.push({ path, name: nm, data: await blobToDataURL(f) });
+  }
+  const st = {};
+  STORE_KEYS.forEach(k => { st[k] = store.get(k, undefined); });
+  st.show2 = Object.assign({}, show, { wave: 0 });
+  st.bgs = withBg && showBackgrounds;
+  const embed = '<script>window.INARI_EMBED=' + JSON.stringify({ files: out, tiles, store: st }).replace(/<\//g, '<\\/') + ';<\/script>';
+  const html = ORIGINAL_HTML.replace('<body>', '<body>' + embed);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = 'INARI-map.html'; a.click();
+  info.textContent = 'Saved INARI-map.html (' + (html.length / 1048576).toFixed(1) + ' MB). Send that file; it opens in any browser, view-only.';
+};
+
+</script></body></html>
