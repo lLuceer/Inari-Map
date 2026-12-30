@@ -1,0 +1,339 @@
+time,scene,name,x,y,kind,type,wave,source,note,flip
+2026-12-29 20:30:25,Scene_Kanae_Lv024_Dev,Enemy_RifleMan,-1086.1,35.3,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:30:25,Scene_Kanae_Lv021_Dev,Enemy_RifleMan,-2016.9,-129.0,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:30:25,Scene_Kanae_Lv022_Dev,Enemy_SmallBoom,-1803.3,-125.5,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv024_Dev,Enemy_Turret,-1271.8,-20.4,Enemy_Turret,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),
+2026-12-29 20:30:25,Scene_Kanae_Lv024_Dev,Enemy_Turret,-1284.5,-8.4,Enemy_Turret,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),
+2026-12-29 20:30:25,Scene_Kanae_Lv022_Dev,Enemy_Bow,-1747.9,-88.8,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv025_Dev,Enemy_Bow,-838.1,100.2,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:30:25,Scene_Kanae_Lv021_Dev,Enemy_RifleMan,-2138.9,-132.7,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv025_Dev,Enemy_Bow,-1014.6,90.4,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv024_Dev,Enemy_RifleMan,-1152.9,35.2,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:30:25,Scene_Kanae_Lv021_Dev,Enemy_RifleMan,-2013.1,-129.0,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv025_Dev,Enemy_Bow,-889.8,100.5,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv022_Dev,Enemy_Bow,-1892.5,-125.7,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv025_Dev,Enemy_SmallBoom,-865.7,100.5,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv024_Dev,Enemy_TutorialDummy,-1376.1,-32.9,Enemy_TutorialDummy,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv024_Dev,Enemy_Turret,-1271.5,3.6,Enemy_Turret,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),
+2026-12-29 20:30:25,Scene_Kanae_Lv022_Dev,Enemy_SmallBoom,-1937.8,-150.5,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv024_Dev,Enemy_Turret,-1260.4,-8.4,Enemy_Turret,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),
+2026-12-29 20:30:25,Scene_Kanae_Lv021_Dev,Enemy_RifleMan,-2009.0,-129.0,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv022_Dev,Enemy_RifleMan,-1850.3,-125.8,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv023_Dev,Enemy_Bow,-1660.0,-131.9,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:30:25,Scene_Kanae_Lv022_Dev,Enemy_RifleMan,-1920.2,-125.8,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:30:25,Scene_Kanae_Lv022_Dev,Enemy_RifleMan,-1706.4,-88.6,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_Bow,1163.8,-431.9,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_SmallBoom,1182.7,-431.5,Enemy_SmallBoom,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,MonsterSpawnTrigger,1175.0,-426.1,Spawner: MonsterSpawnTriggerAction,MonsterSpawnTriggerAction,,spawner,MonsterSpawner,
+2026-12-29 20:32:49,Scene_Kanae_Lv003_Dev,Enemy_Bow,792.9,-478.7,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv003_Dev,Enemy_SmallBoom,791.3,-509.2,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_Bow,443.2,-589.9,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv003_Dev,Enemy_Bow,936.5,-464.8,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_SmallBoom,1003.1,-478.7,Enemy_SmallBoom,EnemyInGameEntity,2,spawned,spawner 3; wave 2,0
+2026-12-29 20:32:49,Scene_Kanae_Lv001_Dev,Enemy_RifleMan,389.9,-623.6,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_RifleMan,532.4,-549.9,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:32:49,Scene_Kanae_Lv003_Dev,Enemy_Bow,807.6,-509.8,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,MonsterSpawnTrigger,1013.8,-468.8,Spawner: MonsterSpawnTriggerAction,MonsterSpawnTriggerAction,,spawner,MonsterSpawner,
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_RifleMan,473.6,-559.8,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_RifleMan,1148.9,-431.7,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 2; wave 1,0
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_SmallBoom,650.6,-549.6,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_Bow,705.1,-547.8,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:32:49,Scene_Kanae_Lv003_Dev,Enemy_RifleMan,811.9,-478.9,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_RifleMan,1015.4,-466.7,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 3; wave 1,1
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_SmallBoom,516.3,-549.4,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_Bow,1083.5,-478.9,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv001_Dev,Enemy_Bow,261.2,-610.9,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_RifleMan,1025.3,-478.8,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 3; wave 2,1
+2026-12-29 20:32:49,Scene_Kanae_Lv003_Dev,Enemy_SmallBoom,890.6,-478.2,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_SmallBoom,1001.9,-478.5,Enemy_SmallBoom,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_Bow,1162.6,-444.6,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:32:49,Scene_Kanae_Lv003_1_Dev,Enemy_SmallBoom,885.3,-428.4,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_RifleMan,1139.8,-444.8,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_Fighter,1024.1,-478.7,Enemy_Fighter,EnemyInGameEntity,3,spawned,spawner 3; wave 3,1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_SmallBoom,1027.3,-478.5,Enemy_SmallBoom,EnemyInGameEntity,1,spawned,spawner 3; wave 1,1
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_RifleMan,478.5,-589.7,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv003_Dev,Enemy_SmallBoom,770.7,-478.3,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_SmallBoom,715.0,-538.3,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:32:49,Scene_Kanae_Lv001_Dev,Enemy_Bow,320.5,-623.7,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_RifleMan,697.4,-538.9,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_Fighter,1229.8,-431.9,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:32:49,Scene_Kanae_Lv001_Dev,Enemy_SmallBoom,296.9,-632.5,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:32:49,Scene_Kanae_Lv003_Dev,Enemy_SmallBoom,763.9,-478.5,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_Bow,1014.9,-466.9,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 3; wave 2,1
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_RifleMan,1209.2,-431.8,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:32:49,Scene_Kanae_Lv004_Dev,Enemy_RifleMan,1014.3,-466.7,Enemy_RifleMan,EnemyInGameEntity,4,spawned,spawner 3; wave 4,1
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_Bow,672.4,-538.4,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:32:49,Scene_Kanae_Lv002_Dev,Enemy_Bow,477.3,-598.8,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:39:40,Scene_Kanae_LvMidBoss_Dev,Enemy_TutorialDummy,1877.2,-294.9,Enemy_TutorialDummy,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:39:40,Scene_Kanae_LvMidBoss_Dev,Enemy_TutorialDummy,1871.7,-294.9,Enemy_TutorialDummy,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:39:40,Scene_Kanae_LvMidBoss_Dev,Boss_KanaeDoorKeeper,1740.0,-294.7,Scr_Boss_Profile_KanaeDoorKeeper,KanaeDoorKeeperBossInGameEntity,,placed,,0
+2026-12-29 20:39:40,Scene_Kanae_LvMidBoss_Dev,Enemy_TutorialDummy,1883.5,-294.9,Enemy_TutorialDummy,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2489.2,-142.9,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_Fighter,2272.3,-168.9,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 2; wave 1,1
+2026-12-29 20:43:22,Scene_Kanae_Lv008_1_Dev,Enemy_RifleMan,2827.5,50.4,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,3087.8,6.2,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,3063.0,-3.9,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2505.6,-131.8,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:43:22,Scene_Kanae_Lv009_Dev,Enemy_SmallBoom,3243.2,59.7,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_SmallBoom,3087.1,-3.4,Enemy_SmallBoom,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_Bow,3090.4,6.2,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:43:22,Scene_Kanae_Lv007_Dev,Enemy_BoomBig,2590.7,-141.7,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_SmallBoom,2509.4,-142.3,Enemy_SmallBoom,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_Bow,3369.9,96.2,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv009_Dev,Enemy_SmallBoom,3176.7,-5.1,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_SmallBoom,2352.5,-171.0,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:43:22,Scene_Kanae_Lv011_Dev,Enemy_BoomBig,3560.9,199.4,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2409.9,-142.7,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:43:22,Scene_Kanae_Lv009_Dev,Enemy_Bow,3262.6,59.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_BoomBig,3538.7,140.3,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_RifleMan,3329.8,139.1,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv011_Dev,Enemy_Bow,3551.5,210.3,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:43:22,Scene_Kanae_Lv011_Dev,Enemy_Bow,3525.4,198.2,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_Bow,2491.8,-131.9,Enemy_Bow,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_BoomBig,3336.2,97.5,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_Bow,2952.4,-31.0,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv011_Dev,Enemy_RifleMan,3551.7,198.1,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:43:22,Scene_Kanae_Lv011_1_Dev,Enemy_Bow,3247.4,99.5,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_Bow,3092.4,-3.7,Enemy_Bow,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:43:22,Scene_Kanae_Lv007_Dev,Enemy_RifleMan,2671.2,-132.9,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_Bow,3067.4,6.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_Fighter,2976.5,-30.8,Enemy_Fighter,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_BoomBig,2908.4,-54.6,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_Fighter,3346.7,96.4,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,3065.4,-3.8,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:43:22,Scene_Kanae_Lv007_Dev,Enemy_BoomBig,2656.7,-131.8,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_Bow,3088.6,-3.8,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:43:22,Scene_Kanae_Lv007_Dev,Enemy_SmallBoom,2663.9,-107.3,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_Fighter,2496.2,-142.9,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:43:22,Scene_Kanae_Lv011_1_Dev,Enemy_Bow,3049.1,115.4,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2439.8,-142.8,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:43:22,Scene_Kanae_Lv009_Dev,Enemy_BoomBig,3241.3,21.2,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv011_Dev,Enemy_BoomBig,3551.9,174.4,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_Bow,3352.8,139.1,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_SmallBoom,2921.5,-3.4,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv007_Dev,Enemy_RifleMan,2700.9,-75.6,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv011_1_Dev,Enemy_RifleMan,3115.7,120.2,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_1_Dev,Enemy_BoomBig,2797.8,51.3,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,2999.4,-3.9,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv011_Dev,Enemy_RifleMan,3543.1,198.3,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_Bow,3507.8,139.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_SmallBoom,3358.2,86.6,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv007_Dev,Enemy_SmallBoom,2691.4,-96.4,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_Bow,2305.0,-168.9,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:43:22,Scene_Kanae_Lv011_Dev,Enemy_Fighter,3579.5,198.0,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_RifleMan,3370.8,96.1,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_SmallBoom,3065.8,6.8,Enemy_SmallBoom,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:43:22,Scene_Kanae_Lv009_Dev,Enemy_RifleMan,3265.5,20.2,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_Fighter,3064.0,6.4,Enemy_Fighter,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_1_Dev,Enemy_RifleMan,2914.1,33.0,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_RifleMan,3549.1,139.2,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv007_Dev,Enemy_Bow,2685.1,-132.7,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_RifleMan,3376.7,96.4,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_Bow,2490.9,-131.8,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:43:22,Scene_Kanae_Lv011_Dev,Boss_Kanae,3760.6,213.7,Scr_Boss_Profile_Kanae_First,BossInGameEntity,,placed,switched off at load,1
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_Bow,2929.0,-42.5,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,3089.1,6.3,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:43:22,Scene_Kanae_Lv009_Dev,Enemy_RifleMan,3232.9,59.2,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv007_Dev,Enemy_Bow,2641.1,-132.9,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:43:22,Scene_Kanae_Lv010_Dev,Enemy_BoomBig,3523.1,140.1,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:43:22,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2506.8,-131.8,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2505.6,-131.8,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_SmallBoom,2352.5,-171.0,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_RifleMan,3376.7,96.4,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,3063.0,-3.9,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_Bow,3067.4,6.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,3087.8,6.2,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:48:48,Scene_Kanae_Lv007_Dev,Enemy_Bow,2641.1,-132.9,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_1_Dev,Enemy_RifleMan,2914.1,33.0,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_SmallBoom,2921.5,-3.4,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_SmallBoom,3087.1,-3.4,Enemy_SmallBoom,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:48:48,Scene_Kanae_Lv008_1_Dev,Enemy_BoomBig,2797.8,51.3,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_Fighter,2976.5,-30.8,Enemy_Fighter,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_1_Dev,Enemy_RifleMan,2827.5,50.4,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_Bow,2491.8,-131.9,Enemy_Bow,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_Bow,2490.9,-131.8,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:48:48,Scene_Kanae_Lv007_Dev,Enemy_RifleMan,2700.9,-75.6,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_BoomBig,3538.7,140.3,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:48:48,Scene_Kanae_Lv007_Dev,Enemy_SmallBoom,2663.9,-107.3,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2506.8,-131.8,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:48:48,Scene_Kanae_Lv011_1_Dev,Enemy_Bow,3049.1,115.4,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_SmallBoom,3065.8,6.8,Enemy_SmallBoom,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:48:48,Scene_Kanae_Lv009_Dev,Enemy_SmallBoom,3243.2,59.7,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_Fighter,2272.3,-168.9,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 2; wave 1,1
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2489.2,-142.9,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_BoomBig,3336.2,97.5,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:48:48,Scene_Kanae_Lv009_Dev,Enemy_SmallBoom,3176.7,-5.1,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_Bow,3088.6,-3.8,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:48:48,Scene_Kanae_Lv011_Dev,Enemy_BoomBig,3551.9,174.4,Enemy_BoomBig,EnemyInGameEntity,,placed,,1
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_Bow,3352.8,139.1,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_Bow,2305.0,-168.9,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv009_Dev,Enemy_BoomBig,3241.3,21.2,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv007_Dev,Enemy_RifleMan,2671.2,-132.9,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv011_1_Dev,Enemy_Bow,3247.4,99.5,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv011_Dev,Enemy_Bow,3525.4,198.2,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_Bow,2929.0,-42.5,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_Bow,3369.9,96.2,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:48:48,Scene_Kanae_Lv011_1_Dev,Enemy_RifleMan,3115.7,120.2,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_BoomBig,3523.1,140.1,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_SmallBoom,3358.2,86.6,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:48:48,Scene_Kanae_Lv007_Dev,Enemy_SmallBoom,2691.4,-96.4,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv011_Dev,Enemy_RifleMan,3551.7,198.1,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,3089.1,6.3,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:48:48,Scene_Kanae_Lv009_Dev,Enemy_Bow,3262.6,59.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_Fighter,3064.0,6.4,Enemy_Fighter,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2409.9,-142.7,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_BoomBig,2908.4,-54.6,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_RifleMan,2439.8,-142.8,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_Fighter,2496.2,-142.9,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:48:48,Scene_Kanae_Lv011_Dev,Enemy_Fighter,3579.5,198.0,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:48:48,Scene_Kanae_Lv006_Dev,Enemy_SmallBoom,2509.4,-142.3,Enemy_SmallBoom,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:48:48,Scene_Kanae_Lv011_Dev,Enemy_Bow,3551.5,210.3,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:48:48,Scene_Kanae_Lv009_Dev,Enemy_RifleMan,3265.5,20.2,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_Fighter,3346.7,96.4,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_Bow,3092.4,-3.7,Enemy_Bow,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_RifleMan,3370.8,96.1,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:48:48,Scene_Kanae_Lv011_Dev,Boss_Kanae,3760.6,213.7,Scr_Boss_Profile_Kanae_First,BossInGameEntity,,placed,,1
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,3065.4,-3.8,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_Bow,2952.4,-31.0,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_Bow,3507.8,139.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:48:48,Scene_Kanae_Lv009_Dev,Enemy_RifleMan,3232.9,59.2,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv007_Dev,Enemy_BoomBig,2656.7,-131.8,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv007_Dev,Enemy_BoomBig,2590.7,-141.7,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_RifleMan,3329.8,139.1,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:48:48,Scene_Kanae_Lv011_Dev,Enemy_RifleMan,3543.1,198.3,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:48:48,Scene_Kanae_Lv010_Dev,Enemy_RifleMan,3549.1,139.2,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_Bow,3090.4,6.2,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:48:48,Scene_Kanae_Lv011_Dev,Enemy_BoomBig,3560.9,199.4,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:48:48,Scene_Kanae_Lv008_Dev,Enemy_RifleMan,2999.4,-3.9,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:48:48,Scene_Kanae_Lv007_Dev,Enemy_Bow,2685.1,-132.7,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_Bow,4855.1,543.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_RifleMan,5024.4,582.5,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_RifleMan,4842.3,508.3,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_Fighter,5155.1,678.5,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 2; wave 1,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_Bow,5441.5,766.5,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_SmallBoom,4830.1,508.5,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_Bow,5433.3,755.2,Enemy_Bow,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_SmallBoom,5432.7,766.7,Enemy_SmallBoom,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_SmallBoom,5134.5,642.5,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_Fighter,5098.1,554.2,Enemy_Fighter,EnemyInGameEntity,,spawned,spawner 1; extra phase,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5050.4,611.4,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 3; wave 1,1
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_RifleMan,4817.6,518.3,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_Bow,4890.2,543.1,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_SmallBoom,5451.3,755.4,Enemy_SmallBoom,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5136.5,679.4,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 2; wave 1,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_RifleMan,5063.5,543.3,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_Bow,5351.4,701.4,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5058.5,544.2,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_RifleMan,5077.4,543.5,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5129.3,679.4,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 2; wave 2,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5088.7,679.5,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 2; wave 1,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_SmallBoom,5082.9,544.0,Enemy_SmallBoom,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_Bow,5070.8,554.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_BoomBig,5442.3,767.4,Enemy_BoomBig,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_Bow,4881.6,508.2,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_SmallBoom,4991.6,543.6,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_BoomBig,5469.9,756.3,Enemy_BoomBig,EnemyInGameEntity,,spawned,spawner 1; extra phase,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_Bow,5442.4,755.4,Enemy_Bow,EnemyInGameEntity,4,spawned,spawner 1; wave 4,0
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_RifleMan,5450.8,755.2,Enemy_RifleMan,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_Bow,5418.1,766.3,Enemy_Bow,EnemyInGameEntity,,spawned,spawner 1; extra phase,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_RifleMan,5038.6,596.2,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 3; wave 1,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_Fighter,5465.1,766.1,Enemy_Fighter,EnemyInGameEntity,,spawned,spawner 1; extra phase,1
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_RifleMan,4962.0,543.3,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5113.4,679.6,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 2; wave 2,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_RifleMan,5067.1,610.5,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_RifleMan,5145.6,642.0,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_Bow,5064.4,554.5,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_Bow,5108.4,642.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5105.4,679.6,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 2; wave 1,0
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_SmallBoom,4884.5,543.6,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_RifleMan,5252.5,690.5,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_BoomBig,5413.2,767.4,Enemy_BoomBig,EnemyInGameEntity,,spawned,spawner 1; extra phase,0
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_SmallBoom,5430.5,766.6,Enemy_SmallBoom,EnemyInGameEntity,4,spawned,spawner 1; wave 4,0
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_BoomBig,4898.4,509.1,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5028.3,544.2,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:51:06,Scene_Kanae_Lv012_Dev,Enemy_Bow,4788.9,508.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,MonsterSpawnTrigger,5435.4,757.6,Spawner: MonsterSpawnTriggerAction,MonsterSpawnTriggerAction,,spawner,MonsterSpawner,
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_Bow,5035.2,610.7,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_SmallBoom,5449.6,755.4,Enemy_SmallBoom,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_BoomBig,5464.8,756.4,Enemy_BoomBig,EnemyInGameEntity,,spawned,spawner 1; extra phase,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_Bow,5022.9,610.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_SmallBoom,5388.0,755.6,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:51:06,Scene_Kanae_Lv014_Dev,Enemy_BoomBig,5452.4,767.7,Enemy_BoomBig,EnemyInGameEntity,4,spawned,spawner 1; wave 4,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_RifleMan,5165.8,678.3,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 2; wave 2,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_SmallBoom,5078.7,554.8,Enemy_SmallBoom,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:51:06,Scene_Kanae_Lv013_Dev,Enemy_BoomBig,5152.5,643.5,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_BoomBig,6931.2,1179.3,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_RifleMan,6319.0,890.5,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_RifleMan,6949.8,1193.4,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_RifleMan,6931.3,1134.5,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_RifleMan,6251.3,860.7,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6808.6,1075.4,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 5; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6930.9,1178.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_BoomBig,6931.1,1194.3,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 2; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv016_Dev,Enemy_Bow,6366.9,860.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6796.6,1076.3,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 5; wave 2,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6669.2,935.5,Enemy_Bow,EnemyInGameEntity,3,spawned,spawner 1; wave 3,1
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_Fighter,6276.0,890.1,Enemy_Fighter,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6684.7,935.4,Enemy_Bow,EnemyInGameEntity,,spawned,spawner 1; extra phase,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6854.4,1050.2,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 4; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6911.3,1193.2,Enemy_Bow,EnemyInGameEntity,,spawned,spawner 1; extra phase,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_RifleMan,6940.4,1169.3,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_BoomBig,6931.4,1170.5,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 2; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6911.2,1178.3,Enemy_Bow,EnemyInGameEntity,,spawned,spawner 1; extra phase,1
+2026-12-29 20:55:34,Scene_Kanae_Lv016_Dev,Enemy_Bow,6420.6,860.5,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6780.0,964.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_SmallBoom,6745.1,964.5,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6638.1,936.0,Enemy_Bow,EnemyInGameEntity,,spawned,spawner 1; extra phase,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_RifleMan,6836.3,1075.5,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 5; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6662.0,925.3,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_RifleMan,6949.6,1169.7,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,MonsterSpawnTrigger,6649.5,928.7,Spawner: MonsterSpawnTriggerAction,MonsterSpawnTriggerAction,,spawner,MonsterSpawner,
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_SmallBoom,6299.9,860.6,Enemy_SmallBoom,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_RifleMan,6828.7,1049.3,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 4; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_BoomBig,6243.5,891.6,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:55:34,Scene_Kanae_Lv016_Dev,Enemy_BoomBig,6376.2,861.5,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,MonsterSpawnTrigger,6922.7,1200.2,Spawner: MonsterSpawnTriggerAction,MonsterSpawnTriggerAction,,spawner,MonsterSpawner,
+2026-12-29 20:55:34,Scene_Kanae_Lv016_Dev,Enemy_RifleMan,6496.8,900.3,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6929.9,1134.3,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 3; wave 2,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6590.5,924.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_RifleMan,6669.4,935.2,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:55:34,Scene_Kanae_Lv016_Dev,Enemy_Fighter,6406.9,860.4,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6968.9,1178.1,Enemy_Bow,EnemyInGameEntity,,spawned,spawner 1; extra phase,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6951.8,1122.5,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 3; wave 2,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_BoomBig,6949.3,1179.7,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 2; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv016_Dev,Enemy_BoomBig,6507.1,901.3,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_RifleMan,6801.0,1075.2,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 5; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Fighter,6827.8,1075.5,Enemy_Fighter,EnemyInGameEntity,1,spawned,spawner 5; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6859.4,1050.2,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 4; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6969.0,1193.2,Enemy_Bow,EnemyInGameEntity,,spawned,spawner 1; extra phase,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6662.2,925.1,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 1; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_RifleMan,6234.1,890.4,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_BoomBig,6951.5,1135.4,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 3; wave 2,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_RifleMan,6801.5,964.7,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),0
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_Bow,6291.7,890.3,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6940.6,1193.4,Enemy_Bow,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6781.5,1024.5,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6661.1,936.4,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 1; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_SmallBoom,6843.8,1049.7,Enemy_SmallBoom,EnemyInGameEntity,1,spawned,spawner 4; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6661.6,925.5,Enemy_BoomBig,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_RifleMan,6949.8,1134.3,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 3; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Fighter,6949.1,1178.6,Enemy_Fighter,EnemyInGameEntity,2,spawned,spawner 1; wave 2,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_RifleMan,6849.4,1049.1,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 4; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6928.7,1122.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv016_Dev,Enemy_BoomBig,6386.5,861.4,Enemy_BoomBig,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_Bow,6235.2,860.7,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_Bow,6311.0,890.4,Enemy_Bow,EnemyInGameEntity,,placed,switched off at load,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_RifleMan,6790.6,1023.1,Enemy_RifleMan,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6828.3,997.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 2; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6808.8,997.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 2; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv015_Dev,Enemy_RifleMan,6257.3,890.4,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_BoomBig,6930.4,1123.4,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 3; wave 2,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6808.9,1049.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 4; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6828.2,1024.1,Enemy_BoomBig,EnemyInGameEntity,1,spawned,spawner 3; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv018_Dev,Enemy_Bow,6952.4,1122.5,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 3; wave 1,1
+2026-12-29 20:55:34,Scene_Kanae_Lv016_Dev,Enemy_RifleMan,6466.7,900.1,Enemy_RifleMan,EnemyInGameEntity,,placed,switched off at load (group ====Objects====),1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_BoomBig,6840.7,1076.2,Enemy_BoomBig,EnemyInGameEntity,2,spawned,spawner 5; wave 2,1
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6808.7,1023.3,Enemy_Bow,EnemyInGameEntity,1,spawned,spawner 3; wave 1,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_Bow,6654.4,935.7,Enemy_Bow,EnemyInGameEntity,3,spawned,spawner 1; wave 3,0
+2026-12-29 20:55:34,Scene_Kanae_Lv017_Dev,Enemy_RifleMan,6654.4,935.2,Enemy_RifleMan,EnemyInGameEntity,2,spawned,spawner 1; wave 2,0
+2026-12-29 20:57:29,Scene_Kanae_LvBoss_Dev,Boss_Kanae,7481.4,1836.3,Scr_Boss_Profile_Kanae_Second,BossInGameEntity,,placed,,0
