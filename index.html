@@ -55,10 +55,28 @@
   #roBar button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   body.readonly #roBar { display:flex; position:absolute; left:12px; top:12px; z-index:1000; background:rgba(17,26,46,.92); border:1px solid var(--line); border-radius:10px; padding:8px 10px; gap:8px; align-items:center; flex-wrap:wrap; max-width:calc(100% - 40px); }
   body.readonly .leaflet-control-zoom { margin-top:64px; }
+  .legend { background:rgba(17,26,46,.92); border:1px solid var(--line); border-radius:8px; padding:6px 10px; color:var(--text); font:12px system-ui; }
+  .legend .lrow { display:flex; align-items:center; gap:6px; margin-top:4px; }
+  .legend .lsw { width:14px; height:14px; border-radius:50%; border:3px solid; background:rgba(0,0,0,.4); }
+  .legend b { cursor:pointer; user-select:none; }
+  .legend .lrow.off { opacity:.35; text-decoration:line-through; }
+  body:not(.readonly) .legend .lrow { cursor:text; }
+  .legend .ltypes { max-height:40vh; overflow-y:auto; }
+  .legend .lic { width:26px; height:22px; flex:none; display:flex; align-items:center; justify-content:center; position:relative; }
+  .legend .lic .eicon { width:18px; height:18px; }
+  .legend .lic .wbadge { right:-2px; top:-5px; font-size:9px; line-height:12px; }
+  .legend .lic .door { width:18px; height:18px; font-size:11px; line-height:14px; }
+  .legend .lic .spawner { width:11px; height:11px; }
+  .legend .lline { width:24px; border-top:2px dashed; }
+  .legend .lhead { margin-top:6px; opacity:.6; font-size:11px; }
+  .drawing, .drawing .leaflet-interactive { cursor:crosshair; }
+  .jumpbox select { background:rgba(17,26,46,.95); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; font:13px system-ui; }
+  .emenu .leaflet-popup-content select, .emenu .leaflet-popup-content button { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:5px; padding:2px 6px; font:12px system-ui; }
+  .row.sel { background:rgba(79,140,255,.18); border-radius:5px; }
   kbd { background:var(--panel2); border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:11px; }
 </style>
 </head>
-<body><script>window.INARI_EMBED={"remote":true,"tileSize":1024,"files":[{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye%20-%20Copy%20-%20Copy.png"},{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye%20-%20Copy.png"},{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye.png"},{"path":"MapCaptures/enemies/Enemy_BoomBig.json","name":"Enemy_BoomBig.json","url":"data/files/MapCaptures/enemies/Enemy_BoomBig.json"},{"path":"MapCaptures/enemies/Enemy_BoomBig.png","name":"Enemy_BoomBig.png","url":"data/files/MapCaptures/enemies/Enemy_BoomBig.png"},{"path":"MapCaptures/enemies/Enemy_Bow.json","name":"Enemy_Bow.json","url":"data/files/MapCaptures/enemies/Enemy_Bow.json"},{"path":"MapCaptures/enemies/Enemy_Bow.png","name":"Enemy_Bow.png","url":"data/files/MapCaptures/enemies/Enemy_Bow.png"},{"path":"MapCaptures/enemies/Enemy_Fighter.json","name":"Enemy_Fighter.json","url":"data/files/MapCaptures/enemies/Enemy_Fighter.json"},{"path":"MapCaptures/enemies/Enemy_Fighter.png","name":"Enemy_Fighter.png","url":"data/files/MapCaptures/enemies/Enemy_Fighter.png"},{"path":"MapCaptures/enemies/Enemy_RifleMan.json","name":"Enemy_RifleMan.json","url":"data/files/MapCaptures/enemies/Enemy_RifleMan.json"},{"path":"MapCaptures/enemies/Enemy_RifleMan.png","name":"Enemy_RifleMan.png","url":"data/files/MapCaptures/enemies/Enemy_RifleMan.png"},{"path":"MapCaptures/enemies/Enemy_SmallBoom.json","name":"Enemy_SmallBoom.json","url":"data/files/MapCaptures/enemies/Enemy_SmallBoom.json"},{"path":"MapCaptures/enemies/Enemy_SmallBoom.png","name":"Enemy_SmallBoom.png","url":"data/files/MapCaptures/enemies/Enemy_SmallBoom.png"},{"path":"MapCaptures/enemies/Enemy_Turret.json","name":"Enemy_Turret.json","url":"data/files/MapCaptures/enemies/Enemy_Turret.json"},{"path":"MapCaptures/enemies/Enemy_Turret.png","name":"Enemy_Turret.png","url":"data/files/MapCaptures/enemies/Enemy_Turret.png"},{"path":"MapCaptures/enemies/Enemy_TutorialDummy.json","name":"Enemy_TutorialDummy.json","url":"data/files/MapCaptures/enemies/Enemy_TutorialDummy.json"},{"path":"MapCaptures/enemies/Enemy_TutorialDummy.png","name":"Enemy_TutorialDummy.png","url":"data/files/MapCaptures/enemies/Enemy_TutorialDummy.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.json","name":"Scr_Boss_Profile_KanaeDoorKeeper.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.png","name":"Scr_Boss_Profile_KanaeDoorKeeper.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.json","name":"Scr_Boss_Profile_Kanae_First.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.png","name":"Scr_Boss_Profile_Kanae_First.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.json","name":"Scr_Boss_Profile_Kanae_Second.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.png","name":"Scr_Boss_Profile_Kanae_Second.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.png"},{"path":"MapCaptures/MapViewer.html","name":"MapViewer.html","url":"data/files/MapCaptures/MapViewer.html"},{"path":"MapCaptures/rooms.json","name":"rooms.json","url":"data/files/MapCaptures/rooms.json"},{"path":"MapCaptures/spawns.csv","name":"spawns.csv","url":"data/files/MapCaptures/spawns.csv"}],"tiles":{"Scene_Kanae_Lv020_Dev.level.png":{"W":8192,"H":3113,"levels":4,"base":"data/tiles/Scene_Kanae_Lv020_Dev.level.png"},"Scene_Kanae_Lv020_Dev.png":{"W":8192,"H":3113,"levels":4,"base":"data/tiles/Scene_Kanae_Lv020_Dev.png"},"Scene_Kanae_Lv021_Dev.level.png":{"W":7236,"H":2774,"levels":4,"base":"data/tiles/Scene_Kanae_Lv021_Dev.level.png"},"Scene_Kanae_Lv021_Dev.png":{"W":7236,"H":2774,"levels":4,"base":"data/tiles/Scene_Kanae_Lv021_Dev.png"},"Scene_Kanae_Lv022_Dev.level.png":{"W":8192,"H":3758,"levels":4,"base":"data/tiles/Scene_Kanae_Lv022_Dev.level.png"},"Scene_Kanae_Lv022_Dev.png":{"W":8192,"H":3758,"levels":4,"base":"data/tiles/Scene_Kanae_Lv022_Dev.png"},"Scene_Kanae_Lv023_Dev.level.png":{"W":8192,"H":4533,"levels":4,"base":"data/tiles/Scene_Kanae_Lv023_Dev.level.png"},"Scene_Kanae_Lv023_Dev.png":{"W":8192,"H":4533,"levels":4,"base":"data/tiles/Scene_Kanae_Lv023_Dev.png"},"Scene_HighRealm_Opening.level.png":{"W":8192,"H":1226,"levels":4,"base":"data/tiles/Scene_HighRealm_Opening.level.png"},"Scene_HighRealm_Opening.png":{"W":8192,"H":1226,"levels":4,"base":"data/tiles/Scene_HighRealm_Opening.png"},"Scene_Kanae_Lv004_Dev.level.png":{"W":8192,"H":3085,"levels":4,"base":"data/tiles/Scene_Kanae_Lv004_Dev.level.png"},"Scene_Kanae_Lv004_Dev.png":{"W":8192,"H":3085,"levels":4,"base":"data/tiles/Scene_Kanae_Lv004_Dev.png"},"Scene_Kanae_LvMidBoss_Dev.level.png":{"W":8192,"H":3420,"levels":4,"base":"data/tiles/Scene_Kanae_LvMidBoss_Dev.level.png"},"Scene_Kanae_LvMidBoss_Dev.png":{"W":8192,"H":3420,"levels":4,"base":"data/tiles/Scene_Kanae_LvMidBoss_Dev.png"},"Scene_KanaeRoom.level.png":{"W":7456,"H":3488,"levels":4,"base":"data/tiles/Scene_KanaeRoom.level.png"},"Scene_KanaeRoom.png":{"W":7456,"H":3488,"levels":4,"base":"data/tiles/Scene_KanaeRoom.png"},"Scene_Kanae_Lv006_Dev.level.png":{"W":8192,"H":2385,"levels":4,"base":"data/tiles/Scene_Kanae_Lv006_Dev.level.png"},"Scene_Kanae_Lv006_Dev.png":{"W":8192,"H":2385,"levels":4,"base":"data/tiles/Scene_Kanae_Lv006_Dev.png"},"Scene_Kanae_Lv007_Dev.level.png":{"W":8192,"H":4006,"levels":4,"base":"data/tiles/Scene_Kanae_Lv007_Dev.level.png"},"Scene_Kanae_Lv007_Dev.png":{"W":8192,"H":4006,"levels":4,"base":"data/tiles/Scene_Kanae_Lv007_Dev.png"},"Scene_Kanae_Lv008_1_Dev.level.png":{"W":7748,"H":2646,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_1_Dev.level.png"},"Scene_Kanae_Lv008_1_Dev.png":{"W":7748,"H":2646,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_1_Dev.png"},"Scene_Kanae_Lv010_Dev.level.png":{"W":8192,"H":5166,"levels":4,"base":"data/tiles/Scene_Kanae_Lv010_Dev.level.png"},"Scene_Kanae_Lv010_Dev.png":{"W":8192,"H":5166,"levels":4,"base":"data/tiles/Scene_Kanae_Lv010_Dev.png"},"Scene_Kanae_Lv011_Dev.level.png":{"W":8192,"H":3361,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_Dev.level.png"},"Scene_Kanae_Lv011_Dev.png":{"W":8192,"H":3361,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_Dev.png"},"Scene_Kanae_Lv012_Dev.level.png":{"W":5039,"H":8192,"levels":4,"base":"data/tiles/Scene_Kanae_Lv012_Dev.level.png"},"Scene_Kanae_Lv012_Dev.png":{"W":5039,"H":8192,"levels":4,"base":"data/tiles/Scene_Kanae_Lv012_Dev.png"},"Scene_Kanae_Lv013_Dev.level.png":{"W":7822,"H":6710,"levels":4,"base":"data/tiles/Scene_Kanae_Lv013_Dev.level.png"},"Scene_Kanae_Lv013_Dev.png":{"W":7822,"H":6710,"levels":4,"base":"data/tiles/Scene_Kanae_Lv013_Dev.png"},"Scene_Kanae_Lv014_Dev.level.png":{"W":8192,"H":2674,"levels":4,"base":"data/tiles/Scene_Kanae_Lv014_Dev.level.png"},"Scene_Kanae_Lv014_Dev.png":{"W":8192,"H":2674,"levels":4,"base":"data/tiles/Scene_Kanae_Lv014_Dev.png"},"Scene_Kanae_Lv015_Dev.level.png":{"W":8192,"H":3114,"levels":4,"base":"data/tiles/Scene_Kanae_Lv015_Dev.level.png"},"Scene_Kanae_Lv015_Dev.png":{"W":8192,"H":3114,"levels":4,"base":"data/tiles/Scene_Kanae_Lv015_Dev.png"},"Scene_Kanae_Lv016_Dev.level.png":{"W":7412,"H":4342,"levels":4,"base":"data/tiles/Scene_Kanae_Lv016_Dev.level.png"},"Scene_Kanae_Lv016_Dev.png":{"W":7412,"H":4342,"levels":4,"base":"data/tiles/Scene_Kanae_Lv016_Dev.png"},"Scene_Kanae_Lv017_Dev.level.png":{"W":8192,"H":6175,"levels":4,"base":"data/tiles/Scene_Kanae_Lv017_Dev.level.png"},"Scene_Kanae_Lv017_Dev.png":{"W":8192,"H":6175,"levels":4,"base":"data/tiles/Scene_Kanae_Lv017_Dev.png"},"Scene_Kanae_Lv018_Dev.level.png":{"W":8192,"H":6210,"levels":4,"base":"data/tiles/Scene_Kanae_Lv018_Dev.level.png"},"Scene_Kanae_Lv018_Dev.png":{"W":8192,"H":6210,"levels":4,"base":"data/tiles/Scene_Kanae_Lv018_Dev.png"},"Scene_Kanae_Lv024_Dev.level.png":{"W":8192,"H":3248,"levels":4,"base":"data/tiles/Scene_Kanae_Lv024_Dev.level.png"},"Scene_Kanae_Lv024_Dev.png":{"W":8192,"H":3248,"levels":4,"base":"data/tiles/Scene_Kanae_Lv024_Dev.png"},"Scene_Kanae_Lv025_Dev.level.png":{"W":8192,"H":2190,"levels":4,"base":"data/tiles/Scene_Kanae_Lv025_Dev.level.png"},"Scene_Kanae_Lv025_Dev.png":{"W":8192,"H":2190,"levels":4,"base":"data/tiles/Scene_Kanae_Lv025_Dev.png"},"Scene_Kanae_Lv001_Dev.level.png":{"W":8192,"H":3609,"levels":4,"base":"data/tiles/Scene_Kanae_Lv001_Dev.level.png"},"Scene_Kanae_Lv001_Dev.png":{"W":8192,"H":3609,"levels":4,"base":"data/tiles/Scene_Kanae_Lv001_Dev.png"},"Scene_Kanae_Lv003_Dev.level.png":{"W":7108,"H":3394,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_Dev.level.png"},"Scene_Kanae_Lv003_Dev.png":{"W":7108,"H":3394,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_Dev.png"},"Scene_Kanae_Lv002_Dev.level.png":{"W":8192,"H":3339,"levels":4,"base":"data/tiles/Scene_Kanae_Lv002_Dev.level.png"},"Scene_Kanae_Lv002_Dev.png":{"W":8192,"H":3339,"levels":4,"base":"data/tiles/Scene_Kanae_Lv002_Dev.png"},"Scene_Kanae_Lv003_1_Dev.level.png":{"W":6084,"H":2208,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_1_Dev.level.png"},"Scene_Kanae_Lv003_1_Dev.png":{"W":6084,"H":2208,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_1_Dev.png"},"Scene_Kanae_Lv008_Dev.level.png":{"W":8192,"H":4734,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_Dev.level.png"},"Scene_Kanae_Lv008_Dev.png":{"W":8192,"H":4734,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_Dev.png"},"Scene_Kanae_Lv009_Dev.level.png":{"W":5252,"H":6550,"levels":4,"base":"data/tiles/Scene_Kanae_Lv009_Dev.level.png"},"Scene_Kanae_Lv009_Dev.png":{"W":5252,"H":6550,"levels":4,"base":"data/tiles/Scene_Kanae_Lv009_Dev.png"},"Scene_Kanae_Lv011_1_Dev.level.png":{"W":8192,"H":2355,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_1_Dev.level.png"},"Scene_Kanae_Lv011_1_Dev.png":{"W":8192,"H":2355,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_1_Dev.png"},"Scene_Kanae_LvBoss_Dev.level.png":{"W":8192,"H":2678,"levels":4,"base":"data/tiles/Scene_Kanae_LvBoss_Dev.level.png"},"Scene_Kanae_LvBoss_Dev.png":{"W":8192,"H":2678,"levels":4,"base":"data/tiles/Scene_Kanae_LvBoss_Dev.png"}},"store":{"offsets":{},"links":[{"a":[137.0661156863555,-786.1330362103164],"b":[-609.5447890070363,40.88858819171187],"label":"Stage 1 > Stage 2"},{"a":[-402.05359854318226,1321.258492467399],"b":[-296.245179292586,1590.2927893226342],"label":"Stage 2 > Aki"},{"a":[-262.625,1938],"b":[-168.68916148681572,2198.019332231471],"label":"Aki > Stage 3"},{"a":[199.375,3805.6875],"b":[490.1875,4616.8125],"label":"Stage 3 > Stage 4"},{"a":[766.3719704518542,5607.097296911768],"b":[845.9417937452369,6112.1607063235315],"label":"Stage 4 > Stage 5"},{"a":[1290.5870215567031,7161.702548325137],"b":[1837.6966199026424,7236.622596570309],"label":"Stage 5 > Kanae 2"}],"startView":{"c":[-197.19020937699608,-2440.596733222],"z":3.25},"enemyOn":{"Enemy_SmallBoom":true,"Enemy_Turret":true,"Enemy_Bow":true,"Enemy_RifleMan":true,"Enemy_Fighter":true,"Enemy_TutorialDummy":true,"Scr_PlayerCombatProfile":true},"show2":{"placed":true,"spawned":true,"spawner":true,"wave":0,"art":true,"markers":true,"links":true,"lines":true},"artScale":{"Scr_Boss_Profile_KanaeDoorKeeper":1.05},"fix":{},"assets":{"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png":{"x":-2025.6483230357696,"y":-131.5966601595928,"w":28.399643879458875,"on":true,"op":1},"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png":{"x":-1394.0503062446905,"y":-35.70964113066063,"w":36.24594186491935,"on":true,"op":1},"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png":{"x":1851.337952172363,"y":-297.9030811278605,"w":51.001680117701895,"on":true,"op":1}},"clip":false,"front":["Scene_Kanae_Lv022_Dev","Scene_Kanae_Lv023_Dev","Scene_Kanae_Lv020_Dev","Scene_Kanae_Lv021_Dev","Scene_Kanae_Lv024_Dev","Scene_Kanae_Lv025_Dev","Scene_Kanae_Lv001_Dev","Scene_Kanae_Lv003_Dev","Scene_Kanae_Lv003_1_Dev","Scene_Kanae_Lv004_Dev"],"bgs":true}};</script>
+<body><script>window.INARI_EMBED={"remote":true,"tileSize":1024,"files":[{"path":"MapCaptures/006.txt","name":"006.txt","url":"data/files/MapCaptures/006.txt"},{"path":"MapCaptures/007.txt","name":"007.txt","url":"data/files/MapCaptures/007.txt"},{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye%20-%20Copy%20-%20Copy.png"},{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye%20-%20Copy.png"},{"path":"MapCaptures/2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png","name":"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png","url":"data/files/MapCaptures/2026-12-29%2015_34_00-_Stage1.xcf-1.0%20_RGB%20color%208-bit%20non-linear%20integer_%20GIMP%20built-in%20sRGB_%2015%20laye.png"},{"path":"MapCaptures/enemies/Enemy_BoomBig.json","name":"Enemy_BoomBig.json","url":"data/files/MapCaptures/enemies/Enemy_BoomBig.json"},{"path":"MapCaptures/enemies/Enemy_BoomBig.png","name":"Enemy_BoomBig.png","url":"data/files/MapCaptures/enemies/Enemy_BoomBig.png"},{"path":"MapCaptures/enemies/Enemy_Bow.json","name":"Enemy_Bow.json","url":"data/files/MapCaptures/enemies/Enemy_Bow.json"},{"path":"MapCaptures/enemies/Enemy_Bow.png","name":"Enemy_Bow.png","url":"data/files/MapCaptures/enemies/Enemy_Bow.png"},{"path":"MapCaptures/enemies/Enemy_Fighter.json","name":"Enemy_Fighter.json","url":"data/files/MapCaptures/enemies/Enemy_Fighter.json"},{"path":"MapCaptures/enemies/Enemy_Fighter.png","name":"Enemy_Fighter.png","url":"data/files/MapCaptures/enemies/Enemy_Fighter.png"},{"path":"MapCaptures/enemies/Enemy_RifleMan.json","name":"Enemy_RifleMan.json","url":"data/files/MapCaptures/enemies/Enemy_RifleMan.json"},{"path":"MapCaptures/enemies/Enemy_RifleMan.png","name":"Enemy_RifleMan.png","url":"data/files/MapCaptures/enemies/Enemy_RifleMan.png"},{"path":"MapCaptures/enemies/Enemy_SmallBoom.json","name":"Enemy_SmallBoom.json","url":"data/files/MapCaptures/enemies/Enemy_SmallBoom.json"},{"path":"MapCaptures/enemies/Enemy_SmallBoom.png","name":"Enemy_SmallBoom.png","url":"data/files/MapCaptures/enemies/Enemy_SmallBoom.png"},{"path":"MapCaptures/enemies/Enemy_Turret.json","name":"Enemy_Turret.json","url":"data/files/MapCaptures/enemies/Enemy_Turret.json"},{"path":"MapCaptures/enemies/Enemy_Turret.png","name":"Enemy_Turret.png","url":"data/files/MapCaptures/enemies/Enemy_Turret.png"},{"path":"MapCaptures/enemies/Enemy_TutorialDummy.json","name":"Enemy_TutorialDummy.json","url":"data/files/MapCaptures/enemies/Enemy_TutorialDummy.json"},{"path":"MapCaptures/enemies/Enemy_TutorialDummy.png","name":"Enemy_TutorialDummy.png","url":"data/files/MapCaptures/enemies/Enemy_TutorialDummy.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.json","name":"Scr_Boss_Profile_KanaeDoorKeeper.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.png","name":"Scr_Boss_Profile_KanaeDoorKeeper.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_KanaeDoorKeeper.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.json","name":"Scr_Boss_Profile_Kanae_First.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.png","name":"Scr_Boss_Profile_Kanae_First.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_First.png"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.json","name":"Scr_Boss_Profile_Kanae_Second.json","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.json"},{"path":"MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.png","name":"Scr_Boss_Profile_Kanae_Second.png","url":"data/files/MapCaptures/enemies/Scr_Boss_Profile_Kanae_Second.png"},{"path":"MapCaptures/MapViewer.html","name":"MapViewer.html","url":"data/files/MapCaptures/MapViewer.html"},{"path":"MapCaptures/rooms.json","name":"rooms.json","url":"data/files/MapCaptures/rooms.json"},{"path":"MapCaptures/spawns.csv","name":"spawns.csv","url":"data/files/MapCaptures/spawns.csv"},{"path":"MapCaptures/whats_here.txt","name":"whats_here.txt","url":"data/files/MapCaptures/whats_here.txt"},{"path":"MapCaptures/zones.txt","name":"zones.txt","url":"data/files/MapCaptures/zones.txt"},{"path":"MapCaptures/zones2.txt","name":"zones2.txt","url":"data/files/MapCaptures/zones2.txt"}],"tiles":{"Scene_Kanae_Lv020_Dev.level.png":{"W":8192,"H":3113,"levels":4,"base":"data/tiles/Scene_Kanae_Lv020_Dev.level.png"},"Scene_Kanae_Lv020_Dev.png":{"W":8192,"H":3113,"levels":4,"base":"data/tiles/Scene_Kanae_Lv020_Dev.png"},"Scene_Kanae_Lv021_Dev.level.png":{"W":7236,"H":2774,"levels":4,"base":"data/tiles/Scene_Kanae_Lv021_Dev.level.png"},"Scene_Kanae_Lv021_Dev.png":{"W":7236,"H":2774,"levels":4,"base":"data/tiles/Scene_Kanae_Lv021_Dev.png"},"Scene_Kanae_Lv022_Dev.level.png":{"W":8192,"H":3758,"levels":4,"base":"data/tiles/Scene_Kanae_Lv022_Dev.level.png"},"Scene_Kanae_Lv022_Dev.png":{"W":8192,"H":3758,"levels":4,"base":"data/tiles/Scene_Kanae_Lv022_Dev.png"},"Scene_Kanae_Lv004_Dev.level.png":{"W":8192,"H":3085,"levels":4,"base":"data/tiles/Scene_Kanae_Lv004_Dev.level.png"},"Scene_Kanae_Lv004_Dev.png":{"W":8192,"H":3085,"levels":4,"base":"data/tiles/Scene_Kanae_Lv004_Dev.png"},"Scene_Kanae_Lv008_1_Dev.level.png":{"W":7748,"H":2646,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_1_Dev.level.png"},"Scene_Kanae_Lv008_1_Dev.png":{"W":7748,"H":2646,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_1_Dev.png"},"Scene_Kanae_Lv010_Dev.level.png":{"W":8192,"H":5166,"levels":4,"base":"data/tiles/Scene_Kanae_Lv010_Dev.level.png"},"Scene_Kanae_Lv010_Dev.png":{"W":8192,"H":5166,"levels":4,"base":"data/tiles/Scene_Kanae_Lv010_Dev.png"},"Scene_Kanae_Lv011_Dev.level.png":{"W":8192,"H":3361,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_Dev.level.png"},"Scene_Kanae_Lv011_Dev.png":{"W":8192,"H":3361,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_Dev.png"},"Scene_Kanae_Lv012_Dev.level.png":{"W":5039,"H":8192,"levels":4,"base":"data/tiles/Scene_Kanae_Lv012_Dev.level.png"},"Scene_Kanae_Lv012_Dev.png":{"W":5039,"H":8192,"levels":4,"base":"data/tiles/Scene_Kanae_Lv012_Dev.png"},"Scene_Kanae_Lv014_Dev.level.png":{"W":8192,"H":2674,"levels":4,"base":"data/tiles/Scene_Kanae_Lv014_Dev.level.png"},"Scene_Kanae_Lv014_Dev.png":{"W":8192,"H":2674,"levels":4,"base":"data/tiles/Scene_Kanae_Lv014_Dev.png"},"Scene_Kanae_Lv015_Dev.level.png":{"W":8192,"H":3114,"levels":4,"base":"data/tiles/Scene_Kanae_Lv015_Dev.level.png"},"Scene_Kanae_Lv015_Dev.png":{"W":8192,"H":3114,"levels":4,"base":"data/tiles/Scene_Kanae_Lv015_Dev.png"},"Scene_Kanae_Lv017_Dev.level.png":{"W":8192,"H":6175,"levels":4,"base":"data/tiles/Scene_Kanae_Lv017_Dev.level.png"},"Scene_Kanae_Lv017_Dev.png":{"W":8192,"H":6175,"levels":4,"base":"data/tiles/Scene_Kanae_Lv017_Dev.png"},"Scene_Kanae_Lv018_Dev.level.png":{"W":8192,"H":6210,"levels":4,"base":"data/tiles/Scene_Kanae_Lv018_Dev.level.png"},"Scene_Kanae_Lv018_Dev.png":{"W":8192,"H":6210,"levels":4,"base":"data/tiles/Scene_Kanae_Lv018_Dev.png"},"Scene_Kanae_Lv024_Dev.level.png":{"W":8192,"H":3248,"levels":4,"base":"data/tiles/Scene_Kanae_Lv024_Dev.level.png"},"Scene_Kanae_Lv024_Dev.png":{"W":8192,"H":3248,"levels":4,"base":"data/tiles/Scene_Kanae_Lv024_Dev.png"},"Scene_Kanae_Lv025_Dev.level.png":{"W":8192,"H":2190,"levels":4,"base":"data/tiles/Scene_Kanae_Lv025_Dev.level.png"},"Scene_Kanae_Lv025_Dev.png":{"W":8192,"H":2190,"levels":4,"base":"data/tiles/Scene_Kanae_Lv025_Dev.png"},"Scene_Kanae_Lv001_Dev.level.png":{"W":8192,"H":3609,"levels":4,"base":"data/tiles/Scene_Kanae_Lv001_Dev.level.png"},"Scene_Kanae_Lv001_Dev.png":{"W":8192,"H":3609,"levels":4,"base":"data/tiles/Scene_Kanae_Lv001_Dev.png"},"Scene_Kanae_Lv003_Dev.level.png":{"W":7108,"H":3394,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_Dev.level.png"},"Scene_Kanae_Lv003_Dev.png":{"W":7108,"H":3394,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_Dev.png"},"Scene_Kanae_Lv002_Dev.level.png":{"W":8192,"H":3339,"levels":4,"base":"data/tiles/Scene_Kanae_Lv002_Dev.level.png"},"Scene_Kanae_Lv002_Dev.png":{"W":8192,"H":3339,"levels":4,"base":"data/tiles/Scene_Kanae_Lv002_Dev.png"},"Scene_Kanae_Lv003_1_Dev.level.png":{"W":6084,"H":2208,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_1_Dev.level.png"},"Scene_Kanae_Lv003_1_Dev.png":{"W":6084,"H":2208,"levels":4,"base":"data/tiles/Scene_Kanae_Lv003_1_Dev.png"},"Scene_Kanae_Lv008_Dev.level.png":{"W":8192,"H":4734,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_Dev.level.png"},"Scene_Kanae_Lv008_Dev.png":{"W":8192,"H":4734,"levels":4,"base":"data/tiles/Scene_Kanae_Lv008_Dev.png"},"Scene_Kanae_Lv009_Dev.level.png":{"W":5252,"H":6550,"levels":4,"base":"data/tiles/Scene_Kanae_Lv009_Dev.level.png"},"Scene_Kanae_Lv009_Dev.png":{"W":5252,"H":6550,"levels":4,"base":"data/tiles/Scene_Kanae_Lv009_Dev.png"},"Scene_Kanae_Lv011_1_Dev.level.png":{"W":8192,"H":2355,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_1_Dev.level.png"},"Scene_Kanae_Lv011_1_Dev.png":{"W":8192,"H":2355,"levels":4,"base":"data/tiles/Scene_Kanae_Lv011_1_Dev.png"},"Scene_Kanae_LvMidBoss_Dev.level.png":{"W":8192,"H":3420,"levels":4,"base":"data/tiles/Scene_Kanae_LvMidBoss_Dev.level.png"},"Scene_Kanae_LvMidBoss_Dev.png":{"W":8192,"H":3420,"levels":4,"base":"data/tiles/Scene_Kanae_LvMidBoss_Dev.png"},"Scene_Kanae_Lv013_Dev.level.png":{"W":7822,"H":6710,"levels":4,"base":"data/tiles/Scene_Kanae_Lv013_Dev.level.png"},"Scene_Kanae_Lv013_Dev.png":{"W":7822,"H":6710,"levels":4,"base":"data/tiles/Scene_Kanae_Lv013_Dev.png"},"Scene_Kanae_Lv016_Dev.level.png":{"W":7412,"H":4342,"levels":4,"base":"data/tiles/Scene_Kanae_Lv016_Dev.level.png"},"Scene_Kanae_Lv016_Dev.png":{"W":7412,"H":4342,"levels":4,"base":"data/tiles/Scene_Kanae_Lv016_Dev.png"},"Scene_Kanae_Lv023_Dev.level.png":{"W":8192,"H":4533,"levels":4,"base":"data/tiles/Scene_Kanae_Lv023_Dev.level.png"},"Scene_Kanae_Lv023_Dev.png":{"W":8192,"H":4533,"levels":4,"base":"data/tiles/Scene_Kanae_Lv023_Dev.png"},"Scene_Kanae_Lv006_Dev.level.png":{"W":8192,"H":2385,"levels":4,"base":"data/tiles/Scene_Kanae_Lv006_Dev.level.png"},"Scene_Kanae_Lv006_Dev.png":{"W":8192,"H":2385,"levels":4,"base":"data/tiles/Scene_Kanae_Lv006_Dev.png"},"Scene_Kanae_Lv007_Dev.level.png":{"W":8192,"H":4006,"levels":4,"base":"data/tiles/Scene_Kanae_Lv007_Dev.level.png"},"Scene_Kanae_Lv007_Dev.png":{"W":8192,"H":4006,"levels":4,"base":"data/tiles/Scene_Kanae_Lv007_Dev.png"},"Scene_Kanae_LvBoss_Dev.level.png":{"W":8192,"H":1984,"levels":4,"base":"data/tiles/Scene_Kanae_LvBoss_Dev.level.png"},"Scene_Kanae_LvBoss_Dev.png":{"W":8192,"H":1984,"levels":4,"base":"data/tiles/Scene_Kanae_LvBoss_Dev.png"}},"store":{"typeColors":{"__bosses":"#ff8040"},"cuts":{"Scene_Kanae_Lv007_Dev":[[2543.2438339624373,-173.57329370683163,2555.9564084721264,-169.8411617406844],[2555.5919424598073,-172.81520440120798,2572.7801596007744,-169.97236950511927],[2571.6721829233256,-177.62615576381972,2740.2012670196614,-168.99560059210424],[2738.918346656298,-188.4726642904351,2910.596417099071,-165.61335599778332],[2894.734856242945,-168.52908409633585,2899.7499085724553,-78.60802953697603],[2542.5732164997703,-172.1445869385409,2546.9686766083382,-127.81823052029618],[2543.5311083104507,-170.84554804686434,2547.1765387942532,-142.93352061118236],[2542.9326047981845,-137.65580782119963,2547.502995255489,-99.29717362596415],[2543.9663835920987,-99.56922067699419,2547.14933408915,-88.97298803937419],[2542.1164636450944,-100.08611007395126,2544.5376823992615,-88.93218098171967]],"Scene_Kanae_Lv008_Dev":[[2878.9107128202822,-57.97322657450126,2888.969652532118,5.019268091504215]]},"crops":{},"legendNames":{"mylinkline":"-","placed":"Spawned Enemies","off":"Map Enemies","type:Scr_Boss_Profile_KanaeDoorKeeper":"-","type:Scr_Boss_Profile_Kanae_Second":"-","type:Scr_Boss_Profile_Kanae_First":"-"},"legendTypes":true,"legendFold":false,"offsets":{"Scene_Kanae_Lv020_Dev":[532.3630178858219,-746.5279842376975],"Scene_Kanae_Lv021_Dev":[532.3630178858219,-746.5279842376975],"Scene_Kanae_Lv022_Dev":[532.3630178858219,-746.5279842376975],"Scene_Kanae_Lv024_Dev":[532.3630178858219,-746.5279842376975],"Scene_Kanae_Lv025_Dev":[532.3630178858219,-746.5279842376975],"Scene_Kanae_Lv023_Dev":[532.3630178858219,-746.5279842376975],"Scene_Kanae_Lv012_Dev":[-499.4278009263944,-247.21693970675352],"Scene_Kanae_Lv014_Dev":[-499.4278009263944,-247.21693970675352],"Scene_Kanae_Lv013_Dev":[-499.4278009263944,-247.21693970675352],"Scene_Kanae_Lv015_Dev":[-696.5001794687487,-321.9987504828241],"Scene_Kanae_Lv017_Dev":[-696.5001794687487,-321.9987504828241],"Scene_Kanae_Lv018_Dev":[-696.5001794687487,-321.9987504828241],"Scene_Kanae_Lv016_Dev":[-696.5001794687487,-321.9987504828241],"Scene_Kanae_LvBoss_Dev":[-571.8665799987148,-864.8789503748037]},"links":[{"a":[-614.3536653817686,-261.75528726069535],"b":[-609.8391001831508,88.95719739051233],"label":"Northern Gate Bridge > Northern Gate"},{"a":[-402.05359854318226,1321.258492467399],"b":[-296.245179292586,1590.2927893226342],"label":"Northern Gate > Aki"},{"a":[-262.625,1938],"b":[-168.68916148681572,2198.019332231471],"label":"Aki > Petal Processing Plant No. 3"},{"a":[199.375,3805.6875],"b":[243.5982861187656,4118.013116935156],"label":"Petal Processing Plant No. 3 > Central Research Wing"},{"a":[519.3118820327508,5107.9418607154375],"b":[524.298914910691,5415.5305823117815],"label":"Central Research Wing > Inner Palace"},{"a":[966.3498048390654,6461.0114363967805],"b":[969.26662031146,6696.4779945319015],"label":"Inner Palace > Audience Hall"}],"startView":{"c":[-925.208441534455,-1795.488493113925],"z":1.9000000000000001},"jumps":[{"name":"Northern Gate Bridge","b":[[-960.8655806710296,-1949.599898234157],[-587.6668431594569,-256.8770530923812]]},{"name":"Northern Gate","b":[[-643.0640775217759,77.16768930261311],[-387.98199343813815,1331.1426404700762]]},{"name":"Aki","b":[[-339.5147196854884,1512.1463284453675],[-187.16837110866666,2003.1368461443815]]},{"name":"Petal Processing Plant No. 3","b":[[-261.00261562912226,2131.1109795000502],[290.55008154940026,3816.5476813692408]]},{"name":"Kanae1","b":[[196.67043037540978,3621.7904732757684],[224.00065367008526,3768.0875509119724]]},{"name":"Central Research Wing","b":[[217.9125611620502,4084.9371634784325],[563.8641413119717,5178.193402528718]]},{"name":"Inner Palace","b":[[499.844631818036,5393.643674864079],[1000.920408049417,6474.588469780915]]},{"name":"Kanae2","b":[[956.5992091689999,6686.960881082912],[1003.9982690827792,6914.107025345049]]}],"tags":[],"legendOn":true,"back":["Scene_Kanae_LvBoss_Dev"],"enemyOn":{"Enemy_SmallBoom":true,"Enemy_Turret":true,"Enemy_Bow":true,"Enemy_RifleMan":true,"Enemy_Fighter":true,"Enemy_TutorialDummy":true,"Scr_PlayerCombatProfile":true,"Spawner: MonsterSpawnTriggerAction":true,"Scr_Boss_Profile_KanaeDoorKeeper":true,"Enemy_BoomBig":true,"Scr_Boss_Profile_Kanae_First":true,"Scr_Boss_Profile_Kanae_Second":true},"show2":{"placed":true,"spawned":true,"spawner":true,"wave":0,"art":true,"markers":true,"links":true,"lines":true},"artScale":{"Scr_Boss_Profile_KanaeDoorKeeper":1.05},"fix":{"Scene_Kanae_Lv006_Dev|Enemy_Fighter|2272|-169|spawned":{"cat":"placed","wave":0},"Scene_Kanae_LvMidBoss_Dev|Scr_Boss_Profile_KanaeDoorKeeper|1740|-295|placed":{"cat":"placed","wave":0,"tag":"tmy9vh4ai"},"Scene_Kanae_Lv011_Dev|Scr_Boss_Profile_Kanae_First|3761|214|placed":{"cat":"placed","wave":0,"tag":"tmy9vh4ai"},"Scene_Kanae_LvBoss_Dev|Scr_Boss_Profile_Kanae_Second|7481|1836|placed":{"cat":"placed","wave":0,"tag":"tmy9vh4ai"}},"nicknames":{"Enemy_BoomBig":"Big Bomb","Enemy_Bow":"Archer","Enemy_Fighter":"Fighter","Enemy_RifleMan":"Rifle Man","Enemy_SmallBoom":"Smol Bomb","Enemy_Turret":"Turret","Scr_Boss_Profile_Kanae_First":"Kanae1","Scr_Boss_Profile_Kanae_Second":"Kanae2","Scr_Boss_Profile_KanaeDoorKeeper":"Aki","Enemy_TutorialDummy":"Tutorial Dummy"},"assets":{"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye.png":{"x":-1496.7484586383089,"y":-878.4558911036456,"w":28.399643879458875,"on":true,"op":1},"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy.png":{"x":-866.3346191953211,"y":-782.2861067759195,"w":44.05716887394613,"on":true,"op":1},"2026-12-29 15_34_00-_Stage1.xcf-1.0 (RGB color 8-bit non-linear integer, GIMP built-in sRGB, 15 laye - Copy - Copy.png":{"x":1851.337952172363,"y":-297.9030811278605,"w":51.001680117701895,"on":true,"op":1}},"clip":false,"front":["Scene_Kanae_Lv022_Dev","Scene_Kanae_Lv023_Dev","Scene_Kanae_Lv020_Dev","Scene_Kanae_Lv021_Dev","Scene_Kanae_Lv024_Dev","Scene_Kanae_Lv025_Dev","Scene_Kanae_Lv001_Dev","Scene_Kanae_Lv003_Dev","Scene_Kanae_Lv003_1_Dev","Scene_Kanae_Lv004_Dev","Scene_Kanae_Lv006_Dev","Scene_Kanae_Lv007_Dev","Scene_Kanae_Lv008_Dev","Scene_Kanae_Lv009_Dev"],"bgs":true}};</script>
 <div id="app">
   <aside id="side">
     <header>
@@ -79,6 +97,7 @@
       <div class="sec"><h2>Rooms</h2>
         <div class="row"><input type="checkbox" id="bgs"><label for="bgs" title="Rooms captured with background layers marked: their backgrounds are drawn underneath all levels">Backgrounds</label></div>
         <div class="row"><input type="checkbox" id="clip"><label for="clip" title="Rooms keep only their camera areas, so a room's empty corners can't cover its neighbours">Show only each room's playable area</label></div>
+        <div class="dim" id="selInfo" style="margin:4px 0"></div>
         <div id="rooms" class="dim">—</div></div>
       <div class="sec"><h2>Show</h2>
         <div class="row"><input type="checkbox" id="fArt" checked=""><label for="fArt">Draw enemies on the map (their sprite, real size)</label></div>
@@ -95,6 +114,17 @@
       <div class="sec"><h2>Enemy spawns <button id="allEnemies" style="float:right;padding:1px 6px;font-size:11px">all / none</button></h2><div id="enemies" class="dim">Load InariExplorer.spawns.csv</div></div>
       <div class="sec"><h2>Pins <button id="exportPins" style="float:right;padding:1px 6px;font-size:11px">export</button><label class="btn" style="float:right;padding:1px 6px;font-size:11px;margin-right:4px">import<input type="file" id="importPins" accept=".json" hidden=""></label></h2><div id="pins" class="dim">None yet</div></div>
       <div class="sec"><h2>Your images</h2><div id="assets" class="dim">Put PNGs in MapCaptures\custom, then load the folder again</div></div>
+      <div class="sec"><h2>Jump list</h2>
+        <div class="dim" style="margin-bottom:6px">Press the button, then Shift + drag a box around a part of the map. The drop-down at the top right fits exactly that box to any screen. Hover an entry to see its box.</div>
+        <button id="drawJump" style="width:100%" class="on">+ Draw a frame</button>
+        <button id="addJump" style="width:100%;margin-top:4px">+ Add the current view</button>
+        <div id="jumpList" style="margin-top:6px"></div>
+      </div>
+      <div class="sec"><h2>Legend</h2>
+        <div class="dim" style="margin-bottom:6px">The legend explains the symbols on the map by itself (only the ones in use) and lists the enemy types with their circle colour. Double-click a row on the map to rename it ("-" leaves it out). Click its title to fold it.</div>
+        <div class="row"><input type="checkbox" id="legendOn"><label for="legendOn">Show the legend on the map</label></div>
+        <div class="row"><input type="checkbox" id="legendTypes"><label for="legendTypes">List enemy types (circle colours)</label></div>
+      </div>
       <div class="sec"><h2>Start view</h2>
         <div class="dim" style="margin-bottom:6px">Where the map opens, here and in shared copies.</div>
         <div class="row"><input type="checkbox" id="useStart"><label for="useStart">Open at my start view</label></div>
@@ -141,10 +171,10 @@ const store = {
   },
   set(k, v) { if (READONLY) return; try { localStorage.setItem('inarimap.' + k, JSON.stringify(v)); } catch {} }
 };
-const STORE_KEYS = ['offsets', 'pins', 'links', 'startView', 'useStartView', 'enemyOn', 'show2', 'artScale', 'fix', 'nicknames', 'assets', 'clip', 'front', 'bgs'];
+const STORE_KEYS = ['typeColors', 'cuts', 'crops', 'legendNames', 'legendTypes', 'legendFold', 'offsets', 'pins', 'links', 'startView', 'useStartView', 'jumps', 'tags', 'legendOn', 'back', 'enemyOn', 'show2', 'artScale', 'fix', 'nicknames', 'assets', 'clip', 'front', 'bgs'];
 
 let showBackgrounds = store.get('bgs', true) !== false;
-const map = L.map('map', { crs: L.CRS.Simple, minZoom: -6, maxZoom: 8, zoomSnap: 0.25, attributionControl: false });
+const map = L.map('map', { crs: L.CRS.Simple, minZoom: -6, maxZoom: 8, zoomSnap: 0.1, zoomDelta: 0.25, wheelPxPerZoomLevel: 90, attributionControl: false });
 map.setView([0, 0], -2);
 map.createPane('roomsBg').style.zIndex = 250;      // every room's backgrounds...
 map.createPane('roomsLevel').style.zIndex = 300;   // ...under every room's level
@@ -159,6 +189,7 @@ let imageFiles = {};        // file name -> File (room images are cut into tiles
 const TILE = 1024;
 let clipRooms = store.get('clip', false);
 let front = store.get('front', []);      // rooms you brought to the front, last = top
+let back = store.get('back', []);        // rooms you sent to the back, last = bottom
 let offsets = store.get('offsets', {});
 let pins = store.get('pins', []);
 let enemyOn = store.get('enemyOn', {});
@@ -172,6 +203,9 @@ const cat = s => s.source === 'spawner' ? 'spawner' : s.source === 'spawned' ? '
 let fix = store.get('fix', {});   // your corrections per marker: { wave: n } or { hide: true }
 const skey = s => [s.scene, s.name, Math.round(s.x), Math.round(s.y), s.source].join('|');
 const waveOfS = s => (fix[skey(s)] && fix[skey(s)].wave !== undefined) ? fix[skey(s)].wave : s.wave;
+const catOf = s => (fix[skey(s)] && fix[skey(s)].cat) || cat(s);          // your type override
+let tags = store.get('tags', []);                                           // legend entries: { id, name, color }
+const tagOf = s => null;   // colour categories (outlines) were removed
 let nicknames = store.get('nicknames', {});      // kind -> your name for it
 let assetPos = store.get('assets', {});          // custom image -> {x,y,w,on,op}
 let portraits = {};                              // kind (safe name) -> url, from MapCaptures\enemies
@@ -259,13 +293,27 @@ async function prepareTiles(force) {
   }
   for (const r of rooms) {
     const f = imageFiles[r.file];
-    const key = f && (f.name + f.size + f.lastModified + '|' + clipRooms);
+    const ck = '|' + JSON.stringify(crops[r.scene] || null) + JSON.stringify(cuts[r.scene] || null);
+    const key = f && (f.name + f.size + f.lastModified + '|' + clipRooms + ck);
     if (f && (force || r.tilesKey !== key)) { r.tiles = await sliceImage(f, r); r.tilesKey = key; }
     const lf = r.level && imageFiles[r.level];
-    const lkey = lf && (lf.name + lf.size + lf.lastModified + '|' + clipRooms);
+    const lkey = lf && (lf.name + lf.size + lf.lastModified + '|' + clipRooms + ck);
     if (lf && (force || r.ltilesKey !== lkey)) { r.ltiles = await sliceImage(lf, r); r.ltilesKey = lkey; }
     if (!lf) r.ltiles = null;
   }
+}
+// your crop of a room: [minX, minY, maxX, maxY] in the room's own world coordinates; outside it the room is see-through
+let crops = store.get('crops', {});
+function cropRect(room, W, H, f) {
+  const c = crops[room.scene]; if (!c) return null;
+  const sx = W / (room.maxX - room.minX), sy = H / (room.maxY - room.minY);
+  return [(c[0] - room.minX) * sx / f, (room.maxY - c[3]) * sy / f, (c[2] - c[0]) * sx / f, (c[3] - c[1]) * sy / f];
+}
+// parts you carved out of a room: list of [minX, minY, maxX, maxY] in the room's own world coordinates
+let cuts = store.get('cuts', {});
+function cutRects(room, W, H, f) {
+  const sx = W / (room.maxX - room.minX), sy = H / (room.maxY - room.minY);
+  return (cuts[room.scene] || []).map(c => [(c[0] - room.minX) * sx / f, (room.maxY - c[3]) * sy / f, (c[2] - c[0]) * sx / f, (c[3] - c[1]) * sy / f]);
 }
 async function sliceImage(file, room) {
   const bmp = await createImageBitmap(file);
@@ -275,6 +323,7 @@ async function sliceImage(file, room) {
     const sx = W / (room.maxX - room.minX), sy = H / (room.maxY - room.minY);
     return [(g[0] - room.minX) * sx, (room.maxY - g[3]) * sy, (g[2] - g[0]) * sx, (g[3] - g[1]) * sy];
   }) : null;
+  const crop = room ? cropRect(room, W, H, 1) : null, holes = room ? cutRects(room, W, H, 1) : [];
   const cv = document.createElement('canvas'), cx = cv.getContext('2d');
   for (let y = 0; y < H; y += TILE)
     for (let x = 0; x < W; x += TILE) {
@@ -282,8 +331,10 @@ async function sliceImage(file, room) {
       cv.width = w; cv.height = h; cx.clearRect(0, 0, w, h);
       cx.save();
       if (segs) { cx.beginPath(); segs.forEach(g => cx.rect(g[0] - x, g[1] - y, g[2], g[3])); cx.clip(); }
+      if (crop) { cx.beginPath(); cx.rect(crop[0] - x, crop[1] - y, crop[2], crop[3]); cx.clip(); }
       cx.drawImage(bmp, x, y, w, h, 0, 0, w, h);
       cx.restore();
+      holes.forEach(c => cx.clearRect(c[0] - x, c[1] - y, c[2], c[3]));
       const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
       tiles.push({ url: URL.createObjectURL(blob), x, y, w, h });
     }
@@ -334,12 +385,29 @@ function drawRooms() {
     }
     const row = document.createElement('div'); row.className = 'row'; row.dataset.search = r.scene.toLowerCase();
     const clipped = !!r.ltiles || (clipRooms && Array.isArray(r.segments) && r.segments.length);
-    row.innerHTML = `<input type="checkbox" ${r.visible ? 'checked' : ''}><label title="${r.scene}">${r.scene}</label><span class="n" title="${r.ltiles ? 'level and background separated' : 'no level image: mark background layers in the game and recapture it, or use ▲ to put it in front'}">${r.url ? (clipped ? '' : '□') : 'no image'}</span><button title="Bring to front" style="padding:0 6px">▲</button>`;
-    row.querySelector('button').onclick = () => { front = front.filter(x => x !== r.scene); front.push(r.scene); store.set('front', front); applyOrder(); };
+    row.innerHTML = `<input type="checkbox" ${r.visible ? 'checked' : ''}><label title="${r.scene} - click to go there, Ctrl + click to select (Alt + drag moves every selected room)">${r.scene}</label><span class="n" title="${r.ltiles ? 'level and background separated' : 'no level image: mark background layers in the game and recapture it, or use ▲ to put it in front'}">${r.url ? (clipped ? '' : '□') : 'no image'}</span><button title="Bring to front" style="padding:0 6px">▲</button><button title="Send to back" style="padding:0 6px">▼</button><button title="${(cuts[r.scene] || []).length || crops[r.scene] ? (cuts[r.scene] || []).length + ' part(s) carved out - click to carve another or undo them' : 'Carve out: drag a box over the part of this room to remove (it becomes see-through)'}" style="padding:0 6px${(cuts[r.scene] || []).length || crops[r.scene] ? ';background:var(--accent);color:#fff' : ''}">✂</button>`;
+    if (selectedRooms.has(r.scene)) row.classList.add('sel');
+    const [upB, downB, cropB] = row.querySelectorAll('button');
+    cropB.onclick = () => {
+      const apply = async () => { document.getElementById('summary').textContent = 'Updating ' + r.scene + '…'; store.set('cuts', cuts); store.set('crops', crops); await prepareTiles(); drawRooms(); };
+      const has = (cuts[r.scene] || []).length || crops[r.scene];
+      if (has && !confirm('Carve another part out of ' + r.scene + '?\nOK = drag a new box, Cancel = undo every cut of this room')) { delete cuts[r.scene]; delete crops[r.scene]; apply(); return; }
+      startFrameDraw(b => {
+        const o = offsets[r.scene] || [0, 0];
+        (cuts[r.scene] = cuts[r.scene] || []).push([b[0][1] - o[0], b[0][0] - o[1], b[1][1] - o[0], b[1][0] - o[1]]);
+        apply();
+      });
+    };
+    upB.onclick = () => { front = front.filter(x => x !== r.scene); front.push(r.scene); back = back.filter(x => x !== r.scene); store.set('front', front); store.set('back', back); applyOrder(); };
+    downB.onclick = () => { back = back.filter(x => x !== r.scene); back.push(r.scene); front = front.filter(x => x !== r.scene); store.set('front', front); store.set('back', back); applyOrder(); };
     row.querySelector('input').onchange = e => { r.visible = e.target.checked; if (r.overlay) (r.visible ? r.overlay.addTo(map) : map.removeLayer(r.overlay)); applyOrder(); drawSpawns(); drawLinks(); };
-    row.querySelector('label').onclick = () => map.fitBounds(roomBounds(r), { padding: [30, 30] });
+    row.querySelector('label').onclick = ev => {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) { selectedRooms.has(r.scene) ? selectedRooms.delete(r.scene) : selectedRooms.add(r.scene); row.classList.toggle('sel', selectedRooms.has(r.scene)); updateSelInfo(); return; }
+      map.fitBounds(roomBounds(r), { padding: [30, 30] });
+    };
     box.appendChild(row);
   });
+  updateSelInfo();
   applyOrder();
   if (REMOTE) updateRemoteTiles();
   document.getElementById('summary').textContent = `${rooms.length} room(s) (${rooms.filter(r => r.ltiles).length} with a level image) · ${spawns.length} spawn point(s) · ${pins.length} pin(s)`;
@@ -374,10 +442,17 @@ function updateRemoteTiles() {
   }
   // same stacking as the viewer: rooms in file order, then the ones you brought to the front
   rooms.forEach(r => { if (r.overlay && r.visible) r.overlay.eachLayer(l => l.bringToFront()); });
+  back.slice().reverse().forEach(sc => { const r = rooms.find(x => x.scene === sc); if (r && r.overlay && r.visible) r.overlay.eachLayer(l => l.bringToBack()); });
   front.forEach(sc => { const r = rooms.find(x => x.scene === sc); if (r && r.overlay && r.visible) r.overlay.eachLayer(l => l.bringToFront()); });
 }
 if (REMOTE) map.on('moveend zoomend', updateRemoteTiles);
+function updateSelInfo() {
+  const el = document.getElementById('selInfo'); if (!el) return;
+  el.innerHTML = selectedRooms.size ? selectedRooms.size + ' room(s) selected: Alt + drag any of them to move them together. <a href="#" id="selClear" style="color:var(--accent)">clear</a>' : 'Ctrl + click room names to select several, then Alt + drag one to move them together.';
+  const c = document.getElementById('selClear'); if (c) c.onclick = ev => { ev.preventDefault(); selectedRooms.clear(); drawRooms(); };
+}
 function applyOrder() {
+  back.slice().reverse().forEach(sc => { const r = rooms.find(x => x.scene === sc); if (r && r.overlay && r.visible) r.overlay.eachLayer(l => l.bringToBack()); });
   front.forEach(sc => { const r = rooms.find(x => x.scene === sc); if (r && r.overlay && r.visible) r.overlay.eachLayer(l => l.bringToFront()); });
 }
 // start view: where the map opens (yours, and shared copies)
@@ -391,14 +466,17 @@ function fitAll(whole) {
   else if (spawns.length) map.fitBounds(L.latLngBounds(spawns.map(s => [s.y, s.x])), { padding: [40, 40] });
 }
 
-// Alt + drag moves a room (for rooms whose coordinates overlap others)
+// Alt + drag moves a room; if it's part of a selection (Ctrl + click rooms in the list), the whole selection moves
+const selectedRooms = new Set();
 function makeDraggable(r) {
   if (READONLY) return;
   r.overlay.on('mousedown', e => {
     if (!e.originalEvent.altKey) return;
     L.DomEvent.stop(e); map.dragging.disable();
-    const start = e.latlng, o0 = (offsets[r.scene] || [0, 0]).slice();
-    const move = ev => { offsets[r.scene] = [o0[0] + ev.latlng.lng - start.lng, o0[1] + ev.latlng.lat - start.lat]; placeRoom(r); };
+    const group = selectedRooms.has(r.scene) ? rooms.filter(x => selectedRooms.has(x.scene)) : [r];
+    const start = e.latlng, o0 = {};
+    group.forEach(x => o0[x.scene] = (offsets[x.scene] || [0, 0]).slice());
+    const move = ev => { group.forEach(x => { offsets[x.scene] = [o0[x.scene][0] + ev.latlng.lng - start.lng, o0[x.scene][1] + ev.latlng.lat - start.lat]; placeRoom(x); }); };
     const up = () => { map.off('mousemove', move); map.off('mouseup', up); map.dragging.enable(); store.set('offsets', offsets); drawSpawns(); drawLinks(); };
     map.on('mousemove', move); map.on('mouseup', up);
   });
@@ -415,7 +493,21 @@ document.getElementById('resetOffsets').onclick = () => { offsets = {}; store.se
 const safe = n => n.replace(/[^\p{L}\p{N}_-]/gu, '_');
 const label = kind => nicknames[kind] || kind;
 const enemyPic = kind => icons[kind.toLowerCase()] || icons[label(kind).toLowerCase()] || portraits[safe(kind)] || null;
-function colorFor(name) { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; }
+// circle colour of an enemy type: your choice, else one shared colour for every boss, else picked from its name
+let typeColors = store.get('typeColors', {});   // type -> colour; '__bosses' = all bosses
+const isBoss = n => /(^|_)boss(_|$)/i.test(n);
+function autoColor(name) { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; }
+function colorFor(name) { return isBoss(name) ? (typeColors.__bosses || '#ff3b3b') : (typeColors[name] || autoColor(name)); }
+// colour picker for a type (or '__bosses')
+function pickColor(key) {
+  const inp = document.createElement('input'); inp.type = 'color';
+  inp.value = key === '__bosses' ? (typeColors.__bosses || '#ff3b3b') : colorFor(key);
+  inp.style.cssText = 'position:fixed;left:-100px;top:-100px;opacity:0';
+  document.body.appendChild(inp);
+  inp.oninput = () => { typeColors[key] = inp.value; store.set('typeColors', typeColors); drawSpawns(); };
+  inp.onchange = () => inp.remove(); inp.onblur = () => setTimeout(() => inp.remove(), 300);
+  inp.click();
+}
 async function mirrored(kind, url) {
   if (flippedUrl[kind]) return flippedUrl[kind];
   const im = new Image(); im.src = url; await im.decode();
@@ -425,7 +517,7 @@ async function mirrored(kind, url) {
   return flippedUrl[kind];
 }
 // the enemy's own sprite at its logged spot, true size, facing the way it faces in the game
-function drawArt(s, ll, tip) {
+function drawArt(s, ll, tip, tg) {
   const k = safe(s.name), url = portraits[k];
   let meta = portraitMeta[k];
   if (!meta || !url || !meta.w || !meta.h) return false;
@@ -436,7 +528,13 @@ function drawArt(s, ll, tip) {
   const ox = (flip !== (meta.flip === 1)) ? -meta.ox : meta.ox;
   const cx = ll[1] + ox, cy = ll[0] + meta.oy;
   const b = L.latLngBounds([cy - meta.py * meta.h, cx - pxd * meta.w], [cy + (1 - meta.py) * meta.h, cx + (1 - pxd) * meta.w]);
-  const ov = L.imageOverlay(url, b, { pane: 'enemyArt', interactive: true, className: 'roomtile' + (s.source === 'hidden' || /^switched off/.test(s.note || '') ? ' sleeping' : '') }).bindTooltip(tip).addTo(artLayer);
+  const ov = L.imageOverlay(url, b, { pane: 'enemyArt', interactive: true, className: 'roomtile' + (s.source === 'hidden' || /^switched off/.test(s.note || '') ? ' sleeping' : '') })
+    .bindTooltip(tip, { direction: 'top', offset: [0, -4] }).addTo(artLayer);
+  // bubble above the head, not beside the mouse
+  ov.on('mouseover', () => ov.openTooltip(L.latLng(b.getNorth(), b.getCenter().lng)));
+  ov.on('mousemove', () => ov.openTooltip(L.latLng(b.getNorth(), b.getCenter().lng)));
+  if (tg) { const c = tg.color, el = ov.getElement(); if (el) el.style.filter = `drop-shadow(1px 0 0 ${c}) drop-shadow(-1px 0 0 ${c}) drop-shadow(0 1px 0 ${c}) drop-shadow(0 -1px 0 ${c})`; }
+  if (!READONLY) ov.on('contextmenu', ev => enemyMenu(s, ev.latlng, ev.originalEvent.shiftKey));
   if (flip) mirrored(k, url).then(u => ov.setUrl(u)).catch(() => {});
   // the overlay is already on the map here, so hook its image right away (and again if it's re-added)
   const hookArtWheel = () => {
@@ -455,7 +553,216 @@ function drawArt(s, ll, tip) {
   ov.on('add', hookArtWheel); hookArtWheel();
   return true;
 }
+// right-click an enemy: wave, type, legend tag, hide - Shift = every enemy of that type in the room
+function enemyMenu(s, latlng, all) {
+  const targets = all ? spawns.filter(o => o.scene === s.scene && o.name === s.name) : [s];
+  const f = fix[skey(s)] || {};
+  const wave = waveOfS(s) || 0, c = catOf(s);
+  const opt = (v, t, sel) => `<option value="${v}" ${sel ? 'selected' : ''}>${t}</option>`;
+  const html = `<div style="min-width:220px"><b>${all ? 'All ' + targets.length + ' × ' : ''}${label(s.name)}</b><br><span style="opacity:.7">${s.scene}</span>
+    <div style="margin-top:6px">Type <select id="em_cat">${opt('placed', 'Placed (no wave)', c === 'placed')}${opt('spawned', 'Wave / spawned ★', c === 'spawned')}</select></div>
+    <div style="margin-top:4px">Wave <select id="em_wave">${opt(0, 'none', !wave)}${[1,2,3,4,5,6,7,8,9].map(n => opt(n, n, wave === n)).join('')}</select></div>
+    <div style="margin-top:8px;display:flex;gap:6px"><button id="em_ok">Apply</button><button id="em_hide">Hide</button><button id="em_reset">Undo my fixes</button></div></div>`;
+  const pop = L.popup({ className: 'emenu' }).setLatLng(latlng).setContent(html).openOn(map);
+  const el = pop.getElement();
+  const q = id => el.querySelector('#' + id);
+  const apply = fn => { targets.forEach(o => { const k = skey(o); fn(k); if (fix[k] && !Object.keys(fix[k]).length) delete fix[k]; }); store.set('fix', fix); map.closePopup(pop); drawSpawns(); };
+  q('em_ok').onclick = () => apply(k => {
+    const cur = fix[k] || {};
+    const nc = q('em_cat').value, nw = parseInt(q('em_wave').value);
+    cur.cat = nc; cur.wave = nc === 'placed' ? 0 : nw;
+    delete cur.tag;
+    delete cur.hide;
+    fix[k] = cur;
+  });
+  q('em_hide').onclick = () => apply(k => { fix[k] = { hide: true }; });
+  q('em_reset').onclick = () => apply(k => { delete fix[k]; });
+}
+
+// ---------- legend: your own categories with a colour, shown on the map ----------
+let legendOn = store.get('legendOn', true) !== false;
+const legendCtl = L.control({ position: 'bottomleft' });
+legendCtl.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); L.DomEvent.disableClickPropagation(d); return d; };
+legendCtl.addTo(map);
+// what each drawer put on the map, so the legend only lists symbols in use
+const seen = { types: new Set(), spawns: new Set(), links: new Set(), mylinks: new Set(), pins: new Set() };
+let legendFold = store.get('legendFold', false) === true, legendTimer = 0;
+function scheduleLegend() { clearTimeout(legendTimer); legendTimer = setTimeout(drawLegend, 30); }
+const LEGEND = [
+  ['Enemies', null],
+  ['placed', '<div class="eicon" style="border-color:#ddd;background:#666"></div>', 'Enemy, there from the start'],
+  ['off', '<div class="eicon hidden" style="border-color:#ddd;background:#666"></div>', 'Enemy that waits (asleep / switched off until something wakes it)'],
+  ['dot', '<span style="width:12px;height:12px;border-radius:50%;background:#999;border:1px solid #000"></span>', 'Enemy (no picture yet)'],
+  ['star', '<div class="eicon" style="border-color:#ddd;background:#666"></div><span class="wbadge">★</span>', 'Spawns during play (trigger, event)'],
+  ['wave', '<div class="eicon" style="border-color:#ddd;background:#666"></div><span class="wbadge">2</span>', 'Spawns in a wave (number = wave)'],
+  ['spawner', '<div class="spawner"></div>', 'Spawner (where waves come from)'],
+  ['Travel', null],
+  ['door', '<div class="door">⇄</div>', 'Exit to another room (click to jump there)'],
+  ['arrive', '<div class="arrive" style="width:10px;height:10px"></div>', 'Where you arrive (click to jump back)'],
+  ['doorline', '<div class="lline" style="border-color:#4fd1c5"></div>', 'Exit → arrival'],
+  ['mylink', '<div class="door" style="border-color:#ffd24d;color:#ffd24d">⇄</div>', 'Link (click to jump to the other end)'],
+  ['mylinkline', '<div class="lline" style="border-color:#ffd24d"></div>', 'Linked places'],
+];
+let legendNames = store.get('legendNames', {});   // legend row -> your text ('-' = leave the row out)
+let legendTypes = store.get('legendTypes', true) !== false;
+function drawLegend() {
+  const d = legendCtl.getContainer();
+  const has = k => seen.spawns.has(k) || seen.links.has(k) || seen.mylinks.has(k);
+  const rows = []; let head = null;
+  // one row; key = what a rename changes. Rows renamed to '-' are left out (shown struck through while editing)
+  const row = (key, ic, txt) => {
+    const off = legendNames[key] === '-';
+    if (off && READONLY) return null;
+    return `<div class="lrow${off ? ' off' : ''}" data-k="${key}"><span class="lic">${ic}</span>${txt}</div>`;
+  };
+  const push = (h, list) => { list = list.filter(Boolean); if (list.length) rows.push(`<div class="lhead">${h}</div>`, ...list); };
+  let group = [];
+  LEGEND.forEach(([k, ic, txt]) => {
+    if (!ic) { if (head) push(head, group); head = k; group = []; return; }
+    if (has(k)) group.push(row(k, ic, legendNames[k] && legendNames[k] !== '-' ? legendNames[k] : txt));
+  });
+  if (head) push(head, group);
+  if (legendTypes && seen.types.size) {
+    // bosses (Scr_Boss_Profile_...) share one row
+    const bosses = [...seen.types].filter(isBoss);
+    const bossRow = bosses.length ? (() => {
+      const pic = bosses.map(enemyPic).find(Boolean);
+      const nm = legendNames['type:__bosses'] && legendNames['type:__bosses'] !== '-' ? legendNames['type:__bosses'] : 'Bosses';
+      const bc = colorFor(bosses[0]);
+      return row('type:__bosses', `<div class="eicon" style="border-color:${bc};${pic ? `background-image:url('${pic}')` : `background:${bc}`}"></div>`, nm + (bosses.length > 1 ? ' <span style="opacity:.6">(' + bosses.length + ')</span>' : ''));
+    })() : null;
+    const types = [...seen.types].filter(n => !isBoss(n)).sort((a, b) => label(a).localeCompare(label(b))).map(n => {
+      const pic = enemyPic(n), c = colorFor(n);
+      return row('type:' + n, `<div class="eicon" style="border-color:${c};${pic ? `background-image:url('${pic}')` : `background:${c}`}"></div>`, label(n));
+    }).filter(Boolean);
+    if (bossRow) types.push(bossRow);
+    if (types.length) rows.push('<div class="lhead">Enemy types</div>', '<div class="ltypes">' + types.join('') + '</div>');
+  }
+  push('Places', [...seen.pins].sort().map(n => row('pin:' + n, `<img src="${icons[n]}" style="width:20px;height:20px;object-fit:contain">`, legendNames['pin:' + n] && legendNames['pin:' + n] !== '-' ? legendNames['pin:' + n] : n.charAt(0).toUpperCase() + n.slice(1))));
+  const used = new Set(Object.values(fix).map(f => f && f.tag).filter(Boolean));
+  d.style.display = legendOn && rows.length ? '' : 'none';
+  d.innerHTML = '<b title="Click to fold / unfold">Legend ' + (legendFold ? '▸' : '▾') + '</b>' + (legendFold ? '' : rows.join(''));
+  if (!READONLY) d.querySelectorAll('.lrow').forEach(el => {
+    const k = el.dataset.k || '';
+    if (k.startsWith('type:')) {
+      const ic = el.querySelector('.lic'); ic.style.cursor = 'pointer'; ic.title = 'Click to change the circle colour';
+      ic.onclick = ev => { ev.stopPropagation(); pickColor(k === 'type:__bosses' ? '__bosses' : k.slice(5)); };
+      ic.ondblclick = ev => ev.stopPropagation();
+    }
+    el.title = 'Double-click to rename ("-" leaves it out of the legend, empty = original)';
+    el.ondblclick = () => renameLegend(el.dataset.k, el.textContent.trim());
+  });
+  d.querySelector('b').onclick = () => { legendFold = !legendFold; store.set('legendFold', legendFold); drawLegend(); };
+  const box = document.getElementById('tagList');
+  if (!box) return;
+  box.innerHTML = tags.length ? '' : '<span class="dim">No entries yet.</span>';
+  tags.forEach((t, i) => {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<input type="color" value="${t.color}" style="width:28px;height:22px;border:none;background:none;padding:0"><label>${t.name}</label><button style="padding:0 6px" title="Rename">✎</button><button style="padding:0 6px" title="Delete">×</button>`;
+    const [col, , ren, del] = row.children;
+    col.oninput = e => { t.color = e.target.value; store.set('tags', tags); drawLegend(); drawSpawns(); };
+    ren.onclick = () => { const v = prompt('Legend name:', t.name); if (v && v.trim()) { t.name = v.trim(); store.set('tags', tags); drawLegend(); drawSpawns(); } };
+    del.onclick = () => { if (!confirm('Delete legend entry "' + t.name + '"? Enemies using it lose their outline.')) return; tags.splice(i, 1); store.set('tags', tags); drawLegend(); drawSpawns(); };
+    box.appendChild(row);
+  });
+}
+
+function renameLegend(k, current) {
+  const off = legendNames[k] === '-';
+  if (k.startsWith('tag:')) {
+    const t = tags.find(t => 'tag:' + t.id === k); if (!t) return;
+    const v = prompt('Legend name:', t.name); if (v && v.trim()) { t.name = v.trim(); store.set('tags', tags); drawLegend(); drawSpawns(); }
+    return;
+  }
+  if (k.startsWith('type:') && k !== 'type:__bosses') {
+    // an enemy type's name is its nickname, the same one the Enemies list uses
+    const n = k.slice(5);
+    const v = prompt('Your name for "' + n + '" (empty = original, "-" = leave it out of the legend):', off ? '-' : (nicknames[n] || ''));
+    if (v === null) return;
+    if (v.trim() === '-') legendNames[k] = '-';
+    else { delete legendNames[k]; if (v.trim()) nicknames[n] = v.trim(); else delete nicknames[n]; store.set('nicknames', nicknames); }
+    store.set('legendNames', legendNames); drawSpawns(); return;
+  }
+  const v = prompt('Legend text (empty = original, "-" = leave it out of the legend):', off ? '-' : (legendNames[k] || current));
+  if (v === null) return;
+  if (v.trim()) legendNames[k] = v.trim(); else delete legendNames[k];
+  store.set('legendNames', legendNames); drawLegend();
+}
+
+// ---------- jump list: named views, each fits that part of the map to the screen ----------
+let jumps = store.get('jumps', []);   // [{ name, b: [[south, west], [north, east]] }]
+const jumpCtl = L.control({ position: 'topright' });
+jumpCtl.onAdd = () => { const d = L.DomUtil.create('div', 'jumpbox'); L.DomEvent.disableClickPropagation(d); return d; };
+jumpCtl.addTo(map);
+// fit a frame exactly: no zoom snapping for this move, so the box fills the screen
+function flyFrame(b) {
+  const snap = map.options.zoomSnap;
+  map.options.zoomSnap = 0;
+  try { map.flyToBounds(b, { duration: 0.8, padding: [0, 0] }); } finally { map.options.zoomSnap = snap; }
+}
+let frameHint = null;
+function showFrame(b) { hideFrame(); frameHint = L.rectangle(b, { color: '#4f8cff', weight: 2, dashArray: '6 4', fill: true, fillOpacity: .08, interactive: false }).addTo(map); }
+function hideFrame() { if (frameHint) { map.removeLayer(frameHint); frameHint = null; } }
+// draw a box on the map: drag from one corner to the other (Esc cancels)
+let frameDraw = null;
+function startFrameDraw(done) {
+  stopFrameDraw();
+  const el = map.getContainer(); el.classList.add('drawing');
+  map.boxZoom.disable();   // Shift + drag draws the box; plain drag still moves the map, the wheel still zooms
+  const info = document.getElementById('summary'); const oldInfo = info.textContent;
+  info.textContent = 'Shift + drag a box (drag moves the map, wheel zooms, Esc cancels).';
+  let start = null, rect = null;
+  // listen on the map area itself (capture phase): room pictures under the mouse must not swallow the drag
+  const ll = ev => map.mouseEventToLatLng(ev);
+  const down = ev => {
+    if (ev.button !== 0 || !ev.shiftKey) return;
+    ev.preventDefault(); ev.stopPropagation(); map.dragging.disable();
+    start = ll(ev); rect = L.rectangle([start, start], { color: '#4f8cff', weight: 2, dashArray: '6 4', fillOpacity: .1, interactive: false }).addTo(map);
+  };
+  const move = ev => { if (rect) rect.setBounds(L.latLngBounds(start, ll(ev))); };
+  const up = ev => {
+    if (!rect) return;
+    ev.stopPropagation();
+    const b = L.latLngBounds(start, ll(ev)); map.removeLayer(rect); rect = null; map.dragging.enable();
+    const px = map.latLngToContainerPoint(b.getNorthEast()).subtract(map.latLngToContainerPoint(b.getSouthWest()));
+    if (Math.abs(px.x) < 8 || Math.abs(px.y) < 8) return;   // a click, not a box: keep drawing
+    stopFrameDraw();
+    done([[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]]);
+  };
+  const key = e => { if (e.key === 'Escape') stopFrameDraw(); };
+  el.addEventListener('mousedown', down, true); window.addEventListener('mousemove', move, true); window.addEventListener('mouseup', up, true); document.addEventListener('keydown', key);
+  frameDraw = () => {
+    el.removeEventListener('mousedown', down, true); window.removeEventListener('mousemove', move, true); window.removeEventListener('mouseup', up, true); document.removeEventListener('keydown', key);
+    if (rect) map.removeLayer(rect);
+    el.classList.remove('drawing'); map.dragging.enable(); map.boxZoom.enable(); info.textContent = oldInfo;
+  };
+}
+function stopFrameDraw() { if (frameDraw) { const f = frameDraw; frameDraw = null; f(); } }
+function drawJumps() {
+  const d = jumpCtl.getContainer();
+  d.style.display = jumps.length ? '' : 'none';
+  d.innerHTML = '<select><option value="">Jump to…</option>' + jumps.map((j, i) => `<option value="${i}">${j.name}</option>`).join('') + '</select>';
+  d.querySelector('select').onchange = e => { const j = jumps[+e.target.value]; if (j) flyFrame(j.b); e.target.value = ''; };
+  const box = document.getElementById('jumpList');
+  if (!box) return;
+  box.innerHTML = jumps.length ? '' : '<span class="dim">None yet.</span>';
+  jumps.forEach((j, i) => {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<label title="Click to go there">${j.name}</label><button style="padding:0 6px" title="Move up">↑</button><button style="padding:0 6px" title="Draw this frame again">⬚</button><button style="padding:0 6px" title="Replace with the current view">⟳</button><button style="padding:0 6px" title="Rename">✎</button><button style="padding:0 6px" title="Delete">×</button>`;
+    const [lab, up, redraw, upd, ren, del] = row.children;
+    lab.onclick = () => flyFrame(j.b);
+    row.onmouseenter = () => showFrame(j.b); row.onmouseleave = hideFrame;
+    redraw.onclick = () => startFrameDraw(b => { j.b = b; store.set('jumps', jumps); flyFrame(b); });
+    up.onclick = () => { if (i > 0) { jumps.splice(i - 1, 0, jumps.splice(i, 1)[0]); store.set('jumps', jumps); drawJumps(); } };
+    upd.onclick = () => { const b = map.getBounds(); j.b = [[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]]; store.set('jumps', jumps); };
+    ren.onclick = () => { const v = prompt('Jump point name:', j.name); if (v && v.trim()) { j.name = v.trim(); store.set('jumps', jumps); drawJumps(); } };
+    del.onclick = () => { if (confirm('Delete jump point "' + j.name + '"?')) { jumps.splice(i, 1); store.set('jumps', jumps); drawJumps(); } };
+    box.appendChild(row);
+  });
+}
+
 function drawSpawns() {
+  seen.spawns.clear(); seen.types.clear(); scheduleLegend();
   enemyLayer.clearLayers();
   artLayer.clearLayers();
   if (show.art) artLayer.addTo(map); else map.removeLayer(artLayer);
@@ -466,7 +773,7 @@ function drawSpawns() {
   const hiddenRooms = new Set(rooms.filter(r => !r.visible).map(r => r.scene));
   // rooms with more than one wave get wave badges
   const roomWaves = {};
-  spawns.forEach(s => { const w = waveOfS(s); if (w && cat(s) === 'spawned' && !(fix[skey(s)] || {}).hide) roomWaves[s.scene] = Math.max(roomWaves[s.scene] || 0, w); });
+  spawns.forEach(s => { const w = waveOfS(s); if (w && catOf(s) === 'spawned' && !(fix[skey(s)] || {}).hide) roomWaves[s.scene] = Math.max(roomWaves[s.scene] || 0, w); });
   const maxWave = Math.max(0, ...Object.values(roomWaves));
   const wbox = document.getElementById('waves'); wbox.innerHTML = '';
   const chips = [['All', 0], ...Array.from({ length: maxWave }, (_, i) => [String(i + 1), i + 1]), ['None', -1]];
@@ -478,7 +785,8 @@ function drawSpawns() {
   if (show.wave === -1) { applySearch(); return; }   // None: no enemies at all
   spawns.forEach(s => {
     if (enemyOn[s.name] === false || hiddenRooms.has(s.scene)) return;
-    const c = cat(s);
+    const c = catOf(s);
+    const tg = tagOf(s);
     if (!show[c]) return;
     if ((fix[skey(s)] || {}).hide) return;
     const sw = waveOfS(s);
@@ -491,40 +799,31 @@ function drawSpawns() {
     const extra = (fromSpawner ? '<i>★ ' + s.note + (fix[skey(s)] ? ' (fixed by you)' : '') + '</i><br>'
       : c === 'spawned' ? '<i>★ spawned during play' + (multi && sw ? ', group ' + sw : '') + (fix[skey(s)] ? ' (fixed by you)' : '') + '</i><br>'
       : off ? '<i>placed, switched off until something wakes it</i><br>' : '') + (s.note && c !== 'spawned' ? s.note + '<br>' : '');
-    const tip = extra + `${pic ? `<img src="${pic}" style="width:72px;height:72px;object-fit:contain;display:block;margin:auto">` : ''}<b>${label(s.name)}</b>${s.count > 1 ? ' ×' + s.count : ''}<br><span style="opacity:.7">${s.name !== label(s.name) ? s.name + '<br>' : ''}${s.obj && s.obj !== s.name ? s.obj + '<br>' : ''}${s.scene} · ${s.x.toFixed(0)}, ${s.y.toFixed(0)}</span>`;
+    const tip = extra + `${pic ? `<img src="${pic}" style="width:72px;height:72px;object-fit:contain;display:block;margin:auto">` : ''}<b>${label(s.name)}</b><br><span style="opacity:.7">${s.name !== label(s.name) ? s.name + '<br>' : ''}${s.obj && s.obj !== s.name ? s.obj + '<br>' : ''}${s.scene} · ${s.x.toFixed(0)}, ${s.y.toFixed(0)}</span>`;
     const ll = [s.y + o[1], s.x + o[0]];
     const badge = c === 'spawned' ? `<span class="wbadge">${(multi || fromSpawner) && sw ? sw : '★'}</span>` : '';
     const cls = off ? 'eicon hidden' : 'eicon';
     const m = s.source === 'spawner'
       ? L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="spawner"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }) })
       : pic || badge || off
-      ? L.marker(ll, { icon: L.divIcon({ className: '', html: `<div style="position:relative"><div class="${cls}" style="border-color:${colorFor(s.name)};${pic ? `background-image:url('${pic}')` : `background:${colorFor(s.name)}`}"></div>${badge}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] }) })
-      : L.circleMarker(ll, { radius: 6, color: '#000', weight: 1, fillColor: colorFor(s.name), fillOpacity: .95 });
-    const art = show.art && c !== 'spawner' && drawArt(s, ll, tip);
+      ? L.marker(ll, { icon: L.divIcon({ className: '', html: `<div style="position:relative"><div class="${cls}" style="border-color:${tg ? tg.color : colorFor(s.name)};${tg ? 'border-width:3px;' : ''}${pic ? `background-image:url('${pic}')` : `background:${colorFor(s.name)}`}"></div>${badge}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] }) })
+      : L.circleMarker(ll, { radius: 6, color: tg ? tg.color : '#000', weight: tg ? 3 : 1, fillColor: colorFor(s.name), fillOpacity: .95 });
+    const art = show.art && c !== 'spawner' && drawArt(s, ll, tip + (tg ? '<br><span style="color:' + tg.color + '">● ' + tg.name + '</span>' : ''), tg);
+    if (c !== 'spawner' && (art || show.markers)) seen.types.add(s.name);
     if (!show.markers && c !== 'spawner' && art) return;
     if (!show.markers && c !== 'spawner' && !show.art) return;
-    m.bindTooltip(tip).addTo(enemyLayer);
-    if (!READONLY) m.on('contextmenu', ev => {
-      const all = ev.originalEvent.shiftKey;
-      const targets = all ? spawns.filter(o => o.scene === s.scene && o.name === s.name && o.source === s.source) : [s];
-      const v = prompt(`${all ? 'All ' + targets.length + ' × ' : ''}${label(s.name)} in ${s.scene}\nSpawn group number (e.g. 1, 2, 3), "h" = hide this marker, empty = undo my fix:`, sw || '');
-      if (v === null) return;
-      targets.forEach(o => {
-        const k = skey(o);
-        if (v.trim() === '') delete fix[k];
-        else if (v.trim().toLowerCase() === 'h') fix[k] = { hide: true };
-        else if (!isNaN(parseInt(v))) fix[k] = { wave: parseInt(v) };
-      });
-      store.set('fix', fix); drawSpawns();
-    });
+    seen.spawns.add(s.source === 'spawner' ? 'spawner' : badge ? ((multi || fromSpawner) && sw ? 'wave' : 'star') : off ? 'off' : pic ? 'placed' : 'dot');
+    m.bindTooltip(tip + (tg ? '<br><span style="color:' + tg.color + '">● ' + tg.name + '</span>' : ''), { direction: 'top', offset: [0, -16] }).addTo(enemyLayer);
+    if (!READONLY) m.on('contextmenu', ev => enemyMenu(s, ev.latlng, ev.originalEvent.shiftKey));
   });
   box.innerHTML = '';
   Object.keys(counts).sort().forEach(name => {
     const row = document.createElement('div'); row.className = 'row'; row.dataset.search = name.toLowerCase();
     row.dataset.search = (name + ' ' + label(name)).toLowerCase();
     const pic = enemyPic(name);
-    row.innerHTML = `<input type="checkbox" ${enemyOn[name] === false ? '' : 'checked'}>${pic ? `<img class="thumb" src="${pic}" style="outline:2px solid ${colorFor(name)}">` : `<span class="sw" style="background:${colorFor(name)}"></span>`}<label title="${name} — double-click to rename">${label(name)}</label><span class="n">${counts[name]}</span>`;
+    row.innerHTML = `<input type="checkbox" ${enemyOn[name] === false ? '' : 'checked'}>${pic ? `<img class="thumb" src="${pic}" title="Click to change this type's circle colour${isBoss(name) ? ' (shared by all bosses)' : ''}" style="cursor:pointer;outline:2px solid ${colorFor(name)}">` : `<span class="sw" title="Click to change this type's circle colour${isBoss(name) ? ' (shared by all bosses)' : ''}" style="cursor:pointer;background:${colorFor(name)}"></span>`}<label title="${name} — double-click to rename">${label(name)}</label><span class="n">${counts[name]}</span>`;
     row.querySelector('input').onchange = e => { enemyOn[name] = e.target.checked; store.set('enemyOn', enemyOn); drawSpawns(); };
+    if (!READONLY) row.querySelector('.thumb, .sw').onclick = () => pickColor(isBoss(name) ? '__bosses' : name);
     row.querySelector('label').ondblclick = () => {
       const v = prompt('Your name for "' + name + '" (empty = original):', nicknames[name] || '');
       if (v === null) return;
@@ -579,9 +878,12 @@ function setLinkMode(on) {
 linkBtn.onclick = () => setLinkMode(!linkMode);
 function saveLinks() { store.set('links', myLinks); drawMyLinks(); }
 function drawMyLinks() {
+  seen.mylinks.clear(); scheduleLegend();
   myLinkLayer.clearLayers();
   if (!show.links && !show.lines) return;
   myLinks.forEach((lk, i) => {
+    if (show.lines) seen.mylinks.add('mylinkline');
+    if (show.links) seen.mylinks.add('mylink');
     if (show.lines) L.polyline([lk.a, lk.b], { color: '#ffd24d', weight: 2, opacity: .8, dashArray: '6 6', pane: 'links', interactive: false }).addTo(myLinkLayer);
     if (!show.links) return;
     const name = lk.label || 'Link';
@@ -627,11 +929,13 @@ map.on('click', e => {
 });
 function savePins() { store.set('pins', pins); drawPins(); drawRooms(); }
 function drawPins() {
+  seen.pins.clear(); scheduleLegend();
   pinLayer.clearLayers();
   const box = document.getElementById('pins'); box.innerHTML = pins.length ? '' : 'None yet';
   pins.forEach((p, i) => {
     const mm = p.label.match(/^([^:]+):\s*(.*)$/);
     const ic = mm && icons[mm[1].trim().toLowerCase()];
+    if (ic) seen.pins.add(mm[1].trim().toLowerCase());
     const html = ic ? `<img class="pin ${p.done ? 'done' : ''}" src="${ic}" style="width:28px;height:28px;object-fit:contain">` : `<div class="pin ${p.done ? 'done' : ''}">${p.icon || ''}</div>`;
     const m = L.marker([p.y, p.x], { icon: L.divIcon({ className: '', html, iconSize: ic ? [28, 28] : [20, 20], iconAnchor: ic ? [14, 14] : [10, 18] }), draggable: !READONLY })
       .bindTooltip(p.label + (p.done ? ' ✓' : ''))
@@ -737,6 +1041,7 @@ function jumpTo(ll) {
   setTimeout(() => map.removeLayer(m), 2600);
 }
 function drawLinks() {
+  seen.links.clear(); scheduleLegend();
   linkLayer.clearLayers();
   if (!show.links && !show.lines) return;
   const hidden = new Set(rooms.filter(r => !r.visible).map(r => r.scene));
@@ -744,6 +1049,8 @@ function drawLinks() {
     if (hidden.has(d.scene)) continue;
     const from = at(d.scene, d.x, d.y), to = destinationOf(d);
     const sameRoom = d.target === d.scene;
+    if (show.lines && to && !sameRoom) seen.links.add('doorline');
+    if (show.links) { seen.links.add('door'); if (to) seen.links.add('arrive'); }
     if (show.lines && to && !sameRoom)
       L.polyline([from, to], { color: '#4fd1c5', weight: 2, opacity: .75, dashArray: '6 6', pane: 'links', interactive: false }).addTo(linkLayer);
     if (!show.links) continue;
@@ -769,6 +1076,27 @@ map.on('mousemove', e => document.getElementById('coords').textContent = `x ${e.
 
 drawPins();
 drawMyLinks();
+
+document.getElementById('drawJump').onclick = () => startFrameDraw(b => {
+  showFrame(b);
+  const name = prompt('Name for this jump point (e.g. "Boss arena"):', '');
+  hideFrame();
+  if (!name || !name.trim()) return;
+  jumps.push({ name: name.trim(), b });
+  store.set('jumps', jumps); drawJumps();
+});
+document.getElementById('addJump').onclick = () => {
+  const name = prompt('Name for this jump point (e.g. "Boss arena"):', '');
+  if (!name || !name.trim()) return;
+  const b = map.getBounds();
+  jumps.push({ name: name.trim(), b: [[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]] });
+  store.set('jumps', jumps); drawJumps();
+};
+document.getElementById('legendOn').checked = legendOn;
+document.getElementById('legendTypes').checked = legendTypes;
+document.getElementById('legendTypes').onchange = e => { legendTypes = e.target.checked; store.set('legendTypes', legendTypes); drawLegend(); };
+document.getElementById('legendOn').onchange = e => { legendOn = e.target.checked; store.set('legendOn', legendOn); drawLegend(); };
+drawJumps(); drawLegend();
 
 const startInfo = () => document.getElementById('startInfo').textContent = startView ? 'Saved: x ' + startView.c[1].toFixed(0) + ', y ' + startView.c[0].toFixed(0) + ', zoom ' + startView.z.toFixed(1) : 'None saved: the map opens showing everything.';
 document.getElementById('useStart').checked = useStartView;
@@ -843,10 +1171,13 @@ document.getElementById('webBtn').onclick = async () => {
         cv.width = w; cv.height = h; cx.clearRect(0, 0, w, h);
         cx.save();
         if (segs) { cx.beginPath(); segs.forEach(g => cx.rect(g[0] / f - i * T, g[1] / f - j * T, g[2] / f, g[3] / f)); cx.clip(); }
+        const crop = cropRect(room, W, H, f);
+        if (crop) { cx.beginPath(); cx.rect(crop[0] - i * T, crop[1] - j * T, crop[2], crop[3]); cx.clip(); }
         cx.imageSmoothingEnabled = f > 1 || scale < 1;
         const k = bmp.width / W;   // source pixels per exported pixel at level 0
         cx.drawImage(bmp, i * T * f * k, j * T * f * k, w * f * k, h * f * k, 0, 0, w, h);
         cx.restore();
+        cutRects(room, W, H, f).forEach(c => cx.clearRect(c[0] - i * T, c[1] - j * T, c[2], c[3]));
         zip.file(base + '/' + L0 + '/' + i + '_' + j + '.webp', await canvasBlob(cv));
       }
       levels++;

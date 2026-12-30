@@ -1,0 +1,2079 @@
+== Areas (id | region | key | English name | English description)
+  castle_gate_of_kaen_castle | the_crimson_gardens | UI_Area_CastleGateOfKaenCastle | Northern Gate | Crimson Garden Walls · Main Line of Defense
+  east_factory_3_refinery | the_crimson_gardens | UI_Area_EastFactory3Refinery | Petal Processing Plant No. 3 | The Crimson Gardens, Middle Floor - Crimson Blossom Refinery
+  central_conservatory_of_princess_kanae | the_crimson_gardens | UI_Area_CentralConservatoryOfPrincessKanae | Central Conservatory | The Crimson Gardens, Middle Floor - Blossom Preservation and Cultivation Facilities
+  palace_of_princess_kanae | the_crimson_gardens | UI_Area_PalaceOfPrincessKanae | Inner Palace | The Crimson Gardens, Upper Floor - Princess Kanae’s Residence
+  the_crimson_gardens |  | UI_Area_TheCrimsonGardens | The Crimson Gardens | The sole source of Crimson Blossoms, the lifeblood of the Mortal Realm
+  research_lab | the_crimson_gardens | UI_Area_ResearchLab | Central Research Wing | The Crimson Gardens, Lower Floor - Princess Kanae’s Private Research Institute
+  castle_walls | the_crimson_gardens | UI_Area_CastleWalls | Northern Gate Bridge | Crimson Gardens Outskirts - Northern Patrol Zone
+  audience_chamber | the_crimson_gardens | UI_Area_AudienceChamber | Audience Hall | The Crimson Gardens, Top Floor - Where the Princess's Royal Seal rests
+  the_high_realm |  | UI_Area_TheHighRealm | The High Realm | Temple of the World's One True God
+  the_crimson_gardens_intro |  | UI_Area_TheCrimsonGardensIntro | Princess Kanae's Domain - The Crimson Gardens | The sole source of Crimson Blossoms, the lifeblood of the Mortal Realm
+  princess_kanae_chamber |  | UI_Area_PrincessKanaeChamber | Princess Kanae's Quarters | The Crimson Gardens, Top Floor - Princess Kanae’s Bedchambers
+
+== Other profile settings
+  .DefaultAreaId = castle_gate_of_kaen_castle
+  .Zones[0] -> LevelProfile_CustomGraphViewData_Kanae_Dev_01
+  .Zones[1] -> LevelProfile_CustomGraphViewData_Kanae_Dev_02
+  .Zones[2] -> LevelProfile_CustomGraphViewData_Kanae_Dev_03
+  .Zones[3] -> LevelProfile_CustomGraphViewData_Kanae_Dev_04
+  .Zones[4] -> LevelProfile_CustomGraphViewData_Kanae_Dev_05
+  .Zones[5] -> LevelProfile_CustomGraphViewData_Kanae_Tutorial_01
+  .SceneOverrides[0].SceneName = Scene_Ikane_DemoEnd
+  .SceneOverrides[0].SceneGuid = cea6a6daed5dfe949bef3d57703871ed
+  .SceneOverrides[0].AreaId = audience_chamber
+
+== English UI texts with Area in their key
+  UI_Area_EastFactory3Refinery = Petal Processing Plant No. 3
+  UI_Area_CastleGateOfKaenCastle = Northern Gate
+  UI_Area_TheCrimsonGardens = The Crimson Gardens
+  UI_Area_ResearchLab = Central Research Wing
+  UI_Area_CastleWalls = Northern Gate Bridge
+  UI_Area_AudienceChamber = Audience Hall
+  UI_Load_AreaSelect = Select Area
+
+== Level graphs (Zones)
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_01' (129 texts)
+   [(top)]
+      .LevelName = 구역 2
+      .AreaId = castle_gate_of_kaen_castle
+      .EnemyBakeSig = b39f6e82cb881874482fb4bdf93b5cda;27ab099050486fd4e9f8da1f2915e1e6;7f792d5195b3e8849a25d3a1d8c0a97e;38f8439979bd1124abd25e4794271e83;bbdcdcd6f82cfa34cb91cbc6c9c32a10;c65e42b4e360f554f9c436eb7df7fce5;
+   [.Enemies[0]]
+      .Enemies[0].guid = 83b0f4c84f359fc4a8dc3eb5a35a095c
+      .Enemies[0].scene = Scene_Kanae_Lv001_Dev
+      .Enemies[0].name = Enemy_Bow
+   [.Enemies[1]]
+      .Enemies[1].guid = bb71d7bf7990e364989b4aeb22c9f46f
+      .Enemies[1].scene = Scene_Kanae_Lv001_Dev
+      .Enemies[1].name = Enemy_SmallBoom
+   [.Enemies[2]]
+      .Enemies[2].guid = 4d00d3c09e521c5409b15980be47071a
+      .Enemies[2].scene = Scene_Kanae_Lv001_Dev
+      .Enemies[2].name = Enemy_Bow
+   [.Enemies[3]]
+      .Enemies[3].guid = 5e06c6376d88df14d98bfdaa03e5a067
+      .Enemies[3].scene = Scene_Kanae_Lv001_Dev
+      .Enemies[3].name = Enemy_RifleMan
+   [.Enemies[4]]
+      .Enemies[4].guid = 97df240ff247a464e92145247a22df3c
+      .Enemies[4].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[4].name = Enemy_Bow
+   [.Enemies[5]]
+      .Enemies[5].guid = fe1c345b905c1234b82fd3c8de63b638
+      .Enemies[5].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[5].name = Enemy_RifleMan
+   [.Enemies[6]]
+      .Enemies[6].guid = b4678a95a84907b458898324b0afb583
+      .Enemies[6].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[6].name = Enemy_RifleMan
+   [.Enemies[7]]
+      .Enemies[7].guid = dc1ece0094c6b4644b4764ca86ecfcd0
+      .Enemies[7].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[7].name = Enemy_SmallBoom
+   [.Enemies[8]]
+      .Enemies[8].guid = 750ba666071ab5c41a583c0aa44b214d
+      .Enemies[8].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[8].name = Enemy_SmallBoom
+   [.Enemies[9]]
+      .Enemies[9].guid = 3ffe928a844a7554285c97f85c3365db
+      .Enemies[9].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[9].name = Enemy_Bow
+   [.Enemies[10]]
+      .Enemies[10].guid = 1b6d137cc51155f40bae8e625738dee0
+      .Enemies[10].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[10].name = Enemy_RifleMan
+   [.Enemies[11]]
+      .Enemies[11].guid = 09e1f7a1c1d8abf4fb8089f055154be0
+      .Enemies[11].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[11].name = Enemy_RifleMan
+   [.Enemies[12]]
+      .Enemies[12].guid = 842a2306d3f3aad4fbdfb99f456ba47f
+      .Enemies[12].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[12].name = Enemy_Bow
+   [.Enemies[13]]
+      .Enemies[13].guid = a6834abb44e7a4240a50523b5f55cfdf
+      .Enemies[13].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[13].name = Enemy_SmallBoom
+   [.Enemies[14]]
+      .Enemies[14].guid = 23a4cb1cddad6f7468a59d46613df964
+      .Enemies[14].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[14].name = Enemy_Bow
+   [.Enemies[15]]
+      .Enemies[15].guid = 1a73b264e02aa904393635d5c9baa464
+      .Enemies[15].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[15].name = Enemy_Bow
+   [.Enemies[16]]
+      .Enemies[16].guid = 6ddd5d7d0f2ec43408e69b58dfa92538
+      .Enemies[16].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[16].name = Enemy_RifleMan
+   [.Enemies[17]]
+      .Enemies[17].guid = a6903d44fa906c3489ef3dccecfa68c3
+      .Enemies[17].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[17].name = Enemy_Bow
+   [.Enemies[18]]
+      .Enemies[18].guid = d97d50e3ac145e2439d7b6d9383930bc
+      .Enemies[18].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[18].name = Enemy_SmallBoom
+   [.Enemies[19]]
+      .Enemies[19].guid = 5887f66a6cd94ce479e09752dc9efad4
+      .Enemies[19].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[19].name = Enemy_SmallBoom
+   [.Enemies[20]]
+      .Enemies[20].guid = 9c184c0b2f08cf7409b34739231e8613
+      .Enemies[20].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[20].name = Enemy_SmallBoom
+   [.Enemies[21]]
+      .Enemies[21].guid = 0a4e832d58569dc4a86c1ed16a3a01ad
+      .Enemies[21].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[21].name = Enemy_Bow
+   [.Enemies[22]]
+      .Enemies[22].guid = 970db232fe0082149a522583c3988c14
+      .Enemies[22].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[22].name = Enemy_SmallBoom
+   [.Enemies[23]]
+      .Enemies[23].guid = 0c406325a3339fb479bfecde697058c0
+      .Enemies[23].scene = Scene_Kanae_Lv003_1_Dev
+      .Enemies[23].name = Enemy_SmallBoom
+   [.Enemies[24]]
+      .Enemies[24].guid = 30a4c281c2107984296d0d69e20eb85b
+      .Enemies[24].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[24].name = Enemy_Bow
+   [.Enemies[25]]
+      .Enemies[25].guid = e4648e16247f91840b0c31265ead919b
+      .Enemies[25].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[25].name = Enemy_Bow
+   [.Enemies[26]]
+      .Enemies[26].guid = 1e283b21aeba65841b35df81858edd76
+      .Enemies[26].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[26].name = Enemy_SmallBoom
+   [.Enemies[27]]
+      .Enemies[27].guid = aaba1656c3f480f458aa0ab2a94046c2
+      .Enemies[27].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[27].name = Enemy_RifleMan
+   [.Enemies[28]]
+      .Enemies[28].guid = 11fcaff3766e48d46bf29412f0e0f42b
+      .Enemies[28].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[28].name = Enemy_Fighter
+   [.Enemies[29]]
+      .Enemies[29].guid = bd0fcae112499974ab6c9958e011455e
+      .Enemies[29].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[29].name = Enemy_RifleMan
+   [.Enemies[30]]
+      .Enemies[30].guid = e4373f23f77f1334ab54fd38c1424bd5
+      .Enemies[30].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[30].name = Enemy_Bow
+   [.Enemies[31]]
+      .Enemies[31].guid = c0250b79bfac5784ebaf87715e39f277
+      .Enemies[31].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[31].name = Enemy_RifleMan
+   [.Enemies[32]]
+      .Enemies[32].guid = 8ee70ab8159cf5042844c00dbf6dd4ad
+      .Enemies[32].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[32].name = Enemy_RifleMan
+   [.Enemies[33]]
+      .Enemies[33].guid = fb49904654a3ea04b9e890fbc81bc563
+      .Enemies[33].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[33].name = Enemy_SmallBoom
+   [.Enemies[34]]
+      .Enemies[34].guid = f4ca8171e1a27e14191efcf83b50d44b
+      .Enemies[34].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[34].name = Enemy_SmallBoom
+   [.Enemies[35]]
+      .Enemies[35].guid = d14b4188fce9a8643921336c92ba61b8
+      .Enemies[35].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[35].name = Enemy_Bow
+   [.Enemies[36]]
+      .Enemies[36].guid = 71b0b82713059584ea2a8c7b5eeeb1c6
+      .Enemies[36].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[36].name = Enemy_RifleMan
+   [.Enemies[37]]
+      .Enemies[37].guid = 0c4e6498386b01a42a8ab8b1413a1b45
+      .Enemies[37].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[37].name = Enemy_SmallBoom
+   [.Enemies[38]]
+      .Enemies[38].guid = 93587622e81b83046a07468738d9ce2c
+      .Enemies[38].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[38].name = Enemy_Fighter
+   [.Enemies[39]]
+      .Enemies[39].guid = bb8249b11aac2854ea9aadcb0186f812
+      .Enemies[39].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[39].name = Enemy_RifleMan
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_02' (215 texts)
+   [(top)]
+      .LevelName = 구역 3
+      .AreaId = east_factory_3_refinery
+      .EnemyBakeSig = d4ede3970df64c84d9b17c8cc1f54ca4;cbca1b71eddb0f14e9183c74c09cba0d;479f2b484adbc7841830682752155ba3;c98f6e1837682724ba704d9adfc31ca7;277940d96e9fe404c87b66f669b725c1;fe39cff645a0b70418443c435a791f75;fe8071...
+   [.Enemies[0]]
+      .Enemies[0].guid = f054c34e795fde04cafbe37ea1780c44
+      .Enemies[0].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[0].name = Enemy_RifleMan
+   [.Enemies[1]]
+      .Enemies[1].guid = 3e01c72542e967843819ef07036d56aa
+      .Enemies[1].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[1].name = Enemy_SmallBoom
+   [.Enemies[2]]
+      .Enemies[2].guid = eafaac06768ca064983467b5c6bb6526
+      .Enemies[2].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[2].name = Enemy_Bow
+   [.Enemies[3]]
+      .Enemies[3].guid = 9a2612d5128ea2644889f21aff84622b
+      .Enemies[3].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[3].name = Enemy_RifleMan
+   [.Enemies[4]]
+      .Enemies[4].guid = ccbf4b747f7e1f74f9b59c20ed75c74d
+      .Enemies[4].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[4].name = Enemy_Fighter
+   [.Enemies[5]]
+      .Enemies[5].guid = 814db83fa3c58154fa78572a14023b3a
+      .Enemies[5].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[5].name = Enemy_Bow
+   [.Enemies[6]]
+      .Enemies[6].guid = 67bee512aa2e3554c9567563fd8d15dc
+      .Enemies[6].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[6].name = Enemy_RifleMan
+   [.Enemies[7]]
+      .Enemies[7].guid = ebdc53a6e0925234cb0aae78cc5c00af
+      .Enemies[7].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[7].name = Enemy_RifleMan
+   [.Enemies[8]]
+      .Enemies[8].guid = f3e36f39c1a63ca44ac23505146b7cbe
+      .Enemies[8].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[8].name = Enemy_RifleMan
+   [.Enemies[9]]
+      .Enemies[9].guid = 45a4cd844630eb142a341b648b9ed0ac
+      .Enemies[9].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[9].name = Enemy_Bow
+   [.Enemies[10]]
+      .Enemies[10].guid = ff8439771c92d794e95cee52a97234ee
+      .Enemies[10].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[10].name = Enemy_SmallBoom
+   [.Enemies[11]]
+      .Enemies[11].guid = c43ff580732ce6d4ca6e6c60653810cc
+      .Enemies[11].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[11].name = Enemy_Fighter
+   [.Enemies[12]]
+      .Enemies[12].guid = 0892d8b781459464f9b2d36262a66b9e
+      .Enemies[12].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[12].name = Enemy_Bow
+   [.Enemies[13]]
+      .Enemies[13].guid = d4b0448ed1b7508448e97b304b63a976
+      .Enemies[13].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[13].name = Enemy_BoomBig
+   [.Enemies[14]]
+      .Enemies[14].guid = 5afe0f3497a1c794db43d47b3374887e
+      .Enemies[14].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[14].name = Enemy_BoomBig
+   [.Enemies[15]]
+      .Enemies[15].guid = 4e0764ae9c1d3bd48b454c19b361cc0b
+      .Enemies[15].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[15].name = Enemy_SmallBoom
+   [.Enemies[16]]
+      .Enemies[16].guid = b328d20f44c742241b59978bd684832e
+      .Enemies[16].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[16].name = Enemy_RifleMan
+   [.Enemies[17]]
+      .Enemies[17].guid = 07bdcf14ae5be464d81145949a42b3c2
+      .Enemies[17].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[17].name = Enemy_Bow
+   [.Enemies[18]]
+      .Enemies[18].guid = 0cade037a73e1b94d82b6e7c1342a850
+      .Enemies[18].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[18].name = Enemy_SmallBoom
+   [.Enemies[19]]
+      .Enemies[19].guid = 65406d6c70953fc42815debc9e3a3483
+      .Enemies[19].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[19].name = Enemy_RifleMan
+   [.Enemies[20]]
+      .Enemies[20].guid = 832044cba7417ea488a9e74662c1bf16
+      .Enemies[20].scene = Scene_Kanae_Lv008_1_Dev
+      .Enemies[20].name = Enemy_RifleMan
+   [.Enemies[21]]
+      .Enemies[21].guid = c0b050fc40133b44a8569cb1d0cd9032
+      .Enemies[21].scene = Scene_Kanae_Lv008_1_Dev
+      .Enemies[21].name = Enemy_RifleMan
+   [.Enemies[22]]
+      .Enemies[22].guid = 55a14c2bbb06aea43b980ba3f6ab9084
+      .Enemies[22].scene = Scene_Kanae_Lv008_1_Dev
+      .Enemies[22].name = Enemy_BoomBig
+   [.Enemies[23]]
+      .Enemies[23].guid = 691062c0677f9aa49a3ad36a622dbb0c
+      .Enemies[23].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[23].name = Enemy_Bow
+   [.Enemies[24]]
+      .Enemies[24].guid = d7a25a00a0c084546b0c31fb21fa0619
+      .Enemies[24].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[24].name = Enemy_Bow
+   [.Enemies[25]]
+      .Enemies[25].guid = c0c5f0803d0192a4eb9496cdf1afa1db
+      .Enemies[25].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[25].name = Enemy_RifleMan
+   [.Enemies[26]]
+      .Enemies[26].guid = 5605de23fca95cb49b19ae7ead9da81c
+      .Enemies[26].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[26].name = Enemy_RifleMan
+   [.Enemies[27]]
+      .Enemies[27].guid = a0c137a6362b27b478d7d5f0731f013d
+      .Enemies[27].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[27].name = Enemy_SmallBoom
+   [.Enemies[28]]
+      .Enemies[28].guid = 102667d9860c26c4eb87e674e51557f7
+      .Enemies[28].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[28].name = Enemy_SmallBoom
+   [.Enemies[29]]
+      .Enemies[29].guid = f5aad43a4267d10478ec6279525f8d12
+      .Enemies[29].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[29].name = Enemy_Bow
+   [.Enemies[30]]
+      .Enemies[30].guid = a0a65f76fafc5084084203dfa4d0ce42
+      .Enemies[30].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[30].name = Enemy_Bow
+   [.Enemies[31]]
+      .Enemies[31].guid = 9c103ed8b8f8aec4da3fd8e3835e0115
+      .Enemies[31].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[31].name = Enemy_Fighter
+   [.Enemies[32]]
+      .Enemies[32].guid = 12fb7ff5f6bc1b249b753c0bee5a1c69
+      .Enemies[32].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[32].name = Enemy_RifleMan
+   [.Enemies[33]]
+      .Enemies[33].guid = 47eb683cb119cbb49b7893bd09084fce
+      .Enemies[33].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[33].name = Enemy_RifleMan
+   [.Enemies[34]]
+      .Enemies[34].guid = 526a57518a7e23647967c77407b3f758
+      .Enemies[34].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[34].name = Enemy_RifleMan
+   [.Enemies[35]]
+      .Enemies[35].guid = e2191e63e2330104fbd9cf50b498d2ed
+      .Enemies[35].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[35].name = Enemy_Bow
+   [.Enemies[36]]
+      .Enemies[36].guid = bc9b16a651f263b4abdd5fb240ffb5d0
+      .Enemies[36].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[36].name = Enemy_Bow
+   [.Enemies[37]]
+      .Enemies[37].guid = 10c6203ed3695ff4dab31c63496fc8f6
+      .Enemies[37].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[37].name = Enemy_SmallBoom
+   [.Enemies[38]]
+      .Enemies[38].guid = ceb0cffbac66f11488664987e716fc02
+      .Enemies[38].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[38].name = Enemy_Fighter
+   [.Enemies[39]]
+      .Enemies[39].guid = fc75e92d615e94f4aa59850ab0851822
+      .Enemies[39].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[39].name = Enemy_BoomBig
+   [.Enemies[40]]
+      .Enemies[40].guid = 3eafdc0860bdfaf4092321ed6d05c4cb
+      .Enemies[40].scene = Scene_Kanae_Lv011_1_Dev
+      .Enemies[40].name = Enemy_Bow
+   [.Enemies[41]]
+      .Enemies[41].guid = 5f3d4e011aa51d64e8331f9b48bbc2be
+      .Enemies[41].scene = Scene_Kanae_Lv011_1_Dev
+      .Enemies[41].name = Enemy_RifleMan
+   [.Enemies[42]]
+      .Enemies[42].guid = 7f3ee020c563901449c13d5b48a3f7ed
+      .Enemies[42].scene = Scene_Kanae_Lv011_1_Dev
+      .Enemies[42].name = Enemy_Bow
+   [.Enemies[43]]
+      .Enemies[43].guid = f82df4e102084644fa9b0008d3d671d7
+      .Enemies[43].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[43].name = Enemy_Bow
+   [.Enemies[44]]
+      .Enemies[44].guid = 33cd8e5a3c0779c41abc40ffe81f73fc
+      .Enemies[44].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[44].name = Enemy_BoomBig
+   [.Enemies[45]]
+      .Enemies[45].guid = 243e429ecf6655a45bada0719486ad74
+      .Enemies[45].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[45].name = Enemy_RifleMan
+   [.Enemies[46]]
+      .Enemies[46].guid = 76c304a3d1db8434381b6271f92e9f15
+      .Enemies[46].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[46].name = Enemy_RifleMan
+   [.Enemies[47]]
+      .Enemies[47].guid = 1cd49b5b51c93c24daaf3f695f105608
+      .Enemies[47].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[47].name = Enemy_SmallBoom
+   [.Enemies[48]]
+      .Enemies[48].guid = 52f436fcbb003314b907090a18b9f476
+      .Enemies[48].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[48].name = Enemy_SmallBoom
+   [.Enemies[49]]
+      .Enemies[49].guid = 79a00760799f172498e13390306cecfa
+      .Enemies[49].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[49].name = Enemy_Bow
+   [.Enemies[50]]
+      .Enemies[50].guid = cc58b29101531904db93b73c3c508b06
+      .Enemies[50].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[50].name = Enemy_BoomBig
+   [.Enemies[51]]
+      .Enemies[51].guid = ef6fe00d97b47984483181aa35e65a46
+      .Enemies[51].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[51].name = Enemy_SmallBoom
+   [.Enemies[52]]
+      .Enemies[52].guid = 07bb215b935543d419f1b7711a72c879
+      .Enemies[52].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[52].name = Enemy_Fighter
+   [.Enemies[53]]
+      .Enemies[53].guid = 173b43daf7dd9eb4c924ea2fb24693b7
+      .Enemies[53].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[53].name = Enemy_RifleMan
+   [.Enemies[54]]
+      .Enemies[54].guid = 70323657e47738d49a17ec2f0fef0c5f
+      .Enemies[54].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[54].name = Enemy_BoomBig
+   [.Enemies[55]]
+      .Enemies[55].guid = 7c68638afb197f640a8dc76bc2cfc285
+      .Enemies[55].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[55].name = Enemy_RifleMan
+   [.Enemies[56]]
+      .Enemies[56].guid = e2af72ee343c104429564b24e5b08601
+      .Enemies[56].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[56].name = Enemy_Bow
+   [.Enemies[57]]
+      .Enemies[57].guid = ec203f40606fcf640bcbf718b618817e
+      .Enemies[57].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[57].name = Enemy_Bow
+   [.Enemies[58]]
+      .Enemies[58].guid = 52558bb81290dfa4aa0956f0b3bb3c9f
+      .Enemies[58].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[58].name = Enemy_RifleMan
+   [.Enemies[59]]
+      .Enemies[59].guid = ffbf865df656afb4995dcdf19d7efb04
+      .Enemies[59].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[59].name = Enemy_BoomBig
+   [.Enemies[60]]
+      .Enemies[60].guid = f08e557d3c797964393bc1de38a54904
+      .Enemies[60].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[60].name = Enemy_RifleMan
+   [.Enemies[61]]
+      .Enemies[61].guid = 7077f4708b323364990bd3c2e6484729
+      .Enemies[61].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[61].name = Enemy_BoomBig
+   [.Enemies[62]]
+      .Enemies[62].guid = 010435911cf468d45a31e55dba64ab6d
+      .Enemies[62].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[62].name = Enemy_RifleMan
+   [.Enemies[63]]
+      .Enemies[63].guid = 296ac0dc4933c754589baffdb049175a
+      .Enemies[63].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[63].name = Enemy_Fighter
+   [.Enemies[64]]
+      .Enemies[64].guid = fd927ea6d3bdfef40b2ed1ac839df37c
+      .Enemies[64].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[64].name = Enemy_Bow
+   [.Enemies[65]]
+      .Enemies[65].guid = c21df59eb71d4914d8f27fd1ee137bca
+      .Enemies[65].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[65].name = Enemy_Bow
+   [.Enemies[66]]
+      .Enemies[66].guid = e8801da280bf6f440bfc06bf574c485d
+      .Enemies[66].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[66].name = Enemy_BoomBig
+   [.Enemies[67]]
+      .Enemies[67].guid = 528048c4f21eb8341964b5f85eee6a5d
+      .Enemies[67].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[67].name = Enemy_RifleMan
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_03' (171 texts)
+   [(top)]
+      .LevelName = 구역 4
+      .AreaId = research_lab
+      .EnemyBakeSig = acde6ad2636578a4086688acd870d80a;4c0ffcd50276c1041b61f5e97fa44f2d;eccd5b2022441f34983dddc0d92d7438;
+   [.Enemies[0]]
+      .Enemies[0].guid = 0948346889a9d784da7daa8e9bf17a5f
+      .Enemies[0].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[0].name = Enemy_SmallBoom
+   [.Enemies[1]]
+      .Enemies[1].guid = 6025e467b69b3df4aad533d2bb1afdd9
+      .Enemies[1].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[1].name = Enemy_RifleMan (1)
+   [.Enemies[2]]
+      .Enemies[2].guid = 96ba2c9460f7bb84f8a236230b2c8ffe
+      .Enemies[2].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[2].name = Enemy_Bow
+   [.Enemies[3]]
+      .Enemies[3].guid = b1e00f0083f52c54fa508800da730211
+      .Enemies[3].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[3].name = Enemy_RifleMan
+   [.Enemies[4]]
+      .Enemies[4].guid = 7d9fc9c894633374e9446a97292662b4
+      .Enemies[4].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[4].name = Enemy_SmallBoom
+   [.Enemies[5]]
+      .Enemies[5].guid = b20230f83ec54894c9fda67bbe5094df
+      .Enemies[5].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[5].name = Enemy_BoomBig
+   [.Enemies[6]]
+      .Enemies[6].guid = 49254e429c5fc2a45b205c9e00dcf8e6
+      .Enemies[6].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[6].name = Enemy_Bow
+   [.Enemies[7]]
+      .Enemies[7].guid = 6ff2c4f54f1df644cb1445487a6911f3
+      .Enemies[7].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[7].name = Enemy_Bow
+   [.Enemies[8]]
+      .Enemies[8].guid = 021cd2c25b1ee694e914a8d4ac48ad1c
+      .Enemies[8].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[8].name = Enemy_Bow
+   [.Enemies[9]]
+      .Enemies[9].guid = 7c77e845753b11c43bd054c72410cab7
+      .Enemies[9].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[9].name = Enemy_RifleMan
+   [.Enemies[10]]
+      .Enemies[10].guid = afb8f5ab3adf9f34396c436c4c789f4b
+      .Enemies[10].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[10].name = Enemy_Fighter
+   [.Enemies[11]]
+      .Enemies[11].guid = b1326ed3d4154b548b4339357d4f6180
+      .Enemies[11].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[11].name = Enemy_Bow
+   [.Enemies[12]]
+      .Enemies[12].guid = 7edff0ec15a3fd14eb0fad70a39bcdd8
+      .Enemies[12].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[12].name = Enemy_SmallBoom
+   [.Enemies[13]]
+      .Enemies[13].guid = 99de8acb7d8395745bf264ada704942c
+      .Enemies[13].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[13].name = Enemy_RifleMan
+   [.Enemies[14]]
+      .Enemies[14].guid = abe2c275bcb53044381ec2ac407c38c2
+      .Enemies[14].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[14].name = Enemy_Bow
+   [.Enemies[15]]
+      .Enemies[15].guid = f0d5c561b2aaadb49956a6bde0bbad12
+      .Enemies[15].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[15].name = Enemy_RifleMan
+   [.Enemies[16]]
+      .Enemies[16].guid = cb1706f7b6f89e6438a8aff9317e41d3
+      .Enemies[16].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[16].name = Enemy_BoomBig
+   [.Enemies[17]]
+      .Enemies[17].guid = 7910719e69584b148ab0b85febe8553c
+      .Enemies[17].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[17].name = Enemy_SmallBoom
+   [.Enemies[18]]
+      .Enemies[18].guid = d5009a23563b8b14588bb11648fd51f7
+      .Enemies[18].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[18].name = Enemy_SmallBoom
+   [.Enemies[19]]
+      .Enemies[19].guid = f8fae75203227b34aae243ca54acb01b
+      .Enemies[19].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[19].name = Enemy_RifleMan
+   [.Enemies[20]]
+      .Enemies[20].guid = 82bd438095cbfec4882ee5ca5402ac33
+      .Enemies[20].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[20].name = Enemy_Bow
+   [.Enemies[21]]
+      .Enemies[21].guid = 3d5d95a96792cd0439771302acfdca3d
+      .Enemies[21].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[21].name = Enemy_BoomBig
+   [.Enemies[22]]
+      .Enemies[22].guid = 41af81a7f1ae2aa46827d82f30d9b8cc
+      .Enemies[22].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[22].name = Enemy_SmallBoom
+   [.Enemies[23]]
+      .Enemies[23].guid = 49786f8d1da525141b7b5a61898af1ff
+      .Enemies[23].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[23].name = Enemy_RifleMan
+   [.Enemies[24]]
+      .Enemies[24].guid = e9794d9a0d0339547bc01ce88c3ee720
+      .Enemies[24].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[24].name = Enemy_Fighter
+   [.Enemies[25]]
+      .Enemies[25].guid = c3cbc6638d579154594a95ac0037510a
+      .Enemies[25].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[25].name = Enemy_BoomBig
+   [.Enemies[26]]
+      .Enemies[26].guid = 4252b1d940422044daaf41ea93e43e64
+      .Enemies[26].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[26].name = Enemy_BoomBig
+   [.Enemies[27]]
+      .Enemies[27].guid = fe7c3e7cbfea9b34f9f39fb4a91af9e2
+      .Enemies[27].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[27].name = Enemy_BoomBig
+   [.Enemies[28]]
+      .Enemies[28].guid = 19303238d35755f4bbbbf938f597da07
+      .Enemies[28].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[28].name = Enemy_BoomBig
+   [.Enemies[29]]
+      .Enemies[29].guid = fc205de5dcd5d634bbef3585174d5659
+      .Enemies[29].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[29].name = Enemy_BoomBig
+   [.Enemies[30]]
+      .Enemies[30].guid = 341beddfa73f7e94cb34e1507cdc8a47
+      .Enemies[30].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[30].name = Enemy_RifleMan
+   [.Enemies[31]]
+      .Enemies[31].guid = 53905909ecc4d36409316da20909b6de
+      .Enemies[31].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[31].name = Enemy_RifleMan
+   [.Enemies[32]]
+      .Enemies[32].guid = 20717657714bf9140ba3db371653b240
+      .Enemies[32].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[32].name = Enemy_RifleMan
+   [.Enemies[33]]
+      .Enemies[33].guid = 9d7a97952b2b6cc4ebf62bd2af4e94c6
+      .Enemies[33].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[33].name = Enemy_Bow
+   [.Enemies[34]]
+      .Enemies[34].guid = 2ef27f32350e53046816e7dc2bb79261
+      .Enemies[34].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[34].name = Enemy_Bow
+   [.Enemies[35]]
+      .Enemies[35].guid = 90c526eab9b73954f9b8ff482dfd4f41
+      .Enemies[35].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[35].name = Enemy_BoomBig
+   [.Enemies[36]]
+      .Enemies[36].guid = 5be2343c9dedec548a7e3bd2ef4ad8b5
+      .Enemies[36].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[36].name = Enemy_BoomBig
+   [.Enemies[37]]
+      .Enemies[37].guid = bb31d3e44e7eff54aa21865be58f6ecf
+      .Enemies[37].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[37].name = Enemy_Fighter
+   [.Enemies[38]]
+      .Enemies[38].guid = d990fd305ca034d4ca7a130f96a33699
+      .Enemies[38].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[38].name = Enemy_BoomBig
+   [.Enemies[39]]
+      .Enemies[39].guid = 990cb9023efddfe44a4bec82f137de20
+      .Enemies[39].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[39].name = Enemy_Bow
+   [.Enemies[40]]
+      .Enemies[40].guid = 0d35cd868ffd6ca4ca727a1e42a9b9a0
+      .Enemies[40].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[40].name = Enemy_BoomBig
+   [.Enemies[41]]
+      .Enemies[41].guid = 9ad1e734301c3e949b3056b4fb61d49f
+      .Enemies[41].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[41].name = Enemy_BoomBig
+   [.Enemies[42]]
+      .Enemies[42].guid = 3bf5da88cb7209e47adc5d33741e75f6
+      .Enemies[42].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[42].name = Enemy_SmallBoom
+   [.Enemies[43]]
+      .Enemies[43].guid = a0b18b247794a124cbfac810e2ef700f
+      .Enemies[43].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[43].name = Enemy_SmallBoom
+   [.Enemies[44]]
+      .Enemies[44].guid = 1b550f31cdaf67046a7d20d353c25393
+      .Enemies[44].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[44].name = Enemy_Bow
+   [.Enemies[45]]
+      .Enemies[45].guid = a2b35c9c52a04a248ae7be3ae8a6bc71
+      .Enemies[45].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[45].name = Enemy_SmallBoom
+   [.Enemies[46]]
+      .Enemies[46].guid = 5083f16f73505c24f88fb957e3fbb5cc
+      .Enemies[46].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[46].name = Enemy_RifleMan
+   [.Enemies[47]]
+      .Enemies[47].guid = af91f38e86de15b49b189594a3d113ad
+      .Enemies[47].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[47].name = Enemy_Bow
+   [.Enemies[48]]
+      .Enemies[48].guid = cd791ce7515917a43a43b3c331db0705
+      .Enemies[48].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[48].name = Enemy_BoomBig
+   [.Enemies[49]]
+      .Enemies[49].guid = 65fa6d1811e26ab4e8f853ad1162804c
+      .Enemies[49].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[49].name = Enemy_Bow
+   [.Enemies[50]]
+      .Enemies[50].guid = e7fc5865cb4cf57448bfae7797dc4c5d
+      .Enemies[50].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[50].name = Enemy_SmallBoom
+   [.Enemies[51]]
+      .Enemies[51].guid = 8d8bfedc213e06043841b73138263f5c
+      .Enemies[51].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[51].name = Enemy_BoomBig
+   [.Enemies[52]]
+      .Enemies[52].guid = 44baf4eea1c81144e87e19c41aa9fc91
+      .Enemies[52].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[52].name = Enemy_RifleMan
+   [.Enemies[53]]
+      .Enemies[53].guid = 0b98f77861c2ffe4897a57319c9ae2d0
+      .Enemies[53].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[53].name = Enemy_SmallBoom
+   [.Enemies[54]]
+      .Enemies[54].guid = d8b10e5c0a8047e449a24278f2a109fc
+      .Enemies[54].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[54].name = Enemy_Bow
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_04' (223 texts)
+   [(top)]
+      .LevelName = 구역 5
+      .AreaId = palace_of_princess_kanae
+      .EnemyBakeSig = 258a114a9acf5cc42aa6e81aa742d1a6;4c6786d58f0e4f04d9d79f2da2b9c32e;9934261f4130dc346b88f9bcc726416a;1008a48b3d473df43af7ea58e87e0c06;
+   [.Enemies[0]]
+      .Enemies[0].guid = 94b75bddfed33304e8e6e415108bb1bc
+      .Enemies[0].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[0].name = Enemy_Bow
+   [.Enemies[1]]
+      .Enemies[1].guid = 674d7fd7e97405c4cb32cff189dd04de
+      .Enemies[1].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[1].name = Enemy_BoomBig
+   [.Enemies[2]]
+      .Enemies[2].guid = 7ed082b8d94ad164a989a0492910451d
+      .Enemies[2].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[2].name = Enemy_Fighter
+   [.Enemies[3]]
+      .Enemies[3].guid = 437999782ff39f342972c5d4d07d4228
+      .Enemies[3].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[3].name = Enemy_Bow
+   [.Enemies[4]]
+      .Enemies[4].guid = 8b40c950df0e82c43af349acf5bfde24
+      .Enemies[4].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[4].name = Enemy_RifleMan
+   [.Enemies[5]]
+      .Enemies[5].guid = 0b322ff053822fc44929cebb02f11045
+      .Enemies[5].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[5].name = Enemy_SmallBoom
+   [.Enemies[6]]
+      .Enemies[6].guid = 6b01bcf0405eafa41a344968072f0283
+      .Enemies[6].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[6].name = Enemy_Bow
+   [.Enemies[7]]
+      .Enemies[7].guid = 8c3b6c2bac8c8fc4cba0e5f7ea278005
+      .Enemies[7].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[7].name = Enemy_RifleMan
+   [.Enemies[8]]
+      .Enemies[8].guid = fa6408cb701982546909a4e6c57159a1
+      .Enemies[8].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[8].name = Enemy_RifleMan
+   [.Enemies[9]]
+      .Enemies[9].guid = 30048a88c7b7dd34593bb4a7183895d9
+      .Enemies[9].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[9].name = Enemy_RifleMan
+   [.Enemies[10]]
+      .Enemies[10].guid = e778b63dcd7b5f548b0a8beee2f04491
+      .Enemies[10].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[10].name = Enemy_RifleMan
+   [.Enemies[11]]
+      .Enemies[11].guid = 95d712987dff4a64b88587586e1a257d
+      .Enemies[11].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[11].name = Enemy_Bow
+   [.Enemies[12]]
+      .Enemies[12].guid = 9c665b8e7379b0b40b3fc1dfdc03816a
+      .Enemies[12].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[12].name = Enemy_RifleMan
+   [.Enemies[13]]
+      .Enemies[13].guid = 0183353345eae814ebe615531f92ca21
+      .Enemies[13].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[13].name = Enemy_BoomBig
+   [.Enemies[14]]
+      .Enemies[14].guid = d42b93c9d8b76c84ab20d0ed50d50dfe
+      .Enemies[14].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[14].name = Enemy_Fighter
+   [.Enemies[15]]
+      .Enemies[15].guid = 41a39c108d521dd49a4d8d3caeac31e5
+      .Enemies[15].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[15].name = Enemy_BoomBig
+   [.Enemies[16]]
+      .Enemies[16].guid = d17ec414c74d65b488269f13a04b8eb1
+      .Enemies[16].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[16].name = Enemy_Bow
+   [.Enemies[17]]
+      .Enemies[17].guid = e3244af10ea3f994b812500899a7a350
+      .Enemies[17].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[17].name = Enemy_BoomBig
+   [.Enemies[18]]
+      .Enemies[18].guid = 73d6eeb3bfb052b43978b49d6a8a2cb1
+      .Enemies[18].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[18].name = Enemy_RifleMan
+   [.Enemies[19]]
+      .Enemies[19].guid = fea8886cc712c544292c616b18ce032c
+      .Enemies[19].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[19].name = Enemy_SmallBoom
+   [.Enemies[20]]
+      .Enemies[20].guid = 19b6fa59f853f1d4c85b18f00cdb7e46
+      .Enemies[20].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[20].name = Enemy_Bow
+   [.Enemies[21]]
+      .Enemies[21].guid = d29c051d7891cb04ebad479f7ec0af1c
+      .Enemies[21].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[21].name = Enemy_Bow
+   [.Enemies[22]]
+      .Enemies[22].guid = 361503f3be4db9a4d8c356d1ebe786f1
+      .Enemies[22].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[22].name = Enemy_BoomBig
+   [.Enemies[23]]
+      .Enemies[23].guid = bfadec0aa32c9774d8c7ecab8d758243
+      .Enemies[23].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[23].name = Enemy_BoomBig
+   [.Enemies[24]]
+      .Enemies[24].guid = 8f88b1fde0be0c640a3fedde1f52a7b8
+      .Enemies[24].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[24].name = Enemy_RifleMan
+   [.Enemies[25]]
+      .Enemies[25].guid = efec6d6a17f15c64a9621cfdcfe16f6b
+      .Enemies[25].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[25].name = Enemy_RifleMan
+   [.Enemies[26]]
+      .Enemies[26].guid = 758422b65caf0384eb0a826c400733a3
+      .Enemies[26].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[26].name = Enemy_BoomBig
+   [.Enemies[27]]
+      .Enemies[27].guid = b8af3ef27a8a0c540be8e03ccd0e3d72
+      .Enemies[27].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[27].name = Enemy_Bow
+   [.Enemies[28]]
+      .Enemies[28].guid = 28cecad930f96434bb0bbfd72125599c
+      .Enemies[28].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[28].name = Enemy_BoomBig
+   [.Enemies[29]]
+      .Enemies[29].guid = f33d9377b66fe7043bda1b815d998430
+      .Enemies[29].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[29].name = Enemy_Bow
+   [.Enemies[30]]
+      .Enemies[30].guid = f67ef5f9afc0956488b586b931b58a40
+      .Enemies[30].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[30].name = Enemy_Bow
+   [.Enemies[31]]
+      .Enemies[31].guid = 21c46ac6c1239244499d9f2e166cddb5
+      .Enemies[31].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[31].name = Enemy_Bow
+   [.Enemies[32]]
+      .Enemies[32].guid = 8b79a674129ea9d4aa6d9e63b423b350
+      .Enemies[32].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[32].name = Enemy_Bow
+   [.Enemies[33]]
+      .Enemies[33].guid = b53f4f7d9c9e13e47963ab681be7747a
+      .Enemies[33].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[33].name = Enemy_RifleMan
+   [.Enemies[34]]
+      .Enemies[34].guid = e539f7cf7f8295544bfc84b410aeee4c
+      .Enemies[34].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[34].name = Enemy_BoomBig
+   [.Enemies[35]]
+      .Enemies[35].guid = 547a0ebf8dc532c408ac26d1f2b3502e
+      .Enemies[35].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[35].name = Enemy_Bow
+   [.Enemies[36]]
+      .Enemies[36].guid = ac4b38b20de4b1c4c8e91be91dd2e823
+      .Enemies[36].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[36].name = Enemy_BoomBig
+   [.Enemies[37]]
+      .Enemies[37].guid = 1308a84bc2088f849842b3b416a05587
+      .Enemies[37].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[37].name = Enemy_Bow
+   [.Enemies[38]]
+      .Enemies[38].guid = 4cd5897ae6fa39044b922d0c296c8c56
+      .Enemies[38].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[38].name = Enemy_BoomBig
+   [.Enemies[39]]
+      .Enemies[39].guid = b537f7c592f7b004a90ca42ad14fb78a
+      .Enemies[39].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[39].name = Enemy_BoomBig
+   [.Enemies[40]]
+      .Enemies[40].guid = 4f35a2237f681d14fbfd7f1136d084ef
+      .Enemies[40].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[40].name = Enemy_SmallBoom
+   [.Enemies[41]]
+      .Enemies[41].guid = 043f87c709b33f547be5b7ea88910b26
+      .Enemies[41].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[41].name = Enemy_RifleMan
+   [.Enemies[42]]
+      .Enemies[42].guid = 89f4dbf7c1cb19c4cb3bea2feee1036d
+      .Enemies[42].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[42].name = Enemy_RifleMan
+   [.Enemies[43]]
+      .Enemies[43].guid = 836fa7190a36d1d4da8cf35698bd0091
+      .Enemies[43].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[43].name = Enemy_Fighter
+   [.Enemies[44]]
+      .Enemies[44].guid = 32b1ff7191677ae40bb60d3a92eec182
+      .Enemies[44].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[44].name = Enemy_Bow
+   [.Enemies[45]]
+      .Enemies[45].guid = 3f4cfd89ecd91054d9e6247b830f2191
+      .Enemies[45].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[45].name = Enemy_RifleMan
+   [.Enemies[46]]
+      .Enemies[46].guid = de79ace6424b5494aa3c53a09df62d26
+      .Enemies[46].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[46].name = Enemy_RifleMan
+   [.Enemies[47]]
+      .Enemies[47].guid = 835003750ab8fa3408db0491db42afdf
+      .Enemies[47].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[47].name = Enemy_BoomBig
+   [.Enemies[48]]
+      .Enemies[48].guid = 5c54686b98aa83046ac87280e126880a
+      .Enemies[48].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[48].name = Enemy_BoomBig
+   [.Enemies[49]]
+      .Enemies[49].guid = 8a24babcf528e234f8ed8afc875e3454
+      .Enemies[49].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[49].name = Enemy_Bow
+   [.Enemies[50]]
+      .Enemies[50].guid = 14b6e03da1364154e917569a89db5b01
+      .Enemies[50].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[50].name = Enemy_Bow
+   [.Enemies[51]]
+      .Enemies[51].guid = fa1cefecfa8463b4aad320b82d43c12b
+      .Enemies[51].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[51].name = Enemy_Bow
+   [.Enemies[52]]
+      .Enemies[52].guid = a215e8f8b45e070428c43dc6d19117a9
+      .Enemies[52].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[52].name = Enemy_Bow
+   [.Enemies[53]]
+      .Enemies[53].guid = 156d09ff291a3684191b1a5fdc3c1c2d
+      .Enemies[53].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[53].name = Enemy_Bow
+   [.Enemies[54]]
+      .Enemies[54].guid = 54b646b183221324a9f72868ff87467a
+      .Enemies[54].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[54].name = Enemy_RifleMan
+   [.Enemies[55]]
+      .Enemies[55].guid = ad072a2a74369e040b3f1c022b09e671
+      .Enemies[55].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[55].name = Enemy_RifleMan
+   [.Enemies[56]]
+      .Enemies[56].guid = 1f5c9fdd2a4fb8c49acd995dcd8dc647
+      .Enemies[56].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[56].name = Enemy_Bow
+   [.Enemies[57]]
+      .Enemies[57].guid = fec06f38ae8e0554c8e80d2fb3ed5588
+      .Enemies[57].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[57].name = Enemy_Fighter
+   [.Enemies[58]]
+      .Enemies[58].guid = d271f2e87f3985842a4b65b12f2cc81d
+      .Enemies[58].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[58].name = Enemy_Bow
+   [.Enemies[59]]
+      .Enemies[59].guid = e9906ad4bee00ad4686d8ee9c94f808e
+      .Enemies[59].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[59].name = Enemy_RifleMan
+   [.Enemies[60]]
+      .Enemies[60].guid = e3436c2bcfa08fc49bdb318c3afd8f7a
+      .Enemies[60].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[60].name = Enemy_BoomBig
+   [.Enemies[61]]
+      .Enemies[61].guid = ff278b0d7b849674491dc560dfcfdb58
+      .Enemies[61].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[61].name = Enemy_BoomBig
+   [.Enemies[62]]
+      .Enemies[62].guid = 9539e491f50b76e40afd3e997893654c
+      .Enemies[62].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[62].name = Enemy_BoomBig
+   [.Enemies[63]]
+      .Enemies[63].guid = 22e5fc2c176329b41994c7395cafa3f0
+      .Enemies[63].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[63].name = Enemy_BoomBig
+   [.Enemies[64]]
+      .Enemies[64].guid = 77a5ea73108fa98418b040627697876c
+      .Enemies[64].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[64].name = Enemy_Bow
+   [.Enemies[65]]
+      .Enemies[65].guid = 1fb05865a99cf104e8c89ff43aa0f3c6
+      .Enemies[65].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[65].name = Enemy_Bow
+   [.Enemies[66]]
+      .Enemies[66].guid = 85dbdcc032b683848861b93a7577c1d5
+      .Enemies[66].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[66].name = Enemy_RifleMan
+   [.Enemies[67]]
+      .Enemies[67].guid = 906ad943f0488d94e96909615e5045cb
+      .Enemies[67].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[67].name = Enemy_RifleMan
+   [.Enemies[68]]
+      .Enemies[68].guid = a2dce80253646ca4284b7a579a50333d
+      .Enemies[68].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[68].name = Enemy_BoomBig
+   [.Enemies[69]]
+      .Enemies[69].guid = 5e73dec7de8924e4282ac04a880dd66b
+      .Enemies[69].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[69].name = Enemy_BoomBig
+   [.Enemies[70]]
+      .Enemies[70].guid = cc89660144832ba4ea82f462c5a418be
+      .Enemies[70].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[70].name = Enemy_Bow
+   [.Enemies[71]]
+      .Enemies[71].guid = 71d4f75935238ca4fa48e8e083c6d99a
+      .Enemies[71].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[71].name = Enemy_Bow
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_05' (4 texts)
+   [(top)]
+      .LevelName = 구역 6
+      .AreaId = audience_chamber
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_02' (215 texts)
+   [(top)]
+      .LevelName = 구역 3
+      .AreaId = east_factory_3_refinery
+      .EnemyBakeSig = d4ede3970df64c84d9b17c8cc1f54ca4;cbca1b71eddb0f14e9183c74c09cba0d;479f2b484adbc7841830682752155ba3;c98f6e1837682724ba704d9adfc31ca7;277940d96e9fe404c87b66f669b725c1;fe39cff645a0b70418443c435a791f75;fe8071...
+   [.Enemies[0]]
+      .Enemies[0].guid = f054c34e795fde04cafbe37ea1780c44
+      .Enemies[0].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[0].name = Enemy_RifleMan
+   [.Enemies[1]]
+      .Enemies[1].guid = 3e01c72542e967843819ef07036d56aa
+      .Enemies[1].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[1].name = Enemy_SmallBoom
+   [.Enemies[2]]
+      .Enemies[2].guid = eafaac06768ca064983467b5c6bb6526
+      .Enemies[2].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[2].name = Enemy_Bow
+   [.Enemies[3]]
+      .Enemies[3].guid = 9a2612d5128ea2644889f21aff84622b
+      .Enemies[3].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[3].name = Enemy_RifleMan
+   [.Enemies[4]]
+      .Enemies[4].guid = ccbf4b747f7e1f74f9b59c20ed75c74d
+      .Enemies[4].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[4].name = Enemy_Fighter
+   [.Enemies[5]]
+      .Enemies[5].guid = 814db83fa3c58154fa78572a14023b3a
+      .Enemies[5].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[5].name = Enemy_Bow
+   [.Enemies[6]]
+      .Enemies[6].guid = 67bee512aa2e3554c9567563fd8d15dc
+      .Enemies[6].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[6].name = Enemy_RifleMan
+   [.Enemies[7]]
+      .Enemies[7].guid = ebdc53a6e0925234cb0aae78cc5c00af
+      .Enemies[7].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[7].name = Enemy_RifleMan
+   [.Enemies[8]]
+      .Enemies[8].guid = f3e36f39c1a63ca44ac23505146b7cbe
+      .Enemies[8].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[8].name = Enemy_RifleMan
+   [.Enemies[9]]
+      .Enemies[9].guid = 45a4cd844630eb142a341b648b9ed0ac
+      .Enemies[9].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[9].name = Enemy_Bow
+   [.Enemies[10]]
+      .Enemies[10].guid = ff8439771c92d794e95cee52a97234ee
+      .Enemies[10].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[10].name = Enemy_SmallBoom
+   [.Enemies[11]]
+      .Enemies[11].guid = c43ff580732ce6d4ca6e6c60653810cc
+      .Enemies[11].scene = Scene_Kanae_Lv006_Dev
+      .Enemies[11].name = Enemy_Fighter
+   [.Enemies[12]]
+      .Enemies[12].guid = 0892d8b781459464f9b2d36262a66b9e
+      .Enemies[12].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[12].name = Enemy_Bow
+   [.Enemies[13]]
+      .Enemies[13].guid = d4b0448ed1b7508448e97b304b63a976
+      .Enemies[13].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[13].name = Enemy_BoomBig
+   [.Enemies[14]]
+      .Enemies[14].guid = 5afe0f3497a1c794db43d47b3374887e
+      .Enemies[14].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[14].name = Enemy_BoomBig
+   [.Enemies[15]]
+      .Enemies[15].guid = 4e0764ae9c1d3bd48b454c19b361cc0b
+      .Enemies[15].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[15].name = Enemy_SmallBoom
+   [.Enemies[16]]
+      .Enemies[16].guid = b328d20f44c742241b59978bd684832e
+      .Enemies[16].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[16].name = Enemy_RifleMan
+   [.Enemies[17]]
+      .Enemies[17].guid = 07bdcf14ae5be464d81145949a42b3c2
+      .Enemies[17].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[17].name = Enemy_Bow
+   [.Enemies[18]]
+      .Enemies[18].guid = 0cade037a73e1b94d82b6e7c1342a850
+      .Enemies[18].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[18].name = Enemy_SmallBoom
+   [.Enemies[19]]
+      .Enemies[19].guid = 65406d6c70953fc42815debc9e3a3483
+      .Enemies[19].scene = Scene_Kanae_Lv007_Dev
+      .Enemies[19].name = Enemy_RifleMan
+   [.Enemies[20]]
+      .Enemies[20].guid = 832044cba7417ea488a9e74662c1bf16
+      .Enemies[20].scene = Scene_Kanae_Lv008_1_Dev
+      .Enemies[20].name = Enemy_RifleMan
+   [.Enemies[21]]
+      .Enemies[21].guid = c0b050fc40133b44a8569cb1d0cd9032
+      .Enemies[21].scene = Scene_Kanae_Lv008_1_Dev
+      .Enemies[21].name = Enemy_RifleMan
+   [.Enemies[22]]
+      .Enemies[22].guid = 55a14c2bbb06aea43b980ba3f6ab9084
+      .Enemies[22].scene = Scene_Kanae_Lv008_1_Dev
+      .Enemies[22].name = Enemy_BoomBig
+   [.Enemies[23]]
+      .Enemies[23].guid = 691062c0677f9aa49a3ad36a622dbb0c
+      .Enemies[23].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[23].name = Enemy_Bow
+   [.Enemies[24]]
+      .Enemies[24].guid = d7a25a00a0c084546b0c31fb21fa0619
+      .Enemies[24].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[24].name = Enemy_Bow
+   [.Enemies[25]]
+      .Enemies[25].guid = c0c5f0803d0192a4eb9496cdf1afa1db
+      .Enemies[25].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[25].name = Enemy_RifleMan
+   [.Enemies[26]]
+      .Enemies[26].guid = 5605de23fca95cb49b19ae7ead9da81c
+      .Enemies[26].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[26].name = Enemy_RifleMan
+   [.Enemies[27]]
+      .Enemies[27].guid = a0c137a6362b27b478d7d5f0731f013d
+      .Enemies[27].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[27].name = Enemy_SmallBoom
+   [.Enemies[28]]
+      .Enemies[28].guid = 102667d9860c26c4eb87e674e51557f7
+      .Enemies[28].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[28].name = Enemy_SmallBoom
+   [.Enemies[29]]
+      .Enemies[29].guid = f5aad43a4267d10478ec6279525f8d12
+      .Enemies[29].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[29].name = Enemy_Bow
+   [.Enemies[30]]
+      .Enemies[30].guid = a0a65f76fafc5084084203dfa4d0ce42
+      .Enemies[30].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[30].name = Enemy_Bow
+   [.Enemies[31]]
+      .Enemies[31].guid = 9c103ed8b8f8aec4da3fd8e3835e0115
+      .Enemies[31].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[31].name = Enemy_Fighter
+   [.Enemies[32]]
+      .Enemies[32].guid = 12fb7ff5f6bc1b249b753c0bee5a1c69
+      .Enemies[32].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[32].name = Enemy_RifleMan
+   [.Enemies[33]]
+      .Enemies[33].guid = 47eb683cb119cbb49b7893bd09084fce
+      .Enemies[33].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[33].name = Enemy_RifleMan
+   [.Enemies[34]]
+      .Enemies[34].guid = 526a57518a7e23647967c77407b3f758
+      .Enemies[34].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[34].name = Enemy_RifleMan
+   [.Enemies[35]]
+      .Enemies[35].guid = e2191e63e2330104fbd9cf50b498d2ed
+      .Enemies[35].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[35].name = Enemy_Bow
+   [.Enemies[36]]
+      .Enemies[36].guid = bc9b16a651f263b4abdd5fb240ffb5d0
+      .Enemies[36].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[36].name = Enemy_Bow
+   [.Enemies[37]]
+      .Enemies[37].guid = 10c6203ed3695ff4dab31c63496fc8f6
+      .Enemies[37].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[37].name = Enemy_SmallBoom
+   [.Enemies[38]]
+      .Enemies[38].guid = ceb0cffbac66f11488664987e716fc02
+      .Enemies[38].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[38].name = Enemy_Fighter
+   [.Enemies[39]]
+      .Enemies[39].guid = fc75e92d615e94f4aa59850ab0851822
+      .Enemies[39].scene = Scene_Kanae_Lv008_Dev
+      .Enemies[39].name = Enemy_BoomBig
+   [.Enemies[40]]
+      .Enemies[40].guid = 3eafdc0860bdfaf4092321ed6d05c4cb
+      .Enemies[40].scene = Scene_Kanae_Lv011_1_Dev
+      .Enemies[40].name = Enemy_Bow
+   [.Enemies[41]]
+      .Enemies[41].guid = 5f3d4e011aa51d64e8331f9b48bbc2be
+      .Enemies[41].scene = Scene_Kanae_Lv011_1_Dev
+      .Enemies[41].name = Enemy_RifleMan
+   [.Enemies[42]]
+      .Enemies[42].guid = 7f3ee020c563901449c13d5b48a3f7ed
+      .Enemies[42].scene = Scene_Kanae_Lv011_1_Dev
+      .Enemies[42].name = Enemy_Bow
+   [.Enemies[43]]
+      .Enemies[43].guid = f82df4e102084644fa9b0008d3d671d7
+      .Enemies[43].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[43].name = Enemy_Bow
+   [.Enemies[44]]
+      .Enemies[44].guid = 33cd8e5a3c0779c41abc40ffe81f73fc
+      .Enemies[44].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[44].name = Enemy_BoomBig
+   [.Enemies[45]]
+      .Enemies[45].guid = 243e429ecf6655a45bada0719486ad74
+      .Enemies[45].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[45].name = Enemy_RifleMan
+   [.Enemies[46]]
+      .Enemies[46].guid = 76c304a3d1db8434381b6271f92e9f15
+      .Enemies[46].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[46].name = Enemy_RifleMan
+   [.Enemies[47]]
+      .Enemies[47].guid = 1cd49b5b51c93c24daaf3f695f105608
+      .Enemies[47].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[47].name = Enemy_SmallBoom
+   [.Enemies[48]]
+      .Enemies[48].guid = 52f436fcbb003314b907090a18b9f476
+      .Enemies[48].scene = Scene_Kanae_Lv009_Dev
+      .Enemies[48].name = Enemy_SmallBoom
+   [.Enemies[49]]
+      .Enemies[49].guid = 79a00760799f172498e13390306cecfa
+      .Enemies[49].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[49].name = Enemy_Bow
+   [.Enemies[50]]
+      .Enemies[50].guid = cc58b29101531904db93b73c3c508b06
+      .Enemies[50].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[50].name = Enemy_BoomBig
+   [.Enemies[51]]
+      .Enemies[51].guid = ef6fe00d97b47984483181aa35e65a46
+      .Enemies[51].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[51].name = Enemy_SmallBoom
+   [.Enemies[52]]
+      .Enemies[52].guid = 07bb215b935543d419f1b7711a72c879
+      .Enemies[52].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[52].name = Enemy_Fighter
+   [.Enemies[53]]
+      .Enemies[53].guid = 173b43daf7dd9eb4c924ea2fb24693b7
+      .Enemies[53].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[53].name = Enemy_RifleMan
+   [.Enemies[54]]
+      .Enemies[54].guid = 70323657e47738d49a17ec2f0fef0c5f
+      .Enemies[54].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[54].name = Enemy_BoomBig
+   [.Enemies[55]]
+      .Enemies[55].guid = 7c68638afb197f640a8dc76bc2cfc285
+      .Enemies[55].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[55].name = Enemy_RifleMan
+   [.Enemies[56]]
+      .Enemies[56].guid = e2af72ee343c104429564b24e5b08601
+      .Enemies[56].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[56].name = Enemy_Bow
+   [.Enemies[57]]
+      .Enemies[57].guid = ec203f40606fcf640bcbf718b618817e
+      .Enemies[57].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[57].name = Enemy_Bow
+   [.Enemies[58]]
+      .Enemies[58].guid = 52558bb81290dfa4aa0956f0b3bb3c9f
+      .Enemies[58].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[58].name = Enemy_RifleMan
+   [.Enemies[59]]
+      .Enemies[59].guid = ffbf865df656afb4995dcdf19d7efb04
+      .Enemies[59].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[59].name = Enemy_BoomBig
+   [.Enemies[60]]
+      .Enemies[60].guid = f08e557d3c797964393bc1de38a54904
+      .Enemies[60].scene = Scene_Kanae_Lv010_Dev
+      .Enemies[60].name = Enemy_RifleMan
+   [.Enemies[61]]
+      .Enemies[61].guid = 7077f4708b323364990bd3c2e6484729
+      .Enemies[61].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[61].name = Enemy_BoomBig
+   [.Enemies[62]]
+      .Enemies[62].guid = 010435911cf468d45a31e55dba64ab6d
+      .Enemies[62].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[62].name = Enemy_RifleMan
+   [.Enemies[63]]
+      .Enemies[63].guid = 296ac0dc4933c754589baffdb049175a
+      .Enemies[63].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[63].name = Enemy_Fighter
+   [.Enemies[64]]
+      .Enemies[64].guid = fd927ea6d3bdfef40b2ed1ac839df37c
+      .Enemies[64].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[64].name = Enemy_Bow
+   [.Enemies[65]]
+      .Enemies[65].guid = c21df59eb71d4914d8f27fd1ee137bca
+      .Enemies[65].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[65].name = Enemy_Bow
+   [.Enemies[66]]
+      .Enemies[66].guid = e8801da280bf6f440bfc06bf574c485d
+      .Enemies[66].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[66].name = Enemy_BoomBig
+   [.Enemies[67]]
+      .Enemies[67].guid = 528048c4f21eb8341964b5f85eee6a5d
+      .Enemies[67].scene = Scene_Kanae_Lv011_Dev
+      .Enemies[67].name = Enemy_RifleMan
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_01' (129 texts)
+   [(top)]
+      .LevelName = 구역 2
+      .AreaId = castle_gate_of_kaen_castle
+      .EnemyBakeSig = b39f6e82cb881874482fb4bdf93b5cda;27ab099050486fd4e9f8da1f2915e1e6;7f792d5195b3e8849a25d3a1d8c0a97e;38f8439979bd1124abd25e4794271e83;bbdcdcd6f82cfa34cb91cbc6c9c32a10;c65e42b4e360f554f9c436eb7df7fce5;
+   [.Enemies[0]]
+      .Enemies[0].guid = 83b0f4c84f359fc4a8dc3eb5a35a095c
+      .Enemies[0].scene = Scene_Kanae_Lv001_Dev
+      .Enemies[0].name = Enemy_Bow
+   [.Enemies[1]]
+      .Enemies[1].guid = bb71d7bf7990e364989b4aeb22c9f46f
+      .Enemies[1].scene = Scene_Kanae_Lv001_Dev
+      .Enemies[1].name = Enemy_SmallBoom
+   [.Enemies[2]]
+      .Enemies[2].guid = 4d00d3c09e521c5409b15980be47071a
+      .Enemies[2].scene = Scene_Kanae_Lv001_Dev
+      .Enemies[2].name = Enemy_Bow
+   [.Enemies[3]]
+      .Enemies[3].guid = 5e06c6376d88df14d98bfdaa03e5a067
+      .Enemies[3].scene = Scene_Kanae_Lv001_Dev
+      .Enemies[3].name = Enemy_RifleMan
+   [.Enemies[4]]
+      .Enemies[4].guid = 97df240ff247a464e92145247a22df3c
+      .Enemies[4].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[4].name = Enemy_Bow
+   [.Enemies[5]]
+      .Enemies[5].guid = fe1c345b905c1234b82fd3c8de63b638
+      .Enemies[5].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[5].name = Enemy_RifleMan
+   [.Enemies[6]]
+      .Enemies[6].guid = b4678a95a84907b458898324b0afb583
+      .Enemies[6].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[6].name = Enemy_RifleMan
+   [.Enemies[7]]
+      .Enemies[7].guid = dc1ece0094c6b4644b4764ca86ecfcd0
+      .Enemies[7].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[7].name = Enemy_SmallBoom
+   [.Enemies[8]]
+      .Enemies[8].guid = 750ba666071ab5c41a583c0aa44b214d
+      .Enemies[8].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[8].name = Enemy_SmallBoom
+   [.Enemies[9]]
+      .Enemies[9].guid = 3ffe928a844a7554285c97f85c3365db
+      .Enemies[9].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[9].name = Enemy_Bow
+   [.Enemies[10]]
+      .Enemies[10].guid = 1b6d137cc51155f40bae8e625738dee0
+      .Enemies[10].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[10].name = Enemy_RifleMan
+   [.Enemies[11]]
+      .Enemies[11].guid = 09e1f7a1c1d8abf4fb8089f055154be0
+      .Enemies[11].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[11].name = Enemy_RifleMan
+   [.Enemies[12]]
+      .Enemies[12].guid = 842a2306d3f3aad4fbdfb99f456ba47f
+      .Enemies[12].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[12].name = Enemy_Bow
+   [.Enemies[13]]
+      .Enemies[13].guid = a6834abb44e7a4240a50523b5f55cfdf
+      .Enemies[13].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[13].name = Enemy_SmallBoom
+   [.Enemies[14]]
+      .Enemies[14].guid = 23a4cb1cddad6f7468a59d46613df964
+      .Enemies[14].scene = Scene_Kanae_Lv002_Dev
+      .Enemies[14].name = Enemy_Bow
+   [.Enemies[15]]
+      .Enemies[15].guid = 1a73b264e02aa904393635d5c9baa464
+      .Enemies[15].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[15].name = Enemy_Bow
+   [.Enemies[16]]
+      .Enemies[16].guid = 6ddd5d7d0f2ec43408e69b58dfa92538
+      .Enemies[16].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[16].name = Enemy_RifleMan
+   [.Enemies[17]]
+      .Enemies[17].guid = a6903d44fa906c3489ef3dccecfa68c3
+      .Enemies[17].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[17].name = Enemy_Bow
+   [.Enemies[18]]
+      .Enemies[18].guid = d97d50e3ac145e2439d7b6d9383930bc
+      .Enemies[18].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[18].name = Enemy_SmallBoom
+   [.Enemies[19]]
+      .Enemies[19].guid = 5887f66a6cd94ce479e09752dc9efad4
+      .Enemies[19].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[19].name = Enemy_SmallBoom
+   [.Enemies[20]]
+      .Enemies[20].guid = 9c184c0b2f08cf7409b34739231e8613
+      .Enemies[20].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[20].name = Enemy_SmallBoom
+   [.Enemies[21]]
+      .Enemies[21].guid = 0a4e832d58569dc4a86c1ed16a3a01ad
+      .Enemies[21].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[21].name = Enemy_Bow
+   [.Enemies[22]]
+      .Enemies[22].guid = 970db232fe0082149a522583c3988c14
+      .Enemies[22].scene = Scene_Kanae_Lv003_Dev
+      .Enemies[22].name = Enemy_SmallBoom
+   [.Enemies[23]]
+      .Enemies[23].guid = 0c406325a3339fb479bfecde697058c0
+      .Enemies[23].scene = Scene_Kanae_Lv003_1_Dev
+      .Enemies[23].name = Enemy_SmallBoom
+   [.Enemies[24]]
+      .Enemies[24].guid = 30a4c281c2107984296d0d69e20eb85b
+      .Enemies[24].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[24].name = Enemy_Bow
+   [.Enemies[25]]
+      .Enemies[25].guid = e4648e16247f91840b0c31265ead919b
+      .Enemies[25].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[25].name = Enemy_Bow
+   [.Enemies[26]]
+      .Enemies[26].guid = 1e283b21aeba65841b35df81858edd76
+      .Enemies[26].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[26].name = Enemy_SmallBoom
+   [.Enemies[27]]
+      .Enemies[27].guid = aaba1656c3f480f458aa0ab2a94046c2
+      .Enemies[27].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[27].name = Enemy_RifleMan
+   [.Enemies[28]]
+      .Enemies[28].guid = 11fcaff3766e48d46bf29412f0e0f42b
+      .Enemies[28].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[28].name = Enemy_Fighter
+   [.Enemies[29]]
+      .Enemies[29].guid = bd0fcae112499974ab6c9958e011455e
+      .Enemies[29].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[29].name = Enemy_RifleMan
+   [.Enemies[30]]
+      .Enemies[30].guid = e4373f23f77f1334ab54fd38c1424bd5
+      .Enemies[30].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[30].name = Enemy_Bow
+   [.Enemies[31]]
+      .Enemies[31].guid = c0250b79bfac5784ebaf87715e39f277
+      .Enemies[31].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[31].name = Enemy_RifleMan
+   [.Enemies[32]]
+      .Enemies[32].guid = 8ee70ab8159cf5042844c00dbf6dd4ad
+      .Enemies[32].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[32].name = Enemy_RifleMan
+   [.Enemies[33]]
+      .Enemies[33].guid = fb49904654a3ea04b9e890fbc81bc563
+      .Enemies[33].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[33].name = Enemy_SmallBoom
+   [.Enemies[34]]
+      .Enemies[34].guid = f4ca8171e1a27e14191efcf83b50d44b
+      .Enemies[34].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[34].name = Enemy_SmallBoom
+   [.Enemies[35]]
+      .Enemies[35].guid = d14b4188fce9a8643921336c92ba61b8
+      .Enemies[35].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[35].name = Enemy_Bow
+   [.Enemies[36]]
+      .Enemies[36].guid = 71b0b82713059584ea2a8c7b5eeeb1c6
+      .Enemies[36].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[36].name = Enemy_RifleMan
+   [.Enemies[37]]
+      .Enemies[37].guid = 0c4e6498386b01a42a8ab8b1413a1b45
+      .Enemies[37].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[37].name = Enemy_SmallBoom
+   [.Enemies[38]]
+      .Enemies[38].guid = 93587622e81b83046a07468738d9ce2c
+      .Enemies[38].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[38].name = Enemy_Fighter
+   [.Enemies[39]]
+      .Enemies[39].guid = bb8249b11aac2854ea9aadcb0186f812
+      .Enemies[39].scene = Scene_Kanae_Lv004_Dev
+      .Enemies[39].name = Enemy_RifleMan
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Tutorial_01' (78 texts)
+   [(top)]
+      .LevelName = 구역 1
+      .AreaId = castle_walls
+      .EnemyBakeSig = 12a056189122cc8489859406362a4051;55687941b39b9a9488de018da4d4c12f;d95f97a03d3ff72458f0e08a22f70afc;233e051315a98bf408b867c9ce097df5;5144f803e0c81cb46b29e02b21202595;9f369f372da44f646abc6542e2d1ba62;
+   [.Enemies[0]]
+      .Enemies[0].guid = 9b7a8a8c0a084ff46bc5b9e2d0bab54f
+      .Enemies[0].scene = Scene_Kanae_Lv021_Dev
+      .Enemies[0].name = Enemy_RifleMan
+   [.Enemies[1]]
+      .Enemies[1].guid = 67133906cad81864fbe26b1ebf6f4860
+      .Enemies[1].scene = Scene_Kanae_Lv021_Dev
+      .Enemies[1].name = Enemy_RifleMan (1)
+   [.Enemies[2]]
+      .Enemies[2].guid = f7ceef2c668387042bc860a7e8c4ef5b
+      .Enemies[2].scene = Scene_Kanae_Lv021_Dev
+      .Enemies[2].name = Enemy_RifleMan (2)
+   [.Enemies[3]]
+      .Enemies[3].guid = 7d24b010f7df41241828331ef64beb78
+      .Enemies[3].scene = Scene_Kanae_Lv021_Dev
+      .Enemies[3].name = Enemy_RifleMan
+   [.Enemies[4]]
+      .Enemies[4].guid = 92faf2e59e2238e49930a2906e968331
+      .Enemies[4].scene = Scene_Kanae_Lv022_Dev
+      .Enemies[4].name = Enemy_SmallBoom
+   [.Enemies[5]]
+      .Enemies[5].guid = 48a54795f64e3df4bb7883b1a617f87d
+      .Enemies[5].scene = Scene_Kanae_Lv022_Dev
+      .Enemies[5].name = Enemy_Bow
+   [.Enemies[6]]
+      .Enemies[6].guid = 139215b47b0d4b24e91fe0e4616c70b4
+      .Enemies[6].scene = Scene_Kanae_Lv022_Dev
+      .Enemies[6].name = Enemy_SmallBoom
+   [.Enemies[7]]
+      .Enemies[7].guid = 3536eb1a96da23341b257044a3d51d70
+      .Enemies[7].scene = Scene_Kanae_Lv022_Dev
+      .Enemies[7].name = Enemy_RifleMan
+   [.Enemies[8]]
+      .Enemies[8].guid = 46deac456a83f074497e41a13ed76cfb
+      .Enemies[8].scene = Scene_Kanae_Lv022_Dev
+      .Enemies[8].name = Enemy_RifleMan
+   [.Enemies[9]]
+      .Enemies[9].guid = b0cb4713c29a27e43b85c7154c09e63f
+      .Enemies[9].scene = Scene_Kanae_Lv022_Dev
+      .Enemies[9].name = Enemy_Bow
+   [.Enemies[10]]
+      .Enemies[10].guid = bfddffbedad0a3542ae48b1169aba2dc
+      .Enemies[10].scene = Scene_Kanae_Lv022_Dev
+      .Enemies[10].name = Enemy_RifleMan
+   [.Enemies[11]]
+      .Enemies[11].guid = 1226f7f694ebb2441868a0f4bf350afd
+      .Enemies[11].scene = Scene_Kanae_Lv023_Dev
+      .Enemies[11].name = Enemy_Bow
+   [.Enemies[12]]
+      .Enemies[12].guid = dd4eb6442a4454d60b17f1f6d18c9602
+      .Enemies[12].scene = Scene_Kanae_Lv024_Dev
+      .Enemies[12].name = Enemy_Turret
+   [.Enemies[13]]
+      .Enemies[13].guid = 6dd41ac89b0cf54488727764e9d5dead
+      .Enemies[13].scene = Scene_Kanae_Lv024_Dev
+      .Enemies[13].name = Enemy_Turret (1)
+   [.Enemies[14]]
+      .Enemies[14].guid = fdef61ce3f6e418f85258e7edfd33606
+      .Enemies[14].scene = Scene_Kanae_Lv024_Dev
+      .Enemies[14].name = Enemy_Turret (3)
+   [.Enemies[15]]
+      .Enemies[15].guid = ea6c10e6c1a048f0895807e31c70fcb4
+      .Enemies[15].scene = Scene_Kanae_Lv024_Dev
+      .Enemies[15].name = Enemy_Turret (2)
+   [.Enemies[16]]
+      .Enemies[16].guid = 3982aca3ba8ce1040973bf0d62b23bb6
+      .Enemies[16].scene = Scene_Kanae_Lv024_Dev
+      .Enemies[16].name = Enemy_RifleMan
+   [.Enemies[17]]
+      .Enemies[17].guid = 65d064e7eb3d78e49970a0d6b8f60408
+      .Enemies[17].scene = Scene_Kanae_Lv024_Dev
+      .Enemies[17].name = Enemy_RifleMan
+   [.Enemies[18]]
+      .Enemies[18].guid = c124ad69d0c88b847871b02725d9d4b0
+      .Enemies[18].scene = Scene_Kanae_Lv024_Dev
+      .Enemies[18].name = Enemy_TutorialDummy
+   [.Enemies[19]]
+      .Enemies[19].guid = 71f43d5e0abeed048a60e638fd6950ec
+      .Enemies[19].scene = Scene_Kanae_Lv025_Dev
+      .Enemies[19].name = Enemy_Bow
+   [.Enemies[20]]
+      .Enemies[20].guid = fdcdfda2a9bddcf4ea6c6affa7f418d2
+      .Enemies[20].scene = Scene_Kanae_Lv025_Dev
+      .Enemies[20].name = Enemy_Bow
+   [.Enemies[21]]
+      .Enemies[21].guid = a53111d76a9925c40b29e9d536f20644
+      .Enemies[21].scene = Scene_Kanae_Lv025_Dev
+      .Enemies[21].name = Enemy_SmallBoom
+   [.Enemies[22]]
+      .Enemies[22].guid = 596557aa91a61e1449a7df6f0fc0ab63
+      .Enemies[22].scene = Scene_Kanae_Lv025_Dev
+      .Enemies[22].name = Enemy_Bow
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_03' (171 texts)
+   [(top)]
+      .LevelName = 구역 4
+      .AreaId = research_lab
+      .EnemyBakeSig = acde6ad2636578a4086688acd870d80a;4c0ffcd50276c1041b61f5e97fa44f2d;eccd5b2022441f34983dddc0d92d7438;
+   [.Enemies[0]]
+      .Enemies[0].guid = 0948346889a9d784da7daa8e9bf17a5f
+      .Enemies[0].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[0].name = Enemy_SmallBoom
+   [.Enemies[1]]
+      .Enemies[1].guid = 6025e467b69b3df4aad533d2bb1afdd9
+      .Enemies[1].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[1].name = Enemy_RifleMan (1)
+   [.Enemies[2]]
+      .Enemies[2].guid = 96ba2c9460f7bb84f8a236230b2c8ffe
+      .Enemies[2].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[2].name = Enemy_Bow
+   [.Enemies[3]]
+      .Enemies[3].guid = b1e00f0083f52c54fa508800da730211
+      .Enemies[3].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[3].name = Enemy_RifleMan
+   [.Enemies[4]]
+      .Enemies[4].guid = 7d9fc9c894633374e9446a97292662b4
+      .Enemies[4].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[4].name = Enemy_SmallBoom
+   [.Enemies[5]]
+      .Enemies[5].guid = b20230f83ec54894c9fda67bbe5094df
+      .Enemies[5].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[5].name = Enemy_BoomBig
+   [.Enemies[6]]
+      .Enemies[6].guid = 49254e429c5fc2a45b205c9e00dcf8e6
+      .Enemies[6].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[6].name = Enemy_Bow
+   [.Enemies[7]]
+      .Enemies[7].guid = 6ff2c4f54f1df644cb1445487a6911f3
+      .Enemies[7].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[7].name = Enemy_Bow
+   [.Enemies[8]]
+      .Enemies[8].guid = 021cd2c25b1ee694e914a8d4ac48ad1c
+      .Enemies[8].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[8].name = Enemy_Bow
+   [.Enemies[9]]
+      .Enemies[9].guid = 7c77e845753b11c43bd054c72410cab7
+      .Enemies[9].scene = Scene_Kanae_Lv012_Dev
+      .Enemies[9].name = Enemy_RifleMan
+   [.Enemies[10]]
+      .Enemies[10].guid = afb8f5ab3adf9f34396c436c4c789f4b
+      .Enemies[10].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[10].name = Enemy_Fighter
+   [.Enemies[11]]
+      .Enemies[11].guid = b1326ed3d4154b548b4339357d4f6180
+      .Enemies[11].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[11].name = Enemy_Bow
+   [.Enemies[12]]
+      .Enemies[12].guid = 7edff0ec15a3fd14eb0fad70a39bcdd8
+      .Enemies[12].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[12].name = Enemy_SmallBoom
+   [.Enemies[13]]
+      .Enemies[13].guid = 99de8acb7d8395745bf264ada704942c
+      .Enemies[13].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[13].name = Enemy_RifleMan
+   [.Enemies[14]]
+      .Enemies[14].guid = abe2c275bcb53044381ec2ac407c38c2
+      .Enemies[14].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[14].name = Enemy_Bow
+   [.Enemies[15]]
+      .Enemies[15].guid = f0d5c561b2aaadb49956a6bde0bbad12
+      .Enemies[15].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[15].name = Enemy_RifleMan
+   [.Enemies[16]]
+      .Enemies[16].guid = cb1706f7b6f89e6438a8aff9317e41d3
+      .Enemies[16].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[16].name = Enemy_BoomBig
+   [.Enemies[17]]
+      .Enemies[17].guid = 7910719e69584b148ab0b85febe8553c
+      .Enemies[17].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[17].name = Enemy_SmallBoom
+   [.Enemies[18]]
+      .Enemies[18].guid = d5009a23563b8b14588bb11648fd51f7
+      .Enemies[18].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[18].name = Enemy_SmallBoom
+   [.Enemies[19]]
+      .Enemies[19].guid = f8fae75203227b34aae243ca54acb01b
+      .Enemies[19].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[19].name = Enemy_RifleMan
+   [.Enemies[20]]
+      .Enemies[20].guid = 82bd438095cbfec4882ee5ca5402ac33
+      .Enemies[20].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[20].name = Enemy_Bow
+   [.Enemies[21]]
+      .Enemies[21].guid = 3d5d95a96792cd0439771302acfdca3d
+      .Enemies[21].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[21].name = Enemy_BoomBig
+   [.Enemies[22]]
+      .Enemies[22].guid = 41af81a7f1ae2aa46827d82f30d9b8cc
+      .Enemies[22].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[22].name = Enemy_SmallBoom
+   [.Enemies[23]]
+      .Enemies[23].guid = 49786f8d1da525141b7b5a61898af1ff
+      .Enemies[23].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[23].name = Enemy_RifleMan
+   [.Enemies[24]]
+      .Enemies[24].guid = e9794d9a0d0339547bc01ce88c3ee720
+      .Enemies[24].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[24].name = Enemy_Fighter
+   [.Enemies[25]]
+      .Enemies[25].guid = c3cbc6638d579154594a95ac0037510a
+      .Enemies[25].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[25].name = Enemy_BoomBig
+   [.Enemies[26]]
+      .Enemies[26].guid = 4252b1d940422044daaf41ea93e43e64
+      .Enemies[26].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[26].name = Enemy_BoomBig
+   [.Enemies[27]]
+      .Enemies[27].guid = fe7c3e7cbfea9b34f9f39fb4a91af9e2
+      .Enemies[27].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[27].name = Enemy_BoomBig
+   [.Enemies[28]]
+      .Enemies[28].guid = 19303238d35755f4bbbbf938f597da07
+      .Enemies[28].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[28].name = Enemy_BoomBig
+   [.Enemies[29]]
+      .Enemies[29].guid = fc205de5dcd5d634bbef3585174d5659
+      .Enemies[29].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[29].name = Enemy_BoomBig
+   [.Enemies[30]]
+      .Enemies[30].guid = 341beddfa73f7e94cb34e1507cdc8a47
+      .Enemies[30].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[30].name = Enemy_RifleMan
+   [.Enemies[31]]
+      .Enemies[31].guid = 53905909ecc4d36409316da20909b6de
+      .Enemies[31].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[31].name = Enemy_RifleMan
+   [.Enemies[32]]
+      .Enemies[32].guid = 20717657714bf9140ba3db371653b240
+      .Enemies[32].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[32].name = Enemy_RifleMan
+   [.Enemies[33]]
+      .Enemies[33].guid = 9d7a97952b2b6cc4ebf62bd2af4e94c6
+      .Enemies[33].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[33].name = Enemy_Bow
+   [.Enemies[34]]
+      .Enemies[34].guid = 2ef27f32350e53046816e7dc2bb79261
+      .Enemies[34].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[34].name = Enemy_Bow
+   [.Enemies[35]]
+      .Enemies[35].guid = 90c526eab9b73954f9b8ff482dfd4f41
+      .Enemies[35].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[35].name = Enemy_BoomBig
+   [.Enemies[36]]
+      .Enemies[36].guid = 5be2343c9dedec548a7e3bd2ef4ad8b5
+      .Enemies[36].scene = Scene_Kanae_Lv013_Dev
+      .Enemies[36].name = Enemy_BoomBig
+   [.Enemies[37]]
+      .Enemies[37].guid = bb31d3e44e7eff54aa21865be58f6ecf
+      .Enemies[37].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[37].name = Enemy_Fighter
+   [.Enemies[38]]
+      .Enemies[38].guid = d990fd305ca034d4ca7a130f96a33699
+      .Enemies[38].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[38].name = Enemy_BoomBig
+   [.Enemies[39]]
+      .Enemies[39].guid = 990cb9023efddfe44a4bec82f137de20
+      .Enemies[39].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[39].name = Enemy_Bow
+   [.Enemies[40]]
+      .Enemies[40].guid = 0d35cd868ffd6ca4ca727a1e42a9b9a0
+      .Enemies[40].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[40].name = Enemy_BoomBig
+   [.Enemies[41]]
+      .Enemies[41].guid = 9ad1e734301c3e949b3056b4fb61d49f
+      .Enemies[41].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[41].name = Enemy_BoomBig
+   [.Enemies[42]]
+      .Enemies[42].guid = 3bf5da88cb7209e47adc5d33741e75f6
+      .Enemies[42].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[42].name = Enemy_SmallBoom
+   [.Enemies[43]]
+      .Enemies[43].guid = a0b18b247794a124cbfac810e2ef700f
+      .Enemies[43].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[43].name = Enemy_SmallBoom
+   [.Enemies[44]]
+      .Enemies[44].guid = 1b550f31cdaf67046a7d20d353c25393
+      .Enemies[44].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[44].name = Enemy_Bow
+   [.Enemies[45]]
+      .Enemies[45].guid = a2b35c9c52a04a248ae7be3ae8a6bc71
+      .Enemies[45].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[45].name = Enemy_SmallBoom
+   [.Enemies[46]]
+      .Enemies[46].guid = 5083f16f73505c24f88fb957e3fbb5cc
+      .Enemies[46].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[46].name = Enemy_RifleMan
+   [.Enemies[47]]
+      .Enemies[47].guid = af91f38e86de15b49b189594a3d113ad
+      .Enemies[47].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[47].name = Enemy_Bow
+   [.Enemies[48]]
+      .Enemies[48].guid = cd791ce7515917a43a43b3c331db0705
+      .Enemies[48].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[48].name = Enemy_BoomBig
+   [.Enemies[49]]
+      .Enemies[49].guid = 65fa6d1811e26ab4e8f853ad1162804c
+      .Enemies[49].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[49].name = Enemy_Bow
+   [.Enemies[50]]
+      .Enemies[50].guid = e7fc5865cb4cf57448bfae7797dc4c5d
+      .Enemies[50].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[50].name = Enemy_SmallBoom
+   [.Enemies[51]]
+      .Enemies[51].guid = 8d8bfedc213e06043841b73138263f5c
+      .Enemies[51].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[51].name = Enemy_BoomBig
+   [.Enemies[52]]
+      .Enemies[52].guid = 44baf4eea1c81144e87e19c41aa9fc91
+      .Enemies[52].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[52].name = Enemy_RifleMan
+   [.Enemies[53]]
+      .Enemies[53].guid = 0b98f77861c2ffe4897a57319c9ae2d0
+      .Enemies[53].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[53].name = Enemy_SmallBoom
+   [.Enemies[54]]
+      .Enemies[54].guid = d8b10e5c0a8047e449a24278f2a109fc
+      .Enemies[54].scene = Scene_Kanae_Lv014_Dev
+      .Enemies[54].name = Enemy_Bow
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_05' (4 texts)
+   [(top)]
+      .LevelName = 구역 6
+      .AreaId = audience_chamber
+
+-- LevelProfile 'LevelProfile_CustomGraphViewData_Kanae_Dev_04' (223 texts)
+   [(top)]
+      .LevelName = 구역 5
+      .AreaId = palace_of_princess_kanae
+      .EnemyBakeSig = 258a114a9acf5cc42aa6e81aa742d1a6;4c6786d58f0e4f04d9d79f2da2b9c32e;9934261f4130dc346b88f9bcc726416a;1008a48b3d473df43af7ea58e87e0c06;
+   [.Enemies[0]]
+      .Enemies[0].guid = 94b75bddfed33304e8e6e415108bb1bc
+      .Enemies[0].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[0].name = Enemy_Bow
+   [.Enemies[1]]
+      .Enemies[1].guid = 674d7fd7e97405c4cb32cff189dd04de
+      .Enemies[1].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[1].name = Enemy_BoomBig
+   [.Enemies[2]]
+      .Enemies[2].guid = 7ed082b8d94ad164a989a0492910451d
+      .Enemies[2].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[2].name = Enemy_Fighter
+   [.Enemies[3]]
+      .Enemies[3].guid = 437999782ff39f342972c5d4d07d4228
+      .Enemies[3].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[3].name = Enemy_Bow
+   [.Enemies[4]]
+      .Enemies[4].guid = 8b40c950df0e82c43af349acf5bfde24
+      .Enemies[4].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[4].name = Enemy_RifleMan
+   [.Enemies[5]]
+      .Enemies[5].guid = 0b322ff053822fc44929cebb02f11045
+      .Enemies[5].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[5].name = Enemy_SmallBoom
+   [.Enemies[6]]
+      .Enemies[6].guid = 6b01bcf0405eafa41a344968072f0283
+      .Enemies[6].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[6].name = Enemy_Bow
+   [.Enemies[7]]
+      .Enemies[7].guid = 8c3b6c2bac8c8fc4cba0e5f7ea278005
+      .Enemies[7].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[7].name = Enemy_RifleMan
+   [.Enemies[8]]
+      .Enemies[8].guid = fa6408cb701982546909a4e6c57159a1
+      .Enemies[8].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[8].name = Enemy_RifleMan
+   [.Enemies[9]]
+      .Enemies[9].guid = 30048a88c7b7dd34593bb4a7183895d9
+      .Enemies[9].scene = Scene_Kanae_Lv015_Dev
+      .Enemies[9].name = Enemy_RifleMan
+   [.Enemies[10]]
+      .Enemies[10].guid = e778b63dcd7b5f548b0a8beee2f04491
+      .Enemies[10].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[10].name = Enemy_RifleMan
+   [.Enemies[11]]
+      .Enemies[11].guid = 95d712987dff4a64b88587586e1a257d
+      .Enemies[11].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[11].name = Enemy_Bow
+   [.Enemies[12]]
+      .Enemies[12].guid = 9c665b8e7379b0b40b3fc1dfdc03816a
+      .Enemies[12].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[12].name = Enemy_RifleMan
+   [.Enemies[13]]
+      .Enemies[13].guid = 0183353345eae814ebe615531f92ca21
+      .Enemies[13].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[13].name = Enemy_BoomBig
+   [.Enemies[14]]
+      .Enemies[14].guid = d42b93c9d8b76c84ab20d0ed50d50dfe
+      .Enemies[14].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[14].name = Enemy_Fighter
+   [.Enemies[15]]
+      .Enemies[15].guid = 41a39c108d521dd49a4d8d3caeac31e5
+      .Enemies[15].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[15].name = Enemy_BoomBig
+   [.Enemies[16]]
+      .Enemies[16].guid = d17ec414c74d65b488269f13a04b8eb1
+      .Enemies[16].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[16].name = Enemy_Bow
+   [.Enemies[17]]
+      .Enemies[17].guid = e3244af10ea3f994b812500899a7a350
+      .Enemies[17].scene = Scene_Kanae_Lv016_Dev
+      .Enemies[17].name = Enemy_BoomBig
+   [.Enemies[18]]
+      .Enemies[18].guid = 73d6eeb3bfb052b43978b49d6a8a2cb1
+      .Enemies[18].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[18].name = Enemy_RifleMan
+   [.Enemies[19]]
+      .Enemies[19].guid = fea8886cc712c544292c616b18ce032c
+      .Enemies[19].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[19].name = Enemy_SmallBoom
+   [.Enemies[20]]
+      .Enemies[20].guid = 19b6fa59f853f1d4c85b18f00cdb7e46
+      .Enemies[20].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[20].name = Enemy_Bow
+   [.Enemies[21]]
+      .Enemies[21].guid = d29c051d7891cb04ebad479f7ec0af1c
+      .Enemies[21].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[21].name = Enemy_Bow
+   [.Enemies[22]]
+      .Enemies[22].guid = 361503f3be4db9a4d8c356d1ebe786f1
+      .Enemies[22].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[22].name = Enemy_BoomBig
+   [.Enemies[23]]
+      .Enemies[23].guid = bfadec0aa32c9774d8c7ecab8d758243
+      .Enemies[23].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[23].name = Enemy_BoomBig
+   [.Enemies[24]]
+      .Enemies[24].guid = 8f88b1fde0be0c640a3fedde1f52a7b8
+      .Enemies[24].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[24].name = Enemy_RifleMan
+   [.Enemies[25]]
+      .Enemies[25].guid = efec6d6a17f15c64a9621cfdcfe16f6b
+      .Enemies[25].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[25].name = Enemy_RifleMan
+   [.Enemies[26]]
+      .Enemies[26].guid = 758422b65caf0384eb0a826c400733a3
+      .Enemies[26].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[26].name = Enemy_BoomBig
+   [.Enemies[27]]
+      .Enemies[27].guid = b8af3ef27a8a0c540be8e03ccd0e3d72
+      .Enemies[27].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[27].name = Enemy_Bow
+   [.Enemies[28]]
+      .Enemies[28].guid = 28cecad930f96434bb0bbfd72125599c
+      .Enemies[28].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[28].name = Enemy_BoomBig
+   [.Enemies[29]]
+      .Enemies[29].guid = f33d9377b66fe7043bda1b815d998430
+      .Enemies[29].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[29].name = Enemy_Bow
+   [.Enemies[30]]
+      .Enemies[30].guid = f67ef5f9afc0956488b586b931b58a40
+      .Enemies[30].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[30].name = Enemy_Bow
+   [.Enemies[31]]
+      .Enemies[31].guid = 21c46ac6c1239244499d9f2e166cddb5
+      .Enemies[31].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[31].name = Enemy_Bow
+   [.Enemies[32]]
+      .Enemies[32].guid = 8b79a674129ea9d4aa6d9e63b423b350
+      .Enemies[32].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[32].name = Enemy_Bow
+   [.Enemies[33]]
+      .Enemies[33].guid = b53f4f7d9c9e13e47963ab681be7747a
+      .Enemies[33].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[33].name = Enemy_RifleMan
+   [.Enemies[34]]
+      .Enemies[34].guid = e539f7cf7f8295544bfc84b410aeee4c
+      .Enemies[34].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[34].name = Enemy_BoomBig
+   [.Enemies[35]]
+      .Enemies[35].guid = 547a0ebf8dc532c408ac26d1f2b3502e
+      .Enemies[35].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[35].name = Enemy_Bow
+   [.Enemies[36]]
+      .Enemies[36].guid = ac4b38b20de4b1c4c8e91be91dd2e823
+      .Enemies[36].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[36].name = Enemy_BoomBig
+   [.Enemies[37]]
+      .Enemies[37].guid = 1308a84bc2088f849842b3b416a05587
+      .Enemies[37].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[37].name = Enemy_Bow
+   [.Enemies[38]]
+      .Enemies[38].guid = 4cd5897ae6fa39044b922d0c296c8c56
+      .Enemies[38].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[38].name = Enemy_BoomBig
+   [.Enemies[39]]
+      .Enemies[39].guid = b537f7c592f7b004a90ca42ad14fb78a
+      .Enemies[39].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[39].name = Enemy_BoomBig
+   [.Enemies[40]]
+      .Enemies[40].guid = 4f35a2237f681d14fbfd7f1136d084ef
+      .Enemies[40].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[40].name = Enemy_SmallBoom
+   [.Enemies[41]]
+      .Enemies[41].guid = 043f87c709b33f547be5b7ea88910b26
+      .Enemies[41].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[41].name = Enemy_RifleMan
+   [.Enemies[42]]
+      .Enemies[42].guid = 89f4dbf7c1cb19c4cb3bea2feee1036d
+      .Enemies[42].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[42].name = Enemy_RifleMan
+   [.Enemies[43]]
+      .Enemies[43].guid = 836fa7190a36d1d4da8cf35698bd0091
+      .Enemies[43].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[43].name = Enemy_Fighter
+   [.Enemies[44]]
+      .Enemies[44].guid = 32b1ff7191677ae40bb60d3a92eec182
+      .Enemies[44].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[44].name = Enemy_Bow
+   [.Enemies[45]]
+      .Enemies[45].guid = 3f4cfd89ecd91054d9e6247b830f2191
+      .Enemies[45].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[45].name = Enemy_RifleMan
+   [.Enemies[46]]
+      .Enemies[46].guid = de79ace6424b5494aa3c53a09df62d26
+      .Enemies[46].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[46].name = Enemy_RifleMan
+   [.Enemies[47]]
+      .Enemies[47].guid = 835003750ab8fa3408db0491db42afdf
+      .Enemies[47].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[47].name = Enemy_BoomBig
+   [.Enemies[48]]
+      .Enemies[48].guid = 5c54686b98aa83046ac87280e126880a
+      .Enemies[48].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[48].name = Enemy_BoomBig
+   [.Enemies[49]]
+      .Enemies[49].guid = 8a24babcf528e234f8ed8afc875e3454
+      .Enemies[49].scene = Scene_Kanae_Lv017_Dev
+      .Enemies[49].name = Enemy_Bow
+   [.Enemies[50]]
+      .Enemies[50].guid = 14b6e03da1364154e917569a89db5b01
+      .Enemies[50].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[50].name = Enemy_Bow
+   [.Enemies[51]]
+      .Enemies[51].guid = fa1cefecfa8463b4aad320b82d43c12b
+      .Enemies[51].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[51].name = Enemy_Bow
+   [.Enemies[52]]
+      .Enemies[52].guid = a215e8f8b45e070428c43dc6d19117a9
+      .Enemies[52].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[52].name = Enemy_Bow
+   [.Enemies[53]]
+      .Enemies[53].guid = 156d09ff291a3684191b1a5fdc3c1c2d
+      .Enemies[53].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[53].name = Enemy_Bow
+   [.Enemies[54]]
+      .Enemies[54].guid = 54b646b183221324a9f72868ff87467a
+      .Enemies[54].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[54].name = Enemy_RifleMan
+   [.Enemies[55]]
+      .Enemies[55].guid = ad072a2a74369e040b3f1c022b09e671
+      .Enemies[55].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[55].name = Enemy_RifleMan
+   [.Enemies[56]]
+      .Enemies[56].guid = 1f5c9fdd2a4fb8c49acd995dcd8dc647
+      .Enemies[56].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[56].name = Enemy_Bow
+   [.Enemies[57]]
+      .Enemies[57].guid = fec06f38ae8e0554c8e80d2fb3ed5588
+      .Enemies[57].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[57].name = Enemy_Fighter
+   [.Enemies[58]]
+      .Enemies[58].guid = d271f2e87f3985842a4b65b12f2cc81d
+      .Enemies[58].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[58].name = Enemy_Bow
+   [.Enemies[59]]
+      .Enemies[59].guid = e9906ad4bee00ad4686d8ee9c94f808e
+      .Enemies[59].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[59].name = Enemy_RifleMan
+   [.Enemies[60]]
+      .Enemies[60].guid = e3436c2bcfa08fc49bdb318c3afd8f7a
+      .Enemies[60].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[60].name = Enemy_BoomBig
+   [.Enemies[61]]
+      .Enemies[61].guid = ff278b0d7b849674491dc560dfcfdb58
+      .Enemies[61].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[61].name = Enemy_BoomBig
+   [.Enemies[62]]
+      .Enemies[62].guid = 9539e491f50b76e40afd3e997893654c
+      .Enemies[62].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[62].name = Enemy_BoomBig
+   [.Enemies[63]]
+      .Enemies[63].guid = 22e5fc2c176329b41994c7395cafa3f0
+      .Enemies[63].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[63].name = Enemy_BoomBig
+   [.Enemies[64]]
+      .Enemies[64].guid = 77a5ea73108fa98418b040627697876c
+      .Enemies[64].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[64].name = Enemy_Bow
+   [.Enemies[65]]
+      .Enemies[65].guid = 1fb05865a99cf104e8c89ff43aa0f3c6
+      .Enemies[65].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[65].name = Enemy_Bow
+   [.Enemies[66]]
+      .Enemies[66].guid = 85dbdcc032b683848861b93a7577c1d5
+      .Enemies[66].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[66].name = Enemy_RifleMan
+   [.Enemies[67]]
+      .Enemies[67].guid = 906ad943f0488d94e96909615e5045cb
+      .Enemies[67].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[67].name = Enemy_RifleMan
+   [.Enemies[68]]
+      .Enemies[68].guid = a2dce80253646ca4284b7a579a50333d
+      .Enemies[68].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[68].name = Enemy_BoomBig
+   [.Enemies[69]]
+      .Enemies[69].guid = 5e73dec7de8924e4282ac04a880dd66b
+      .Enemies[69].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[69].name = Enemy_BoomBig
+   [.Enemies[70]]
+      .Enemies[70].guid = cc89660144832ba4ea82f462c5a418be
+      .Enemies[70].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[70].name = Enemy_Bow
+   [.Enemies[71]]
+      .Enemies[71].guid = 71d4f75935238ca4fa48e8e083c6d99a
+      .Enemies[71].scene = Scene_Kanae_Lv018_Dev
+      .Enemies[71].name = Enemy_Bow
+
+== Loaded objects that name an area
+  InariUnlocks.Plugin 'BepInEx_Manager' on 'BepInEx_Manager' in DontDestroyOnLoad at 0,0
+      .data.AreaId = castle_gate_of_kaen_castle
+      .data.ClockTouchedSaves[0] = Scene_Kanae_Lv020_Dev:-220302:-16887
+      .data.ClockTouchedSaves[1] = Scene_BossChallenge_0:167098:-29501
+      .data.ClockTouchedSaves[2] = Scene_BossChallenge_1:362515:19790
+      .data.CurrentSceneName = Scene_BossChallenge_1
+      .data.BeforeSceneName = Scene_BossChallenge_0
